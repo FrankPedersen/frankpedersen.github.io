@@ -652,6 +652,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
             <li><a href="/fordelingstraeneren/#pointregnskab" data-en="Point count">Pointregnskab</a></li>
             <li><a href="/fordelingstraeneren/#farvebehandling" data-en="Suit combinations">Farvebehandling</a></li>
             <li><a href="/fordelingstraeneren/#haandevaluering" data-en="Hand evaluation">Håndevaluering</a></li>
+            <li><a href="/fordelingstraeneren/#modspil" data-en="Defence">Modspil</a></li>
             <li><a href="/postmortem/" data-en="Post Mortem">Post Mortem</a></li>
           </ul>
         </nav>

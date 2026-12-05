@@ -15,6 +15,7 @@
 <meta property="og:description" content="Hvem står bag Kontraktbridge, mine AI-projekter, og hvordan du kontakter mig.">
 <meta property="og:url" content="https://www.kontraktbridge.dk/om-mig/">
 <link rel="stylesheet" href="../fonts/tekst.css">
+<link rel="stylesheet" href="../assets/topbjaelke.css">
 <style>
 /* Samme farver, skrift og logo som forsiden (index.html); opbygningen følger tegnefladen "Ny struktur for trænerne",
    skærmene "Om mig og kontakt (computer)" og "(mobil)". */
@@ -33,19 +34,9 @@ body{ margin:0; background:var(--canvas-soft); color:var(--ink); font:16px/1.5 v
 a{ color:var(--ink); }
 a:focus-visible, button:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; border-radius:var(--r-md); }
 
-/* topbjælke i fuld bredde */
-.bar{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 20px; padding:12px clamp(16px,3vw,40px);
-  background:var(--ink); color:var(--canvas-soft); font-size:14px; line-height:20px; font-weight:600; }
+/* Topbjælken er den fælles fra assets/topbjaelke.css og assets/topbjaelke.js; logoet herunder er sidefodens. */
 .brand{ display:inline-flex; align-items:center; gap:12px; color:#fff; text-decoration:none; font:800 20px/1 var(--display); letter-spacing:-.01em; }
 .logo{ display:inline-flex; align-items:center; justify-content:center; flex:none; width:40px; height:40px; border-radius:10px; background:var(--primary); color:var(--ink); font:800 14px/1 var(--display); letter-spacing:-.02em; }
-.nav-links{ display:flex; flex-wrap:wrap; align-items:center; gap:4px; }
-.nav-links a{ color:var(--canvas-soft); text-decoration:none; padding:10px 14px; border-radius:var(--r-pill); }
-.nav-links a:hover{ background:rgba(255,255,255,.08); }
-.nav-links a[aria-current="page"]{ background:rgba(255,255,255,.12); color:#fff; }
-.bar a:focus-visible, .bar button:focus-visible{ outline-color:var(--primary); }
-.lang{ margin-left:6px; min-height:40px; padding:0 16px; border:0; border-radius:var(--r-pill); background:transparent;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.3); color:var(--canvas-soft); font:inherit; cursor:pointer; }
-.lang:hover{ background:rgba(255,255,255,.08); }
 
 .om{ max-width:1200px; margin:0 auto; padding:56px clamp(16px,3vw,40px) 48px; display:flex; flex-direction:column; gap:56px; }
 
@@ -150,14 +141,8 @@ a.om-card:hover{ box-shadow:inset 0 0 0 1px var(--ink); }
 </head>
 <body>
 
-<nav class="bar" aria-label="Hovedmenu" data-en-aria="Main menu">
-  <a class="brand" href="/"><span class="logo" aria-hidden="true">7NT</span>Kontraktbridge</a>
-  <div class="nav-links">
-    <a href="/#traenere" data-en="Trainers">Trænere</a>
-    <a href="/om-mig/" aria-current="page" data-en="About me and contact">Om mig og kontakt</a>
-    <button class="lang" id="langBtn" type="button" lang="en">English</button>
-  </div>
-</nav>
+<header id="topbjaelke" data-sektion="om-mig" data-sprog></header>
+<script src="../assets/topbjaelke.js"></script>
 
 <main class="om">
   <section class="om-intro" aria-labelledby="om-h1">
@@ -224,6 +209,7 @@ a.om-card:hover{ box-shadow:inset 0 0 0 1px var(--ink); }
             <li><a href="/fordelingstraeneren/#fordeling" data-en="Distribution">Fordeling</a></li>
             <li><a href="/fordelingstraeneren/#pointregnskab" data-en="Point count">Pointregnskab</a></li>
             <li><a href="/fordelingstraeneren/#farvebehandling" data-en="Suit combinations">Farvebehandling</a></li>
+            <li><a href="/fordelingstraeneren/#spilplan" data-en="Game plan">Spilplan</a></li>
             <li><a href="/fordelingstraeneren/#haandevaluering" data-en="Hand evaluation">Håndevaluering</a></li>
             <li><a href="/fordelingstraeneren/#modspil" data-en="Defence">Modspil</a></li>
             <li><a href="/postmortem/" data-en="Post Mortem">Post Mortem</a></li>
@@ -244,9 +230,10 @@ a.om-card:hover{ box-shadow:inset 0 0 0 1px var(--ink); }
 </main>
 
 <script>
-/* Sprog som på forsiden og i ordbogen: dansk som standard, engelsk med knappen i topbjælken. Valget gemmes under 'lang'
-   (samme domæne), så det følger med mellem siderne, og ?lang=en eller ?lang=da i adressen virker også. Elementer med
-   data-en, data-en-aria og data-en-placeholder får den engelske tekst; scriptene nedenfor læser sproget i <html lang>. */
+/* Sprog som på forsiden og i ordbogen: dansk som standard, engelsk med knappen i topbjælken (assets/topbjaelke.js, som
+   også gemmer valget). Valget gemmes under 'lang' (samme domæne), så det følger med mellem siderne, og ?lang=en eller
+   ?lang=da i adressen virker også. Elementer med data-en, data-en-aria og data-en-placeholder får den engelske tekst;
+   scriptene nedenfor læser sproget i <html lang>. */
 (function () {
   var lang = 'da';
   try { if (localStorage.getItem('lang') === 'en') lang = 'en'; } catch (e) {}
@@ -260,15 +247,6 @@ a.om-card:hover{ box-shadow:inset 0 0 0 1px var(--ink); }
     document.querySelectorAll('[data-en-aria]').forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-en-aria')); });
     document.querySelectorAll('[data-en-placeholder]').forEach(function (el) { el.setAttribute('placeholder', el.getAttribute('data-en-placeholder')); });
   }
-  var btn = document.getElementById('langBtn');
-  btn.textContent = EN ? 'Dansk' : 'English';
-  btn.setAttribute('lang', EN ? 'da' : 'en');
-  btn.addEventListener('click', function () {
-    var u = new URL(location.href);
-    u.searchParams.delete('lang');
-    try { localStorage.setItem('lang', EN ? 'da' : 'en'); } catch (e) { u.searchParams.set('lang', EN ? 'da' : 'en'); }
-    location.href = u.toString();
-  });
 })();
 </script>
 <script>

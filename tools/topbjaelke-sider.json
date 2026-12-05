@@ -1,0 +1,10 @@
+{
+  "om": "Forsidens sider til node tools/tjek_topbjaelke.mjs (../SPEC-navigation-og-layout.md, Kontrollen). sti er sidens sti under rod, sektion er nøglen under sektioner i tools/topbjaelke.json (den giver sektionsnavnet), engelsk siger, om siden findes på engelsk, og gruppe og punkt er den aktive gruppe og det aktive punkt (nøglen og id'et i tools/topbjaelke.json; null for ingen). rod er, hvor siderne ligger på www.kontraktbridge.dk, og bruges med --live; lokalt ligger stierne under --url. De andre repoer har samme fil i tools/.",
+  "rod": "/",
+  "sider": [
+    { "sti": "", "sektion": "forside", "engelsk": true, "gruppe": null, "punkt": null },
+    { "sti": "om-mig/", "sektion": "om-mig", "engelsk": true, "gruppe": null, "punkt": "om-mig" },
+    { "sti": "ordbog/", "sektion": "ordbog", "engelsk": true, "gruppe": "opslag", "punkt": "ordbog" },
+    { "sti": "scoring/", "sektion": "scoring", "engelsk": true, "gruppe": "opslag", "punkt": "scoring" }
+  ]
+}

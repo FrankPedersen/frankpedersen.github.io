@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kontraktbridge – gratis bridgetræning</title>
-<meta name="description" content="Gratis bridgetrænere til meldinger, fordelinger, pointregnskab, spilføring og håndvurdering. De kører i browseren, også på mobilen, og kræver intet login.">
+<meta name="description" content="Gratis bridgetrænere til meldinger, fordelinger, pointregnskab, spilføring, modspil og håndevaluering. De kører i browseren, også på mobilen, og kræver intet login.">
 <meta name="theme-color" content="#1a1a1a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://www.kontraktbridge.dk/">
@@ -12,13 +12,14 @@
 <meta property="og:locale" content="da_DK">
 <meta property="og:site_name" content="Kontraktbridge">
 <meta property="og:title" content="Kontraktbridge – gratis bridgetræning">
-<meta property="og:description" content="Træning i konventioner, fordelinger, pointregnskab, farvebehandling og håndvurdering – lidt hver dag, gratis og uden login.">
+<meta property="og:description" content="Træning i konventioner, fordelinger, pointregnskab, farvebehandling, modspil og håndevaluering – lidt hver dag, gratis og uden login.">
 <meta property="og:url" content="https://www.kontraktbridge.dk/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"Kontraktbridge","url":"https://www.kontraktbridge.dk/","inLanguage":"da","author":{"@type":"Person","name":"Frank Pedersen"}}
 </script>
 <link rel="stylesheet" href="fonts/tekst.css">
 <link rel="stylesheet" href="fonts/symboler.css">
+<link rel="stylesheet" href="assets/topbjaelke.css">
 <style>
 /* Subtle Gradient – farver, skrift, afstande og hjørner (samme værdier som konventionstrænerens assets/subtle-gradient.css) */
 :root{
@@ -46,19 +47,18 @@ h2,h3,p,ul,figure{ margin:0; }
 /* Den brede udgave fra 1000 px og mobiludgaven under; de to udgavers tekster står ved siden af hinanden i HTML. */
 .kun-mobil{ display:none !important; }
 
-/* topbånd med menu og logo (meldekortet 7NT) */
+/* topbånd med menu og logo (meldekortet 7NT). Menuen er den fælles topbjælke (assets/topbjaelke.css og .js); her står
+   den inde i båndet uden egen baggrund og luft og med båndets logo på 40 px (36 px under 1000 px). Forsiden har intet
+   sektionsnavn, så ordet Kontraktbridge står ved alle bredder (../SPEC-navigation-og-layout.md, Sektionens navn). */
 .hero{ display:flex; flex-direction:column; gap:40px; padding:20px 32px 48px; background:var(--ink); color:var(--primary); border-radius:var(--r-xl); }
-.nav{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 24px; font-size:14px; font-weight:600; line-height:20px; }
+.hero #topbjaelke{ background:transparent; }
+.hero #topbjaelke .tb-bar{ padding:0; }
+.hero #topbjaelke .tb-brand{ gap:12px; }
+.hero #topbjaelke .tb-logo{ width:40px; height:40px; border-radius:10px; font-size:14px; }
+.hero #topbjaelke .tb-navn{ font-size:20px; }
 .brand{ display:inline-flex; align-items:center; gap:12px; color:#fff; text-decoration:none; font:800 20px/1 var(--display); letter-spacing:-.01em; }
 .logo{ display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:10px; background:var(--primary); color:var(--ink); font:800 14px/1 var(--display); letter-spacing:-.02em; }
-.nav-links{ display:flex; flex-wrap:wrap; align-items:center; gap:4px; }
-.nav-links a{ color:var(--canvas-soft); text-decoration:none; padding:10px 14px; border-radius:var(--r-pill); }
-.nav-links a:hover{ background:rgba(255,255,255,.08); }
-.hero a:focus-visible, .hero button:focus-visible, .menu a:focus-visible, .menu button:focus-visible{ outline-color:var(--primary); }
-.lang{ margin-left:6px; min-height:40px; padding:0 16px; border:0; border-radius:var(--r-pill); background:transparent;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.3); color:var(--canvas-soft); font:inherit; cursor:pointer; }
-.lang:hover{ background:rgba(255,255,255,.08); }
-.burger{ display:none; align-items:center; justify-content:center; width:44px; height:44px; padding:0; border:0; border-radius:var(--r-pill); background:transparent; box-shadow:inset 0 0 0 1px rgba(255,255,255,.3); cursor:pointer; }
+.hero a:focus-visible, .hero button:focus-visible{ outline-color:var(--primary); }
 .hero-grid{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:48px; align-items:center; }
 .hero-body{ display:flex; flex-direction:column; align-items:flex-start; gap:22px; }
 .eyebrow{ display:inline-flex; padding:6px 12px; border-radius:var(--r-pill); background:rgba(255,159,74,.16); color:var(--primary-active); font-size:15px; font-weight:600; line-height:20px; }
@@ -148,24 +148,6 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
 .opslag h3{ font-size:20px; line-height:26px; font-weight:600; }
 .opslag p{ color:var(--body); }
 
-/* mobilmenuen foldes ud i det mørke bånd, og resten af siden mørklægges */
-.menu-bag{ position:fixed; inset:0; z-index:10; background:rgba(26,26,26,.45); }
-.menu{ position:fixed; top:12px; left:16px; right:16px; z-index:20; display:flex; flex-direction:column; gap:18px; max-width:688px; max-height:calc(100dvh - 24px); margin:0 auto; padding:14px 18px 22px; overflow-y:auto; background:var(--ink); border-radius:var(--r-xl); box-shadow:0 24px 40px -20px rgba(0,0,0,.55); color:#fff; }
-.menu-top{ display:flex; align-items:center; justify-content:space-between; }
-.menu-top .brand{ gap:10px; font-size:18px; }
-.menu-top .logo{ width:36px; height:36px; border-radius:9px; font-size:13px; }
-.menu-luk{ display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; padding:0; border:0; border-radius:var(--r-pill); background:var(--primary); cursor:pointer; }
-.menu-gruppe{ display:flex; flex-direction:column; gap:4px; }
-.menu-gruppe + .menu-gruppe, .menu-bund{ padding-top:10px; border-top:1px solid var(--body); }
-.menu-titel{ padding:0 12px 4px; font-size:11px; font-weight:600; letter-spacing:.08em; line-height:16px; color:#9aa0a6; text-transform:uppercase; }
-.menu-gruppe a{ display:flex; align-items:center; justify-content:space-between; min-height:48px; padding:0 12px; border-radius:var(--r-md); color:#fff; text-decoration:none; font-size:17px; font-weight:600; }
-.menu-gruppe a:hover, .menu-gruppe a:focus-visible{ background:rgba(255,255,255,.08); }
-.menu-gruppe a span{ font-size:12px; font-weight:400; color:#c9cdd2; }
-.menu-gruppe.lille a{ min-height:44px; font-size:16px; font-weight:400; }
-.menu-bund{ display:flex; gap:10px; padding-top:12px; }
-.menu-bund .btn{ flex:1; }
-.menu-bund .lang{ margin:0; min-height:48px; padding:0 18px; border-radius:var(--r-xl); font-size:16px; font-weight:600; }
-
 /* sidefod som på alle sider (SPEC-ny-forside.md, Afklaret): logo, én linje, knappen til Om mig og kontakt, kolonnerne Trænere og Opslag og ©-linjen */
 .footer{ display:flex; flex-direction:column; gap:16px; padding:24px 28px 18px; background:var(--ink); color:var(--canvas-soft); border-radius:20px; font-size:14px; line-height:20px; }
 .footer-top{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:20px 48px; }
@@ -192,10 +174,8 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
   .kun-mobil{ display:revert !important; }
   .page{ max-width:720px; padding:12px 16px 32px; gap:28px; }
   .hero{ gap:26px; padding:14px 18px 30px; }
-  .nav .brand{ gap:10px; font-size:18px; }
-  .nav .logo{ width:36px; height:36px; border-radius:9px; font-size:13px; }
-  .nav-links{ display:none; }
-  .burger{ display:inline-flex; }
+  .hero #topbjaelke .tb-logo{ width:36px; height:36px; border-radius:9px; font-size:13px; }
+  .hero #topbjaelke .tb-navn{ font-size:18px; }
   .hero-grid{ display:block; }
   .demo{ display:none; }
   .hero-body{ gap:16px; }
@@ -246,7 +226,9 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
   .legal{ padding-top:10px; }
   .legal-extra{ display:inline; }
 }
-@media (min-width:1000px){ .menu, .menu-bag{ display:none !important; } }
+@media (max-width:599px){
+  .hero #topbjaelke .tb-navn{ position:static; width:auto; height:auto; margin:0; overflow:visible; clip:auto; clip-path:none; }
+}
 @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } .card{ transition:none; } .card:hover{ transform:none; } }
 </style>
 </head>
@@ -254,22 +236,14 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
 <div class="page">
 
   <header class="hero">
-    <nav class="nav" aria-label="Hovedmenu" data-en-aria="Main menu">
-      <a class="brand" href="/"><span class="logo" aria-hidden="true">7NT</span>Kontraktbridge</a>
-      <div class="nav-links">
-        <a href="#traenere" data-en="Trainers">Trænere</a>
-        <a href="#opslag" data-en="Reference">Opslag</a>
-        <a href="/om-mig/" data-en="About me and contact">Om mig og kontakt</a>
-        <button class="lang" id="langBtn" type="button" lang="en">English</button>
-      </div>
-      <button class="burger" id="menuBtn" type="button" aria-label="Åbn menuen" data-en-aria="Open the menu" aria-expanded="false" aria-controls="menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2f3f4" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    </nav>
+    <div id="topbjaelke" data-sektion="forside" data-sprog></div>
+    <script src="assets/topbjaelke.js"></script>
     <div class="hero-grid">
       <div class="hero-body">
         <span class="eyebrow" data-en="Free bridge training · no login">Gratis bridgetræning · ingen login</span>
         <h1 id="titel" data-en="Better bridge in 5 minutes a day">Bedre bridge på 5 minutter om dagen</h1>
-        <p class="kun-bred" data-en="Small trainers for bidding, distribution, point counting, declarer play and hand evaluation. They run in the browser on phone and computer – no installation.">Små trænere til meldinger, fordeling, pointregnskab, spilføring og håndvurdering. De kører i browseren på mobil og computer – uden installation.</p>
-        <p class="kun-mobil" data-en="Small trainers for bidding, distribution, point counting, declarer play and hand evaluation – right in the browser.">Små trænere til meldinger, fordeling, pointregnskab, spilføring og håndvurdering – direkte i browseren.</p>
+        <p class="kun-bred" data-en="Small trainers for bidding, distribution, point counting, declarer play, defence and hand evaluation. They run in the browser on phone and computer – no installation.">Små trænere til meldinger, fordeling, pointregnskab, spilføring, modspil og håndevaluering. De kører i browseren på mobil og computer – uden installation.</p>
+        <p class="kun-mobil" data-en="Small trainers for bidding, distribution, point counting, declarer play, defence and hand evaluation – right in the browser.">Små trænere til meldinger, fordeling, pointregnskab, spilføring, modspil og håndevaluering – direkte i browseren.</p>
         <ul class="points">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#ff9f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-en="A session takes about 5 minutes">En session tager omkring 5 minutter</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#ff9f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-en="Answer and explanation straight away">Svar og forklaring med det samme</span></li>
@@ -340,7 +314,7 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
   <section class="afsnit" id="traenere" aria-labelledby="h-traenere">
     <div>
       <h2 class="section" id="h-traenere" data-en="All trainers">Alle trænere</h2>
-      <p class="lead kun-bred" data-en="Five trainers and an analysis of your club evening. The whole card is a link.">Fem trænere og en analyse af jeres klubaften. Hele kortet er et link.</p>
+      <p class="lead kun-bred" data-en="Seven trainers and an analysis of your club evening. The whole card is a link.">Syv trænere og en analyse af jeres klubaften. Hele kortet er et link.</p>
     </div>
     <div class="tre stor">
 
@@ -400,6 +374,19 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
         </div>
       </a>
 
+      <a class="card" href="/fordelingstraeneren/#spilplan">
+        <div class="art kun-bred" aria-hidden="true" style="gap:14px"><span class="big" style="font-size:42px">7 + 2</span><span class="pill-dark" data-en="= 9 tricks">= 9 stik</span></div>
+        <div class="art-lille kun-mobil big" aria-hidden="true" style="font-size:20px">7 + 2</div>
+        <div class="card-tekst">
+          <div class="card-top kun-bred"><span class="kicker" data-en="Declarer play">Spilføring</span></div>
+          <span class="kicker kun-mobil" data-en="Declarer play">Spilføring</span>
+          <h3 data-en="Game plan">Spilplan</h3>
+          <p class="kun-bred" data-en="The count before the first trick: sure tricks, losers and the source of the missing trick.">Regnskabet før første stik: sikre stik, tabere og kilden til det manglende stik.</p>
+          <p class="kun-mobil" data-en="Sure tricks, losers and the missing trick.">Sikre stik, tabere og det manglende stik.</p>
+          <span class="videre kun-bred" data-en="Open the trainer →">Åbn træneren →</span>
+        </div>
+      </a>
+
       <a class="card" href="/fordelingstraeneren/#haandevaluering">
         <div class="art kun-bred" aria-hidden="true" style="gap:14px"><span class="big" style="font-size:42px">P 26</span><span class="pill-dark" data-en="Game">Udgang</span></div>
         <div class="art-lille kun-mobil big" aria-hidden="true" style="font-size:20px">P 26</div>
@@ -409,6 +396,19 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
           <h3 data-en="Hand evaluation">Håndevaluering</h3>
           <p class="kun-bred" data-en="The P-model: your own and partner&#x27;s hand and the choice between part-score, game and slam.">P-modellen: din og makkers hånd og valget mellem delkontrakt, udgang og slem.</p>
           <p class="kun-mobil" data-en="Part-score, game or slam with the P-model.">Delkontrakt, udgang eller slem med P-modellen.</p>
+          <span class="videre kun-bred" data-en="Open the trainer →">Åbn træneren →</span>
+        </div>
+      </a>
+
+      <a class="card" href="/fordelingstraeneren/#modspil">
+        <div class="art kun-bred" aria-hidden="true" style="gap:12px"><span class="bc"><span class="su su-h">♥</span>7</span><span class="big">11 − 7 = 4</span></div>
+        <div class="art-lille kun-mobil" aria-hidden="true" style="font-size:20px"><span class="su su-h">♥</span>7</div>
+        <div class="card-tekst">
+          <div class="card-top kun-bred"><span class="kicker" data-en="Leads and signals">Udspil og markeringer</span></div>
+          <span class="kicker kun-mobil" data-en="Leads and signals">Udspil og markeringer</span>
+          <h3 data-en="Defence">Modspil</h3>
+          <p class="kun-bred" data-en="Partner&#x27;s points, the rule of 11 and 12, the length from the lead and signals by the methods you choose.">Makkers point, regel 11 og 12, udspillets længde og markeringerne efter de metoder, du vælger.</p>
+          <p class="kun-mobil" data-en="Reading the cards and signalling as a defender.">Aflæsning og markeringer som modspiller.</p>
           <span class="videre kun-bred" data-en="Open the trainer →">Åbn træneren →</span>
         </div>
       </a>
@@ -453,6 +453,7 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
             <li><a href="/fordelingstraeneren/#fordeling" data-en="Distribution">Fordeling</a></li>
             <li><a href="/fordelingstraeneren/#pointregnskab" data-en="Point count">Pointregnskab</a></li>
             <li><a href="/fordelingstraeneren/#farvebehandling" data-en="Suit combinations">Farvebehandling</a></li>
+            <li><a href="/fordelingstraeneren/#spilplan" data-en="Game plan">Spilplan</a></li>
             <li><a href="/fordelingstraeneren/#haandevaluering" data-en="Hand evaluation">Håndevaluering</a></li>
             <li><a href="/fordelingstraeneren/#modspil" data-en="Defence">Modspil</a></li>
             <li><a href="/postmortem/" data-en="Post Mortem">Post Mortem</a></li>
@@ -473,38 +474,10 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
 
 </div>
 
-<!-- Mobilmenuen under 1000 px: den folder sig ud i det mørke bånd, og resten af siden mørklægges. -->
-<div class="menu-bag" id="menuBag" hidden></div>
-<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
-  <div class="menu-top">
-    <a class="brand" href="/"><span class="logo" aria-hidden="true">7NT</span>Kontraktbridge</a>
-    <button class="menu-luk" id="menuLuk" type="button" aria-label="Luk menuen" data-en-aria="Close the menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  </div>
-  <nav class="menu-gruppe" aria-labelledby="menu-traenere">
-    <div class="menu-titel" id="menu-traenere" data-en="Trainers">Trænere</div>
-    <a href="/konventionstraener/"><b style="font-weight:600" data-en="Convention trainer">Konventionstræner</b><span data-en="Bidding">Meldinger</span></a>
-    <a href="/fordelingstraeneren/#fordeling"><b style="font-weight:600" data-en="Distribution">Fordeling</b><span data-en="Counting">Optælling</span></a>
-    <a href="/fordelingstraeneren/#pointregnskab"><b style="font-weight:600" data-en="Point count">Pointregnskab</b><span data-en="Counting">Optælling</span></a>
-    <a href="/fordelingstraeneren/#farvebehandling"><b style="font-weight:600" data-en="Suit combinations">Farvebehandling</b><span data-en="Declarer play">Spilføring</span></a>
-    <a href="/fordelingstraeneren/#haandevaluering"><b style="font-weight:600" data-en="Hand evaluation">Håndevaluering</b><span data-en="Hand evaluation">Vurdering</span></a>
-    <a href="/fordelingstraeneren/#modspil"><b style="font-weight:600" data-en="Defence">Modspil</b><span data-en="Leads and signals">Udspil og markeringer</span></a>
-    <a href="/postmortem/"><b style="font-weight:600" data-en="Post Mortem">Post Mortem</b><span data-en="Analysis">Analyse</span></a>
-  </nav>
-  <nav class="menu-gruppe lille" aria-labelledby="menu-opslag">
-    <div class="menu-titel" id="menu-opslag" data-en="Reference">Opslag</div>
-    <a href="/fordelingstraeneren/#analyse" data-en="Analysis">Analyse</a>
-    <a href="/ordbog/" data-en="Bridge dictionary">Bridgeordbog</a>
-    <a href="/scoring/" data-en="Scoring in bridge">Scoring i bridge</a>
-  </nav>
-  <div class="menu-bund">
-    <a class="btn" href="/om-mig/" data-en="About me and contact">Om mig og kontakt</a>
-    <button class="lang" id="langBtnMenu" type="button" lang="en">English</button>
-  </div>
-</div>
-
 <script>
-/* Sprog: dansk som standard, engelsk med knappen i menuen. Valget gemmes under 'lang' som i Konventionstræneren
-   (samme domæne), og ?lang=en eller ?lang=da i adressen virker også. Elementer med data-en får den engelske tekst. */
+/* Sprog: dansk som standard, engelsk med knappen i menuen (assets/topbjaelke.js, som også gemmer valget). Valget gemmes
+   under 'lang' som i Konventionstræneren (samme domæne), og ?lang=en eller ?lang=da i adressen virker også. Elementer
+   med data-en får den engelske tekst. */
 (function () {
   var lang = 'da';
   try { if (localStorage.getItem('lang') === 'en') lang = 'en'; } catch (e) {}
@@ -517,52 +490,6 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
     document.querySelectorAll('[data-en]').forEach(function (el) { el.innerHTML = el.getAttribute('data-en'); });
     document.querySelectorAll('[data-en-aria]').forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-en-aria')); });
   }
-  ['langBtn', 'langBtnMenu'].forEach(function (id) {
-    var btn = document.getElementById(id);
-    btn.textContent = EN ? 'Dansk' : 'English';
-    btn.setAttribute('lang', EN ? 'da' : 'en');
-    btn.addEventListener('click', function () {
-      var u = new URL(location.href);
-      u.searchParams.delete('lang');
-      try { localStorage.setItem('lang', EN ? 'da' : 'en'); } catch (e) { u.searchParams.set('lang', EN ? 'da' : 'en'); }
-      location.href = u.toString();
-    });
-  });
-})();
-
-/* Mobilmenuen (SPEC-ny-forside.md): ☰ åbner, og ✕, Esc og et tryk uden for lukker. aria-expanded og fokus følger med. */
-(function () {
-  var knap = document.getElementById('menuBtn');
-  var luk = document.getElementById('menuLuk');
-  var menu = document.getElementById('menu');
-  var bag = document.getElementById('menuBag');
-  function sæt(åben) {
-    menu.hidden = !åben;
-    bag.hidden = !åben;
-    knap.setAttribute('aria-expanded', String(åben));
-    document.documentElement.style.overflow = åben ? 'hidden' : '';
-  }
-  function åbn() { sæt(true); luk.focus(); }
-  function lukMenu() { if (menu.hidden) return; sæt(false); knap.focus(); }
-  knap.addEventListener('click', åbn);
-  luk.addEventListener('click', lukMenu);
-  bag.addEventListener('click', lukMenu);
-  menu.addEventListener('click', function (e) {
-    var a = e.target.closest('a');
-    if (a && a.getAttribute('href').charAt(0) === '#') lukMenu();
-  });
-  document.addEventListener('keydown', function (e) {
-    if (menu.hidden) return;
-    if (e.key === 'Escape') { lukMenu(); return; }
-    if (e.key !== 'Tab') return;
-    // Fokus bliver i menuen, så længe den er åben.
-    var alle = menu.querySelectorAll('a, button');
-    var først = alle[0], sidst = alle[alle.length - 1];
-    if (e.shiftKey && document.activeElement === først) { e.preventDefault(); sidst.focus(); }
-    else if (!e.shiftKey && document.activeElement === sidst) { e.preventDefault(); først.focus(); }
-  });
-  // Bliver vinduet bredt, er der ingen mobilmenu.
-  if (window.matchMedia) window.matchMedia('(min-width:1000px)').addEventListener('change', function (e) { if (e.matches && !menu.hidden) sæt(false); });
 })();
 </script>
 </body>

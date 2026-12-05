@@ -31,7 +31,9 @@ if (!browser) {
 const NAVNE = ['Kontraktbridge', 'Frank Pedersen', 'Fordelingstræneren', 'Kasino', 'Es-makker whist', 'Bridge', 'E-mail', '7NT',
   '© 2026 Frank Pedersen', 'English', 'Dansk', '→', 'Post Mortem',
   // Overskriften på afsnittet om Post Mortem i privatlivspolitikken (SPEC-postmortem-ip-graense.md)
-  'Post Mortem.'];
+  'Post Mortem.',
+  // Den fælles topbjælke (../SPEC-navigation-og-layout.md): pilen ved Trænere og Opslag og menu-dialogens navn
+  '▾', 'Menu'];
 // Danske småord, som ikke findes på engelsk
 const DANSKE_ORD = /\b(og|jeg|du|din|dit|dine|mig|til|med|ikke|eller|har|af|på|kan|vil|skal|alle|fra|om|hvad|besked|beskeder|navn|kontakt|trænere|sendt|sender)\b/i;
 // Svarene fra kontakt-API'et står på dansk og engelsk i _kontakt-api/src/contact-messages.js; siden skal vise de engelske.
@@ -165,7 +167,7 @@ try {
   tjek(knapEn.tekst === 'Dansk' && knapEn.lang === 'da', 'knappen hedder nu "Dansk"', JSON.stringify(knapEn));
 
   // Valget følger med til forsiden og tilbage
-  await gåTil(() => kør(`document.querySelector('.bar a.brand, nav a.brand').click();`));
+  await gåTil(() => kør(`document.querySelector('#topbjaelke a.tb-brand').click();`));
   const forside = await kør(`return { sti: location.pathname, lang: document.documentElement.lang, knap: document.getElementById('langBtn').textContent.trim() };`);
   tjek(forside.sti === '/' && forside.lang === 'en' && forside.knap === 'Dansk', 'forsiden er på engelsk, når man kommer fra Om mig', JSON.stringify(forside));
   await gåTil(() => kør(`document.querySelector('a[href="/om-mig/"]').click();`));

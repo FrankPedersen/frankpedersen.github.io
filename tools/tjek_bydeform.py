@@ -164,7 +164,7 @@ class Bydeform(unittest.TestCase):
 
     def test_testen_læser_attributterne_scripts_og_api_svarene(self):
         filer = dict(al_dansk_tekst())
-        self.assertIn('Gratis bridgetrænere til meldinger, fordelinger, pointregnskab, spilføring og håndvurdering. '
+        self.assertIn('Gratis bridgetrænere til meldinger, fordelinger, pointregnskab, spilføring, modspil og håndevaluering. '
                       'De kører i browseren, også på mobilen, og kræver intet login.', filer['index.html'])
         self.assertIn('Dette felt skal være tomt', filer['om-mig/index.html'])
         self.assertIn('Beskeden kunne ikke sendes. Prøv igen senere.', filer['om-mig/index.html'])

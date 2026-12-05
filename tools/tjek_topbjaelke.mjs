@@ -369,7 +369,8 @@ try {
         if (b >= 1000) {
           tjek(JSON.stringify(s.grupper.filter((g) => g.synlig).map((g) => g.navn)) === JSON.stringify(f.grupper), `${hvor}: ${f.grupper.join(' ▾ og ')} ▾`, JSON.stringify(s.grupper));
           tjek(s.om && s.om.synlig && s.om.tekst === f.om[0] && s.om.href === f.om[1], `${hvor}: ${f.om[0]}`, JSON.stringify(s.om));
-          tjek(s.lang && s.lang.synlig && s.lang.iBjælken && s.lang.tekst === f.sprog, `${hvor}: sprogknappen ${f.sprog}`, JSON.stringify(s.lang));
+          if (side.engelsk) tjek(s.lang && s.lang.synlig && s.lang.iBjælken && s.lang.tekst === f.sprog, `${hvor}: sprogknappen ${f.sprog}`, JSON.stringify(s.lang));
+          else tjek(!s.lang, `${hvor}: ingen sprogknap (siden findes ikke på engelsk)`, JSON.stringify(s.lang));
           tjek(!s.burger || !s.burger.synlig, `${hvor}: ingen ☰`, JSON.stringify(s.burger));
         } else {
           tjek(s.burger && s.burger.synlig && s.burger.udvidet === 'false' && s.burger.label === t(DATA.tekster.aabnMenu, lang), `${hvor}: kun ☰ til højre`, JSON.stringify(s.burger));
@@ -495,8 +496,9 @@ try {
         tjek(m.bund.length === 1 && m.bund[0][0] === f.om[0] && m.bund[0][1] === f.om[1], `${hvor}: kun ${f.om[0]} står nederst`, JSON.stringify(m.bund));
         // Sprogknappen står i øverste række lige til venstre for luk-knappen.
         const række = m.lang && m.luk && Math.abs(m.lang.mål.midt - m.luk.midt) <= 2 && m.lang.mål.right <= m.luk.left && m.top.at(-1) === 'luk' && m.top.at(-2) === 'sprog';
-        tjek(række && m.lang.tekst === f.sprog, `${hvor}: sprogknappen ${f.sprog} står i øverste række lige til venstre for ✕`, JSON.stringify([m.top, m.lang, m.luk]));
-        tjek(m.top[0] === 'logo' && m.top.length === 3, `${hvor}: øverste række har logoet, sprogknappen og ✕`, JSON.stringify(m.top));
+        if (side.engelsk) tjek(række && m.lang.tekst === f.sprog, `${hvor}: sprogknappen ${f.sprog} står i øverste række lige til venstre for ✕`, JSON.stringify([m.top, m.lang, m.luk]));
+        if (side.engelsk) tjek(m.top[0] === 'logo' && m.top.length === 3, `${hvor}: øverste række har logoet, sprogknappen og ✕`, JSON.stringify(m.top));
+        else tjek(!m.lang && JSON.stringify(m.top) === JSON.stringify(['logo', 'luk']), `${hvor}: øverste række har logoet og ✕ og ingen sprogknap`, JSON.stringify([m.top, m.lang]));
         if (b < 600) tjek(!m.navnSynligt, `${hvor}: under 600 px står kun logoet til venstre i øverste række`);
         // Punkt 4 i burgeren.
         const markeret = a.href && a.gruppe ? [a.href] : [];

@@ -537,6 +537,7 @@ try {
           lead: [...document.querySelectorAll('#traenere .lead')].map(tekst),
           sætning: synlige('.hero-body > p').map(tekst),
           billeder: synlige('#traenere .card').map((c) => !!c.querySelector(innerWidth >= 1000 ? '.art' : '.art-lille')?.getClientRects().length),
+          beskrivelser: ['meta[name="description"]', 'meta[property="og:description"]'].map((s) => document.querySelector(s)?.content ?? ''),
         };
       })()`);
       const kort = DATA.traenere.map((p) => [t(p.navn, lang), p.href]);
@@ -547,6 +548,12 @@ try {
       const sæt = k.sætning.join(' ');
       if (lang === 'da') tjek(/modspil/.test(sæt) && /håndevaluering/.test(sæt) && !/håndvurdering/.test(sæt), `${hvor}: topbåndets sætning nævner modspil og håndevaluering`, sæt);
       else tjek(/defence/.test(sæt) && /hand evaluation/.test(sæt), `${hvor}: topbåndets sætning nævner defence og hand evaluation`, sæt);
+      // Beskrivelserne til søgemaskiner og delte links er kun på dansk (siden har ingen engelsk udgave af dem).
+      if (lang === 'da' && b === 1280) {
+        for (const [navn, tekst] of [['<meta name="description">', k.beskrivelser[0]], ['og:description', k.beskrivelser[1]]]) {
+          tjek(/modspil/.test(tekst) && /håndevaluering/.test(tekst) && !/håndvurdering/.test(tekst), `Forsiden: ${navn} nævner modspil og håndevaluering som topbåndets sætning`, tekst);
+        }
+      }
       if (BILLEDER && lang === 'da' && b === 1280) {
         // Spilplan står i anden række og Modspil i tredje; Modspils kort nederst i vinduet viser begge.
         await kør(`document.querySelector('#traenere .card[href$="#modspil"]').scrollIntoView({ block: 'end' }); scrollBy(0, 24); true`);

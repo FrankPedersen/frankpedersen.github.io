@@ -1,0 +1,586 @@
+// Accepttest for den fælles topbjælke (../SPEC-navigation-og-layout.md, del 2; 2a skriver den for forsidens fire sider,
+// 2b–2d tilføjer deres sider). Siderne vises fra en lille webserver i arbejdsmappen og åbnes i Chrome eller Edge uden
+// vindue. Kopierne i de andre repoer sammenlignes byte for byte med kilden; findes en kopi ikke endnu, meldes den som
+// "ikke lavet endnu" uden at fejle.
+//
+//   node tools/tjek_topbjaelke.mjs                    tjekker punkt 1–7, 9 og 10 (punkt 10 kører de andre tjek)
+//   node tools/tjek_topbjaelke.mjs --hurtig           springer punkt 10 over
+//   node tools/tjek_topbjaelke.mjs --live             siderne fra www.kontraktbridge.dk (uden kopierne og punkt 10)
+//   node tools/tjek_topbjaelke.mjs --billeder=mappe   gemmer bjælken, et åbent panel, burgermenuen og de to nye kort
+//                                                     ved 1280, 390 og 320 px
+//   node tools/tjek_topbjaelke.mjs --skriv            lægger tools/topbjaelke.json ind i assets/topbjaelke.js og stopper
+//
+// Kræver Node 22+, Python og Chrome eller Edge. Stien til browseren kan gives i CHROME.
+import { spawn, spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { extname, join, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROD = fileURLToPath(new URL('..', import.meta.url));
+const ARG = process.argv.slice(2);
+const LIVE = ARG.includes('--live');
+const HURTIG = ARG.includes('--hurtig') || LIVE;
+const BILLEDER = ARG.find((a) => a.startsWith('--billeder='))?.slice('--billeder='.length);
+const SITE = 'https://www.kontraktbridge.dk/';
+const KILDE = join(ROD, 'tools', 'topbjaelke.json');
+const SCRIPT = join(ROD, 'assets', 'topbjaelke.js');
+const DATA = JSON.parse(readFileSync(KILDE, 'utf8'));
+// Dataene i scriptet står mellem de to markører (assets/topbjaelke.js har ingen anden kopi af listerne).
+const START = '/* topbjaelke.json START */';
+const SLUT = '/* topbjaelke.json SLUT */';
+
+if (ARG.includes('--skriv')) {
+  const js = readFileSync(SCRIPT, 'utf8');
+  const a = js.indexOf(START);
+  const b = js.indexOf(SLUT);
+  if (a < 0 || b < a) { console.error(`Markørerne ${START} og ${SLUT} mangler i assets/topbjaelke.js.`); process.exit(1); }
+  writeFileSync(SCRIPT, js.slice(0, a + START.length) + JSON.stringify(DATA) + js.slice(b));
+  console.log('tools/topbjaelke.json står nu i assets/topbjaelke.js.');
+  process.exit(0);
+}
+
+const CHROME = [
+  process.env.CHROME,
+  'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/usr/bin/google-chrome',
+  '/usr/bin/chromium',
+].filter(Boolean).find((p) => existsSync(p));
+if (!CHROME) {
+  console.error('Fandt hverken Chrome eller Edge; sæt CHROME til stien.');
+  process.exit(2);
+}
+
+/** Forsidens fire sider med sektionen fra specens tabel (Sektionens navn). */
+const SIDER = [
+  { sti: '', sektion: 'forside' },
+  { sti: 'om-mig/', sektion: 'om-mig' },
+  { sti: 'ordbog/', sektion: 'ordbog' },
+  { sti: 'scoring/', sektion: 'scoring' },
+];
+const BREDDER = [1280, 999, 390, 320];
+/** Kopierne i de andre repoer (2b–2d). */
+const KOPIER = [
+  ['tools/topbjaelke.json', '../Konventionstræner/data/topbjaelke.json'],
+  ['tools/topbjaelke.json', '../Fordelingstræneren/src/ui/topbjaelke.json'],
+  ['tools/topbjaelke.json', '../Postmortem/src/topbjaelke.json'],
+  ['assets/topbjaelke.css', '../Konventionstræner/assets/topbjaelke.css'],
+  ['assets/topbjaelke.js', '../Konventionstræner/assets/topbjaelke.js'],
+  ['assets/topbjaelke.css', '../Fordelingstræneren/src/ui/topbjaelke.css'],
+  ['assets/topbjaelke.css', '../Postmortem/src/topbjaelke.css'],
+];
+const MARKERET = 'rgba(255, 255, 255, 0.12)';
+const SORT = 'rgb(26, 26, 26)';
+const ORANGE = 'rgb(255, 159, 74)';
+
+const vent = (ms) => new Promise((r) => setTimeout(r, ms));
+let fejl = 0;
+let antal = 0;
+const tjek = (ok, navn, detalje = '') => {
+  antal++;
+  if (!ok) fejl++;
+  console.log(`${ok ? 'ok  ' : 'FEJL'} ${navn}${!ok && detalje ? ` – ${detalje}` : ''}`);
+};
+const info = (tekst) => console.log(`---- ${tekst}`);
+const t = (o, lang) => (o ? o[lang] : null);
+
+// Punkt 5: kopierne og dataene i scriptet. Det kræver ingen browser.
+info('Punkt 5: kilden og kopierne');
+if (!LIVE) {
+  const js = existsSync(SCRIPT) ? readFileSync(SCRIPT, 'utf8') : '';
+  const a = js.indexOf(START);
+  const b = js.indexOf(SLUT);
+  let indlejret = null;
+  try { indlejret = a >= 0 && b > a ? JSON.parse(js.slice(a + START.length, b)) : null; } catch {}
+  tjek(JSON.stringify(indlejret) === JSON.stringify(DATA), 'assets/topbjaelke.js har tools/topbjaelke.json indlejret (node tools/tjek_topbjaelke.mjs --skriv)');
+  tjek(existsSync(join(ROD, 'assets', 'topbjaelke.css')), 'assets/topbjaelke.css findes');
+  for (const [kilde, kopi] of KOPIER) {
+    const fil = join(ROD, kopi);
+    if (!existsSync(fil)) { console.log(`---- ${kopi}: ikke lavet endnu`); continue; }
+    const k = join(ROD, kilde);
+    tjek(existsSync(k) && readFileSync(k).equals(readFileSync(fil)), `${kopi} er byte for byte som ${kilde}`);
+  }
+}
+
+const TYPER = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml',
+  '.woff2': 'font/woff2', '.json': 'application/json' };
+async function webserver() {
+  const s = createServer((req, res) => {
+    let sti = decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\/+/, '');
+    if (sti === '' || sti.endsWith('/')) sti += 'index.html';
+    const fil = normalize(join(ROD, sti));
+    if (sti.split('/').includes('..') || !fil.startsWith(normalize(ROD)) || !existsSync(fil) || !statSync(fil).isFile()) { res.writeHead(404).end(); return; }
+    res.writeHead(200, { 'Content-Type': TYPER[extname(sti)] || 'application/octet-stream' }).end(readFileSync(fil));
+  });
+  await new Promise((r) => s.listen(0, '127.0.0.1', r));
+  return { s, url: `http://127.0.0.1:${s.address().port}/` };
+}
+const server = LIVE ? { s: { close() {} }, url: SITE } : await webserver();
+const URL0 = server.url;
+
+const profil = mkdtempSync(join(tmpdir(), 'topbjaelke-'));
+const port = 9300 + Math.floor(Math.random() * 500);
+const proc = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profil}`, '--no-first-run', '--hide-scrollbars', '--force-color-profile=srgb', '--lang=da-DK', 'about:blank'], { stdio: 'ignore' });
+let targets;
+for (let i = 0; i < 100 && !targets; i++) {
+  try { targets = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); } catch { await vent(200); }
+}
+const ws = new WebSocket(targets.find((x) => x.type === 'page').webSocketDebuggerUrl);
+await new Promise((ok, nej) => { ws.onopen = ok; ws.onerror = nej; });
+let id = 0;
+const venter = new Map();
+ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id && venter.has(d.id)) { venter.get(d.id)(d); venter.delete(d.id); } };
+const send = (method, params = {}) => new Promise((ok) => { const n = ++id; venter.set(n, ok); ws.send(JSON.stringify({ id: n, method, params })); });
+const kør = async (expression) => {
+  const d = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+  if (d.result?.exceptionDetails) throw new Error(`${expression.slice(0, 80)}: ${d.result.exceptionDetails.exception?.description}`);
+  return d.result?.result?.value;
+};
+await send('Page.enable');
+await send('Emulation.setFocusEmulationEnabled', { enabled: true });
+await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+
+let bredde = 1280;
+const størrelse = async (b, h = 900) => {
+  bredde = b;
+  await send('Emulation.setDeviceMetricsOverride', { width: b, height: h, deviceScaleFactor: 1, mobile: b < 600 });
+};
+const åbn = async (sti, b, query = '', h = 900) => {
+  await størrelse(b, h);
+  await send('Page.navigate', { url: URL0 + sti + query });
+  for (let i = 0; i < 50; i++) {
+    await vent(100);
+    if (await kør(`document.readyState === 'complete'`)) break;
+  }
+  await kør('document.fonts.ready.then(() => true)');
+  await vent(150);
+};
+const tast = async (key, code = key, kode = 0, tekst) => {
+  await send('Input.dispatchKeyEvent', { type: 'keyDown', key, code, windowsVirtualKeyCode: kode, nativeVirtualKeyCode: kode, ...(tekst ? { text: tekst } : {}) });
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', key, code, windowsVirtualKeyCode: kode, nativeVirtualKeyCode: kode });
+  await vent(120);
+};
+const mus = async (type, x, y) => send('Input.dispatchMouseEvent', { type, x, y, button: type === 'mouseMoved' ? 'none' : 'left', clickCount: 1 });
+const klikPå = async (x, y) => { await mus('mouseMoved', x, y); await mus('mousePressed', x, y); await mus('mouseReleased', x, y); await vent(150); };
+const midt = (sel) => kør(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
+const gem = async (fil, helSide = false) => {
+  if (!BILLEDER) return;
+  mkdirSync(BILLEDER, { recursive: true });
+  await vent(200);
+  const h = helSide ? await kør('Math.max(document.documentElement.scrollHeight, innerHeight)') : null;
+  const r = await send('Page.captureScreenshot', helSide ? { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: bredde, height: h, scale: 1 } } : { format: 'png' });
+  writeFileSync(join(BILLEDER, fil), Buffer.from(r.result.data, 'base64'));
+};
+
+/** Bjælken, som den står på siden: synlige elementer, tekster og mål. */
+const BJÆLKEN = `(() => {
+  const synlig = (e) => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
+  const tekst = (e) => (e ? e.textContent.replace(/\\s+/g, ' ').trim() : null);
+  const rect = (e) => { const r = e.getBoundingClientRect(); return { top: Math.round(r.top), left: Math.round(r.left), right: Math.round(r.right), bottom: Math.round(r.bottom), w: Math.round(r.width), h: Math.round(r.height) }; };
+  const rod = document.getElementById('topbjaelke');
+  if (!rod) return null;
+  const nav = rod.querySelector('nav');
+  const brand = rod.querySelector('a.tb-brand');
+  const navn = brand && brand.querySelector('.tb-navn');
+  const logo = brand && brand.querySelector('.tb-logo');
+  const sektion = rod.querySelector('.tb-sektion');
+  const grupper = [...rod.querySelectorAll('button[aria-controls^="tb-panel-"]')];
+  const om = rod.querySelector('a.tb-om');
+  const lang = document.getElementById('langBtn');
+  const burger = rod.querySelector('button.tb-burger');
+  const klikbare = [...rod.querySelectorAll('a, button')].filter(synlig);
+  const navnStil = navn ? getComputedStyle(navn) : null;
+  return {
+    højde: Math.round(rod.getBoundingClientRect().height),
+    bredde: Math.round(rod.getBoundingClientRect().width),
+    baggrund: getComputedStyle(rod).backgroundColor,
+    navLabel: nav && nav.getAttribute('aria-label'),
+    brand: brand && { href: brand.getAttribute('href'), label: brand.getAttribute('aria-label'), navnSynligt: synlig(navn) && navn.getBoundingClientRect().width > 2, navn: tekst(navn), font: navnStil && navnStil.fontFamily.split(',')[0].replace(/"/g, '').trim(), vægt: navnStil && navnStil.fontWeight, logo: logo && [tekst(logo), Math.round(logo.getBoundingClientRect().width), logo.getAttribute('aria-hidden')] },
+    sektion: sektion && { tekst: tekst(sektion), tag: sektion.tagName.toLowerCase(), current: sektion.getAttribute('aria-current'), synlig: synlig(sektion) },
+    grupper: grupper.map((g) => ({ navn: tekst(g).replace(/\\s*▾$/, ''), synlig: synlig(g), udvidet: g.getAttribute('aria-expanded'), current: g.getAttribute('aria-current'), baggrund: getComputedStyle(g).backgroundColor, panel: g.getAttribute('aria-controls') })),
+    om: om && { tekst: tekst(om), href: om.getAttribute('href'), synlig: synlig(om), current: om.getAttribute('aria-current'), baggrund: getComputedStyle(om).backgroundColor },
+    lang: lang && { tekst: tekst(lang), synlig: synlig(lang), iBjælken: rod.contains(lang) },
+    burger: burger && { synlig: synlig(burger), udvidet: burger.getAttribute('aria-expanded'), label: burger.getAttribute('aria-label'), mål: synlig(burger) ? rect(burger) : null },
+    små: klikbare.filter((e) => { const r = e.getBoundingClientRect(); return r.height < 44 || r.width < 44; }).map((e) => tekst(e) || e.getAttribute('aria-label')),
+    ud: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  };
+})()`;
+/** Et panels punkter (navn | undertitel og adresse) og markeringen. */
+const PANEL = (navn) => `(() => {
+  const synlig = (e) => !!e && e.getClientRects().length > 0;
+  const tekst = (e) => (e ? e.textContent.replace(/\\s+/g, ' ').trim() : null);
+  const p = document.getElementById('tb-panel-${navn}');
+  if (!p) return null;
+  const links = [...p.querySelectorAll('a')];
+  return {
+    synlig: synlig(p),
+    punkter: links.map((a) => [[...a.children].length ? [...a.children].map(tekst).join(' | ') : tekst(a), a.getAttribute('href')]),
+    current: links.filter((a) => a.getAttribute('aria-current') === 'page').map((a) => a.getAttribute('href')),
+    markeret: links.filter((a) => getComputedStyle(a).backgroundColor === '${MARKERET}').map((a) => a.getAttribute('href')),
+    små: synlig(p) ? links.filter((a) => { const r = a.getBoundingClientRect(); return r.height < 44; }).map(tekst) : [],
+  };
+})()`;
+const MENUEN = `(() => {
+  const synlig = (e) => !!e && e.getClientRects().length > 0;
+  const tekst = (e) => (e ? e.textContent.replace(/\\s+/g, ' ').trim() : null);
+  const rect = (e) => { const r = e.getBoundingClientRect(); return { top: Math.round(r.top), left: Math.round(r.left), right: Math.round(r.right), bottom: Math.round(r.bottom), w: Math.round(r.width), h: Math.round(r.height), midt: Math.round(r.top + r.height / 2) }; };
+  const m = document.getElementById('tb-menu');
+  if (!m) return null;
+  const burger = document.querySelector('#topbjaelke button.tb-burger');
+  const top = m.querySelector('.tb-menu-top');
+  const luk = document.getElementById('tb-luk');
+  const lang = document.getElementById('langBtnMenu');
+  const brand = top && top.querySelector('a.tb-brand');
+  const navn = brand && brand.querySelector('.tb-navn');
+  const grupper = [...m.querySelectorAll('nav')];
+  const a = document.activeElement;
+  const knapperITop = top ? [...top.querySelectorAll('a, button')].filter(synlig) : [];
+  return {
+    åben: synlig(m),
+    rolle: m.getAttribute('role'), modal: m.getAttribute('aria-modal'),
+    udvidet: burger && burger.getAttribute('aria-expanded'),
+    fokus: a === burger ? 'burger' : a && (a.id || a.getAttribute('aria-label') || tekst(a)),
+    titler: grupper.map((g) => tekst(g.querySelector('.tb-menu-titel'))),
+    punkter: grupper.map((g) => [...g.querySelectorAll('a')].map((x) => [[...x.children].length ? [...x.children].map(tekst).join(' | ') : tekst(x), x.getAttribute('href')])),
+    current: [...m.querySelectorAll('a[aria-current="page"]')].map((x) => x.getAttribute('href')),
+    markeret: [...m.querySelectorAll('nav a')].filter((x) => getComputedStyle(x).backgroundColor === '${MARKERET}').map((x) => x.getAttribute('href')),
+    bund: [...m.querySelectorAll('.tb-menu-bund a, .tb-menu-bund button')].map((x) => [tekst(x), x.getAttribute('href'), x.getAttribute('aria-current')]),
+    top: knapperITop.map((x) => (x === luk ? 'luk' : x === lang ? 'sprog' : x === brand ? 'logo' : tekst(x))),
+    lang: lang && synlig(lang) ? { tekst: tekst(lang), mål: rect(lang) } : null,
+    luk: luk && synlig(luk) ? rect(luk) : null,
+    navnSynligt: !!navn && synlig(navn) && navn.getBoundingClientRect().width > 2,
+    små: synlig(m) ? [...m.querySelectorAll('a, button')].filter(synlig).filter((x) => { const r = x.getBoundingClientRect(); return r.height < 44 || r.width < 44; }).map((x) => tekst(x) || x.getAttribute('aria-label')) : [],
+    mørk: !!document.querySelector('.tb-bag') && synlig(document.querySelector('.tb-bag')),
+    ud: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  };
+})()`;
+/** Sidefodens to lister: titel og links (tekst og adresse). */
+const SIDEFODEN = `(() => {
+  const tekst = (e) => (e ? e.textContent.replace(/\\s+/g, ' ').trim() : null);
+  const f = document.querySelector('footer');
+  if (!f) return null;
+  return [...f.querySelectorAll('nav')].map((n) => ({ titel: tekst(n.querySelector('h2, h3, .footer-title, .foot-title')), links: [...n.querySelectorAll('a')].map((a) => [tekst(a), a.getAttribute('href')]) }));
+})()`;
+
+const gruppeKnap = (navn) => `#topbjaelke button[aria-controls="tb-panel-${navn}"]`;
+const fokusId = () => kør(`(() => { const a = document.activeElement; return a ? (a.getAttribute('aria-controls') || a.id || a.className || a.tagName) : null; })()`);
+
+/** Forventningerne fra tools/topbjaelke.json. */
+const forventet = (lang) => ({
+  grupper: [t(DATA.grupper.traenere, lang), t(DATA.grupper.opslag, lang)],
+  traenere: [...DATA.traenere.map((p) => [`${t(p.navn, lang)} | ${t(p.under, lang)}`, p.href]), [t(DATA.oversigt.navn, lang), DATA.oversigt.href]],
+  opslag: DATA.opslag.map((p) => [t(p.navn, lang), p.href]),
+  om: [t(DATA.omMig.navn, lang), DATA.omMig.href],
+  sprog: t(DATA.tekster.sprog, lang),
+  fod: [
+    { titel: t(DATA.grupper.traenere, lang), links: DATA.traenere.map((p) => [t(p.navn, lang), p.href]) },
+    { titel: t(DATA.grupper.opslag, lang), links: DATA.opslag.map((p) => [t(p.navn, lang), p.href]) },
+  ],
+});
+/** Den aktive gruppe og det aktive punkt (adressen) på en side. */
+const aktiv = (sektion) => {
+  const s = DATA.sektioner[sektion];
+  const alle = [...DATA.traenere, DATA.oversigt, ...DATA.opslag, DATA.omMig];
+  return { gruppe: s.gruppe, href: s.punkt ? alle.find((p) => p.id === s.punkt).href : null };
+};
+
+try {
+  // Punkt 1: bjælken på alle sider ved alle bredder og på begge sprog.
+  info('Punkt 1: bjælken');
+  const højder = {};
+  for (const side of SIDER) {
+    for (const b of BREDDER) {
+      for (const lang of ['da', 'en']) {
+        await åbn(side.sti, b, `?lang=${lang}`);
+        const f = forventet(lang);
+        const s = await kør(BJÆLKEN);
+        const hvor = `${side.sti || 'forsiden'} ved ${b} px på ${lang === 'da' ? 'dansk' : 'engelsk'}`;
+        if (!s) { tjek(false, `${hvor}: bjælken står på siden (#topbjaelke)`); continue; }
+        const sek = DATA.sektioner[side.sektion];
+        tjek(s.navLabel === t(DATA.tekster.hovedmenu, lang), `${hvor}: menuen hedder ${t(DATA.tekster.hovedmenu, lang)}`, s.navLabel);
+        tjek(s.brand && s.brand.href === '/' && s.brand.logo?.[0] === '7NT' && s.brand.logo?.[2] === 'true' && s.brand.navn === 'Kontraktbridge', `${hvor}: logoet og Kontraktbridge er ét link til forsiden`, JSON.stringify(s.brand));
+        tjek(s.brand && s.brand.font === 'Manrope' && s.brand.vægt === '800', `${hvor}: Kontraktbridge står i Manrope 800`, JSON.stringify(s.brand && [s.brand.font, s.brand.vægt]));
+        if (b < 600) tjek(s.brand && !s.brand.navnSynligt && s.brand.label === 'Kontraktbridge', `${hvor}: ordet Kontraktbridge er skjult, og linket hedder Kontraktbridge`, JSON.stringify(s.brand));
+        else tjek(s.brand && s.brand.navnSynligt, `${hvor}: ordet Kontraktbridge står i bjælken`, JSON.stringify(s.brand));
+        if (side.sektion !== 'forside') {
+          tjek(s.brand && s.brand.logo?.[1] === (b < 600 ? 30 : 36), `${hvor}: logoet er ${b < 600 ? 30 : 36} px`, JSON.stringify(s.brand?.logo));
+          tjek(s.baggrund === SORT && s.bredde === b, `${hvor}: sort bjælke i fuld bredde`, JSON.stringify([s.baggrund, s.bredde]));
+          (højder[`${b} ${lang}`] ??= new Set()).add(s.højde);
+        }
+        if (sek.navn) tjek(s.sektion && s.sektion.synlig && s.sektion.tekst === t(sek.navn, lang) && s.sektion.tag !== 'a' && s.sektion.current === 'page', `${hvor}: sektionen "${t(sek.navn, lang)}" står som tekst med aria-current="page"`, JSON.stringify(s.sektion));
+        else tjek(!s.sektion || !s.sektion.synlig, `${hvor}: intet sektionsnavn (kun logo og navn)`, JSON.stringify(s.sektion));
+        if (b >= 1000) {
+          tjek(JSON.stringify(s.grupper.filter((g) => g.synlig).map((g) => g.navn)) === JSON.stringify(f.grupper), `${hvor}: ${f.grupper.join(' ▾ og ')} ▾`, JSON.stringify(s.grupper));
+          tjek(s.om && s.om.synlig && s.om.tekst === f.om[0] && s.om.href === f.om[1], `${hvor}: ${f.om[0]}`, JSON.stringify(s.om));
+          tjek(s.lang && s.lang.synlig && s.lang.iBjælken && s.lang.tekst === f.sprog, `${hvor}: sprogknappen ${f.sprog}`, JSON.stringify(s.lang));
+          tjek(!s.burger || !s.burger.synlig, `${hvor}: ingen ☰`, JSON.stringify(s.burger));
+        } else {
+          tjek(s.burger && s.burger.synlig && s.burger.udvidet === 'false' && s.burger.label === t(DATA.tekster.aabnMenu, lang), `${hvor}: kun ☰ til højre`, JSON.stringify(s.burger));
+          tjek(!s.grupper.some((g) => g.synlig) && !(s.om && s.om.synlig) && !(s.lang && s.lang.synlig), `${hvor}: grupperne, Om mig og sprogknappen står ikke i bjælken`, JSON.stringify([s.grupper, s.om, s.lang]));
+        }
+        // Punkt 7 i bjælken: trykflader og vandret scroll.
+        tjek(s.små.length === 0, `${hvor}: knapper og links i bjælken har mindst 44 px trykflade`, s.små.join(' | '));
+        tjek(s.ud <= 0, `${hvor}: ingen vandret scroll`, `${s.ud} px`);
+        if (BILLEDER && lang === 'da' && b !== 999) await gem(`bjaelke-${side.sektion}-${b}.png`);
+      }
+    }
+  }
+  for (const [hvor, set] of Object.entries(højder)) tjek(set.size === 1, `Bjælken har samme højde på Om mig, ordbogen og Scoring i bridge ved ${hvor.replace(' ', ' px på ')}`, [...set].join(', '));
+
+  // Fokusringen er orange (#ff9f4a).
+  await åbn('ordbog/', 1280, '?lang=da');
+  await kør(`document.body.focus(); true`);
+  let ring = null;
+  for (let i = 0; i < 4 && !ring; i++) {
+    await tast('Tab', 'Tab', 9);
+    ring = await kør(`(() => { const a = document.activeElement; if (!a || !document.getElementById('topbjaelke')?.contains(a)) return null; const s = getComputedStyle(a); return [s.outlineStyle, s.outlineColor, s.outlineWidth]; })()`);
+  }
+  tjek(ring && ring[0] !== 'none' && ring[1] === ORANGE, 'Fokusringen i bjælken er orange (#ff9f4a)', JSON.stringify(ring));
+
+  // Punkt 2 og 4: panelerne og den aktive markering fra 1000 px.
+  info('Punkt 2 og 4: panelerne og den aktive markering');
+  for (const side of SIDER) {
+    for (const lang of ['da', 'en']) {
+      await åbn(side.sti, 1280, `?lang=${lang}`);
+      const f = forventet(lang);
+      const a = aktiv(side.sektion);
+      const hvor = `${side.sti || 'forsiden'} på ${lang === 'da' ? 'dansk' : 'engelsk'}`;
+      const s = await kør(BJÆLKEN);
+      if (!s || s.grupper.length !== 2) { tjek(false, `${hvor}: bjælken har grupperne Trænere og Opslag`, JSON.stringify(s?.grupper)); continue; }
+      for (const g of s.grupper) {
+        const navn = g.panel.replace('tb-panel-', '');
+        const erAktiv = a.gruppe === navn;
+        tjek(erAktiv ? g.current === 'true' && g.baggrund === MARKERET : g.current === null && g.baggrund !== MARKERET, `${hvor}: ${g.navn} ${erAktiv ? 'er markeret med aria-current="true"' : 'er ikke markeret'}`, JSON.stringify(g));
+      }
+      if (side.sektion === 'om-mig') tjek(s.om.current === 'page' && s.om.baggrund === MARKERET, `${hvor}: Om mig og kontakt er markeret med aria-current="page"`, JSON.stringify(s.om));
+      else tjek(s.om.current === null && s.om.baggrund !== MARKERET, `${hvor}: Om mig og kontakt er ikke markeret`, JSON.stringify(s.om));
+
+      for (const navn of ['traenere', 'opslag']) {
+        const knap = gruppeKnap(navn);
+        let p = await kør(PANEL(navn));
+        tjek(p && !p.synlig, `${hvor}: panelet ${navn} er lukket fra start`, JSON.stringify(p));
+        // Hover alene åbner ikke.
+        const m = await midt(knap);
+        if (m) { await mus('mouseMoved', m.x, m.y); await vent(300); }
+        p = await kør(PANEL(navn));
+        tjek(p && !p.synlig, `${hvor}: hover alene åbner ikke ${navn}`, JSON.stringify(p?.synlig));
+        // Klik åbner, og panelet har punkterne fra kilden.
+        if (m) await klikPå(m.x, m.y);
+        p = await kør(PANEL(navn));
+        const sb = await kør(BJÆLKEN);
+        tjek(p && p.synlig && sb.grupper.find((g) => g.panel === `tb-panel-${navn}`)?.udvidet === 'true', `${hvor}: klik åbner ${navn}, og aria-expanded er true`, JSON.stringify([p?.synlig, sb.grupper]));
+        tjek(p && JSON.stringify(p.punkter) === JSON.stringify(navn === 'traenere' ? f.traenere : f.opslag), `${hvor}: panelet ${navn} har punkterne fra kilden`, JSON.stringify(p?.punkter));
+        tjek(p && p.små.length === 0, `${hvor}: punkterne i ${navn} har mindst 44 px trykflade`, JSON.stringify(p?.små));
+        const forventetAktiv = a.gruppe === navn && a.href ? [a.href] : [];
+        tjek(p && JSON.stringify(p.current) === JSON.stringify(forventetAktiv) && JSON.stringify(p.markeret) === JSON.stringify(forventetAktiv), `${hvor}: det aktive punkt i ${navn} er ${forventetAktiv[0] || 'intet'}`, JSON.stringify([p?.current, p?.markeret]));
+        if (BILLEDER && lang === 'da' && side.sektion === 'ordbog') await gem(`panel-${navn}-1280.png`);
+        // Esc lukker, og fokus går tilbage til knappen.
+        await tast('Escape', 'Escape', 27);
+        p = await kør(PANEL(navn));
+        tjek(p && !p.synlig && (await fokusId()) === `tb-panel-${navn}`, `${hvor}: Esc lukker ${navn}, og fokus går tilbage til knappen`, JSON.stringify([p?.synlig, await fokusId()]));
+        // Enter og mellemrum åbner.
+        await kør(`document.querySelector(${JSON.stringify(knap)}).focus(); true`);
+        await tast('Enter', 'Enter', 13, '\r');
+        p = await kør(PANEL(navn));
+        tjek(p && p.synlig, `${hvor}: Enter åbner ${navn}`);
+        await tast('Escape', 'Escape', 27);
+        await tast(' ', 'Space', 32, ' ');
+        p = await kør(PANEL(navn));
+        tjek(p && p.synlig, `${hvor}: mellemrum åbner ${navn}`);
+        // Et klik uden for lukker: et tomt sted midt i bjælken, så klikket ikke rammer et link på siden.
+        const tomt = await kør(`(() => { const r = document.querySelector('#topbjaelke nav').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
+        await klikPå(tomt.x, tomt.y);
+        p = await kør(PANEL(navn));
+        const efter = await kør(BJÆLKEN);
+        tjek(p && !p.synlig && efter.grupper.find((g) => g.panel === `tb-panel-${navn}`)?.udvidet === 'false' && (await fokusId()) === `tb-panel-${navn}`, `${hvor}: et klik uden for lukker ${navn}, og fokus går tilbage til knappen`, JSON.stringify([p?.synlig, await fokusId()]));
+        // Et valg lukker (navigationen stoppes, så siden bliver stående).
+        await klikPå(m.x, m.y);
+        await kør(`window.__stop = (e) => e.preventDefault(); document.addEventListener('click', window.__stop); true`);
+        const punkt = await midt(`#tb-panel-${navn} a`);
+        if (punkt) await klikPå(punkt.x, punkt.y);
+        p = await kør(PANEL(navn));
+        tjek(p && !p.synlig && (await fokusId()) === `tb-panel-${navn}`, `${hvor}: et valg lukker ${navn}, og fokus går tilbage til knappen`, JSON.stringify([p?.synlig, await fokusId()]));
+        await kør(`document.removeEventListener('click', window.__stop); true`);
+      }
+      // Kun ét panel ad gangen.
+      const mt = await midt(gruppeKnap('traenere'));
+      const mo = await midt(gruppeKnap('opslag'));
+      await klikPå(mt.x, mt.y);
+      await klikPå(mo.x, mo.y);
+      const pt = await kør(PANEL('traenere'));
+      const po = await kør(PANEL('opslag'));
+      tjek(!!pt && !!po && !pt.synlig && po.synlig, `${hvor}: Opslag lukker Trænere (ét panel ad gangen)`, JSON.stringify([pt?.synlig, po?.synlig]));
+      await tast('Escape', 'Escape', 27);
+    }
+  }
+
+  // Punkt 3 og 4: burgeren under 1000 px.
+  info('Punkt 3 og 4: burgeren');
+  for (const side of SIDER) {
+    for (const b of [999, 390, 320]) {
+      for (const lang of ['da', 'en']) {
+        await åbn(side.sti, b, `?lang=${lang}`);
+        const f = forventet(lang);
+        const a = aktiv(side.sektion);
+        const hvor = `${side.sti || 'forsiden'} ved ${b} px på ${lang === 'da' ? 'dansk' : 'engelsk'}`;
+        let m = await kør(MENUEN);
+        tjek(m && !m.åben && m.udvidet === 'false', `${hvor}: menuen er lukket fra start`, JSON.stringify(m && [m.åben, m.udvidet]));
+        await kør(`(() => { const k = document.querySelector('#topbjaelke button.tb-burger'); if (k) { k.focus(); k.click(); } return true; })()`);
+        await vent(150);
+        m = await kør(MENUEN);
+        if (!m || !m.åben) { tjek(false, `${hvor}: ☰ åbner menuen`, JSON.stringify(m)); continue; }
+        tjek(m.rolle === 'dialog' && m.modal === 'true' && m.udvidet === 'true' && m.mørk, `${hvor}: ☰ åbner menu-dialogen, aria-expanded er true, og resten af siden mørklægges`, JSON.stringify([m.rolle, m.modal, m.udvidet, m.mørk]));
+        tjek(m.fokus === 'tb-luk', `${hvor}: fokus flytter til ✕`, m.fokus);
+        tjek(JSON.stringify(m.titler) === JSON.stringify(f.grupper), `${hvor}: menuen har ${f.grupper.join(' og ')}`, JSON.stringify(m.titler));
+        tjek(JSON.stringify(m.punkter) === JSON.stringify([f.traenere, f.opslag]), `${hvor}: menuen har punkterne fra kilden`, JSON.stringify(m.punkter));
+        tjek(m.bund.length === 1 && m.bund[0][0] === f.om[0] && m.bund[0][1] === f.om[1], `${hvor}: kun ${f.om[0]} står nederst`, JSON.stringify(m.bund));
+        // Sprogknappen står i øverste række lige til venstre for luk-knappen.
+        const række = m.lang && m.luk && Math.abs(m.lang.mål.midt - m.luk.midt) <= 2 && m.lang.mål.right <= m.luk.left && m.top.at(-1) === 'luk' && m.top.at(-2) === 'sprog';
+        tjek(række && m.lang.tekst === f.sprog, `${hvor}: sprogknappen ${f.sprog} står i øverste række lige til venstre for ✕`, JSON.stringify([m.top, m.lang, m.luk]));
+        tjek(m.top[0] === 'logo' && m.top.length === 3, `${hvor}: øverste række har logoet, sprogknappen og ✕`, JSON.stringify(m.top));
+        if (b < 600) tjek(!m.navnSynligt, `${hvor}: under 600 px står kun logoet til venstre i øverste række`);
+        // Punkt 4 i burgeren.
+        const markeret = a.href && a.gruppe ? [a.href] : [];
+        const current = a.href ? [a.href] : [];
+        tjek(JSON.stringify(m.current) === JSON.stringify(current) && JSON.stringify(m.markeret) === JSON.stringify(markeret), `${hvor}: det aktive punkt i menuen er ${current[0] || 'intet'}`, JSON.stringify([m.current, m.markeret]));
+        // Punkt 7 i menuen.
+        tjek(m.små.length === 0, `${hvor}: knapper og links i menuen har mindst 44 px trykflade`, JSON.stringify(m.små));
+        tjek(m.ud <= 0, `${hvor}: ingen vandret scroll med menuen åben`, `${m.ud} px`);
+        if (BILLEDER && lang === 'da' && side.sektion === 'ordbog' && b !== 999) await gem(`burger-${b}.png`);
+        // Fokus bliver i menuen.
+        for (let i = 0; i < 22; i++) await tast('Tab', 'Tab', 9);
+        tjek(await kør(`!!document.getElementById('tb-menu')?.contains(document.activeElement)`), `${hvor}: Tab bliver i menuen`);
+        await tast('Escape', 'Escape', 27);
+        m = await kør(MENUEN);
+        tjek(!!m && !m.åben && m.fokus === 'burger' && m.udvidet === 'false', `${hvor}: Esc lukker menuen, og fokus går tilbage til ☰`, JSON.stringify([m.åben, m.fokus, m.udvidet]));
+        if (lang === 'da' && b === 390) {
+          await kør(`(() => { const k = document.querySelector('#topbjaelke button.tb-burger'); if (k) { k.focus(); k.click(); } return true; })()`);
+          await vent(150);
+          await kør(`document.getElementById('tb-luk')?.click(); true`);
+          await vent(150);
+          m = await kør(MENUEN);
+          tjek(!!m && !m.åben && m.fokus === 'burger', `${hvor}: ✕ lukker menuen, og fokus går tilbage til ☰`, JSON.stringify([m.åben, m.fokus]));
+          await kør(`(() => { const k = document.querySelector('#topbjaelke button.tb-burger'); if (k) { k.focus(); k.click(); } return true; })()`);
+          await vent(150);
+          await kør(`document.querySelector('.tb-bag')?.click(); true`);
+          await vent(150);
+          m = await kør(MENUEN);
+          tjek(!!m && !m.åben && m.fokus === 'burger', `${hvor}: et tryk uden for menuen lukker den`, JSON.stringify([m.åben, m.fokus]));
+        }
+      }
+    }
+  }
+
+  // Punkt 5: menuen og sidefoden har den fælles liste på alle sider.
+  info('Punkt 5: sidefoden');
+  for (const side of SIDER) {
+    for (const lang of ['da', 'en']) {
+      for (const b of [1280, 390]) {
+        await åbn(side.sti, b, `?lang=${lang}`);
+        const fod = await kør(SIDEFODEN);
+        tjek(JSON.stringify(fod) === JSON.stringify(forventet(lang).fod), `Sidefoden på ${side.sti || 'forsiden'} ved ${b} px på ${lang === 'da' ? 'dansk' : 'engelsk'}: den fælles liste uden undertitler`, JSON.stringify(fod));
+      }
+    }
+  }
+
+  // Punkt 6: sproget følger med på tværs af sitet (gemmes under lang).
+  info('Punkt 6: sproget');
+  await åbn('', 1280);
+  await kør(`localStorage.clear(); true`);
+  await åbn('', 1280);
+  const da = await kør(`({ lang: document.documentElement.lang, knap: document.getElementById('langBtn')?.textContent.trim() })`);
+  tjek(da.lang === 'da' && da.knap === 'English', 'Forsiden er på dansk fra start', JSON.stringify(da));
+  await kør(`document.getElementById('langBtn')?.click(); true`);
+  await vent(900);
+  await kør('document.fonts.ready.then(() => true)');
+  const gemt = await kør(`({ lang: document.documentElement.lang, gemt: localStorage.getItem('lang') })`);
+  tjek(gemt.lang === 'en' && gemt.gemt === 'en', 'English på forsiden gemmes under lang', JSON.stringify(gemt));
+  for (const side of SIDER.slice(1)) {
+    await åbn(side.sti, 1280);
+    const s = await kør(BJÆLKEN);
+    const lang = await kør('document.documentElement.lang');
+    tjek(lang === 'en' && s && s.grupper[0]?.navn === 'Trainers' && s.lang?.tekst === 'Dansk', `${side.sti} følger med på engelsk`, JSON.stringify([lang, s?.grupper, s?.lang]));
+  }
+  await kør(`document.getElementById('langBtn')?.click(); true`);
+  await vent(900);
+  await åbn('', 1280);
+  const tilbage = await kør(`({ lang: document.documentElement.lang, gemt: localStorage.getItem('lang') })`);
+  tjek(tilbage.lang === 'da' && tilbage.gemt === 'da', 'Dansk på en anden side følger med tilbage til forsiden', JSON.stringify(tilbage));
+  console.log('---- Konventionstræneren og Trænere læser lang fra 2b og 2c: ikke lavet endnu');
+
+  // Punkt 7: ingen vandret scroll ved 320 px på hele siden.
+  info('Punkt 7: 320 px');
+  for (const side of SIDER) {
+    for (const lang of ['da', 'en']) {
+      await åbn(side.sti, 320, `?lang=${lang}`, 700);
+      const ud = await kør('document.documentElement.scrollWidth - document.documentElement.clientWidth');
+      tjek(ud <= 0, `${side.sti || 'forsiden'} ved 320 px på ${lang === 'da' ? 'dansk' : 'engelsk'}: ingen vandret scroll`, `${ud} px`);
+    }
+  }
+
+  // Punkt 9: forsidens "Alle trænere" og topbåndets sætning.
+  info('Punkt 9: forsiden');
+  for (const lang of ['da', 'en']) {
+    for (const b of [1280, 390]) {
+      await åbn('', b, `?lang=${lang}`);
+      const hvor = `Forsiden ved ${b} px på ${lang === 'da' ? 'dansk' : 'engelsk'}`;
+      const k = await kør(`(() => {
+        const synlige = (x) => [...document.querySelectorAll(x)].filter((e) => e.getClientRects().length);
+        const tekst = (e) => e.textContent.replace(/\\s+/g, ' ').trim();
+        return {
+          kort: synlige('#traenere .card').map((c) => [tekst(c.querySelector('h3')), c.getAttribute('href')]),
+          lead: [...document.querySelectorAll('#traenere .lead')].map(tekst),
+          sætning: synlige('.hero-body > p').map(tekst),
+          billeder: synlige('#traenere .card').map((c) => !!c.querySelector(innerWidth >= 1000 ? '.art' : '.art-lille')?.getClientRects().length),
+        };
+      })()`);
+      const kort = DATA.traenere.map((p) => [t(p.navn, lang), p.href]);
+      tjek(JSON.stringify(k.kort) === JSON.stringify(kort), `${hvor}: Alle trænere har otte kort i listens rækkefølge med Spilplan og Modspil`, JSON.stringify(k.kort));
+      tjek(k.billeder.length === 8 && k.billeder.every(Boolean), `${hvor}: hvert kort har et billede`, JSON.stringify(k.billeder));
+      const lead = lang === 'da' ? 'Syv trænere og en analyse af jeres klubaften. Hele kortet er et link.' : 'Seven trainers and an analysis of your club evening. The whole card is a link.';
+      tjek(k.lead.length === 1 && k.lead[0] === lead, `${hvor}: teksten passer til tallet (syv trænere og Post Mortem)`, JSON.stringify(k.lead));
+      const sæt = k.sætning.join(' ');
+      if (lang === 'da') tjek(/modspil/.test(sæt) && /håndevaluering/.test(sæt) && !/håndvurdering/.test(sæt), `${hvor}: topbåndets sætning nævner modspil og håndevaluering`, sæt);
+      else tjek(/defence/.test(sæt) && /hand evaluation/.test(sæt), `${hvor}: topbåndets sætning nævner defence og hand evaluation`, sæt);
+      if (BILLEDER && lang === 'da' && b === 1280) {
+        await kør(`document.querySelector('#traenere').scrollIntoView(); true`);
+        await gem('nye-kort-1280.png');
+      }
+      if (BILLEDER && lang === 'da' && b === 390) {
+        await kør(`document.querySelector('#traenere .card[href$="#spilplan"]').scrollIntoView({ block: 'center' }); true`);
+        await gem('nye-kort-390.png');
+      }
+    }
+  }
+  if (BILLEDER) {
+    await åbn('', 320, '?lang=da', 700);
+    await kør(`document.querySelector('#traenere .card[href$="#spilplan"]').scrollIntoView({ block: 'center' }); true`);
+    await gem('nye-kort-320.png');
+    for (const b of [1280, 390, 320]) {
+      await åbn('', b, '?lang=da');
+      await gem(`forside-${b}.png`);
+    }
+  }
+} catch (e) {
+  tjek(false, 'testen kørte færdig', e.stack || e.message);
+} finally {
+  proc.kill();
+  server.s.close();
+  try { rmSync(profil, { recursive: true, force: true }); } catch {}
+}
+
+// Punkt 10: repoets tjek med de nye forventninger.
+if (!HURTIG) {
+  info('Punkt 10: repoets tjek');
+  for (const [prg, args] of [['python', ['tools/tjek_fagord.py']], ['python', ['tools/tjek_bydeform.py']], ['node', ['tools/tjek_kun_siden.mjs']], ['node', ['tools/tjek_ny_forside.mjs']]]) {
+    const r = spawnSync(prg, args, { cwd: ROD, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
+    const ud = `${r.stdout || ''}${r.stderr || ''}`.trim().split('\n');
+    tjek(r.status === 0, `${prg} ${args.join(' ')} er grøn`, ud.filter((l) => /FEJL|Fejl|fejl|Error/.test(l)).slice(0, 6).join(' | ') || ud.slice(-3).join(' | '));
+  }
+}
+
+console.log(fejl ? `\n${fejl} af ${antal} FEJL` : `\nAlt i orden (${antal} tjek)`);
+process.exit(fejl ? 1 : 0);

@@ -1,0 +1,106 @@
+/* Den fælles topbjælke på www.kontraktbridge.dk (../SPEC-navigation-og-layout.md, Topbjælken). Kilden er
+   Forside/assets/topbjaelke.css; Konventionstræneren, Fordelingstræneren og Post Mortem har en kopi byte for byte.
+   Mål og farver som Konventionstrænerens bjælke: sort #1a1a1a i fuld bredde, 7NT-logo på 36 px (30 px under 600 px),
+   Kontraktbridge i Manrope 800, piller med 14 px luft til siden og fokusring i #ff9f4a. Knapper og links har mindst 44 px
+   trykflade, så bjælken er 60 px høj ved alle bredder. Bjælken står i #topbjaelke, og menu-dialogen under 1000 px i
+   #tb-menu; alt er skrevet under de to id'er, så sidernes egen stil ikke rammer bjælken. */
+
+#topbjaelke{ display:block; margin:0; padding:0; border:0; background:#1a1a1a; color:#f2f3f4;
+  font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif; font-size:14px; line-height:20px; font-weight:600;
+  letter-spacing:normal; text-align:left; }
+#topbjaelke *, #topbjaelke *::before, #topbjaelke *::after, #tb-menu *, #tb-menu *::before, #tb-menu *::after, #tb-menu{ box-sizing:border-box; }
+#topbjaelke [hidden], #tb-menu[hidden], .tb-bag[hidden]{ display:none !important; }
+
+#topbjaelke .tb-bar{ display:flex; align-items:center; justify-content:space-between; gap:8px 20px; width:100%; margin:0; padding:8px 20px; }
+#topbjaelke .tb-venstre{ display:flex; align-items:center; min-width:0; }
+#topbjaelke .tb-hoejre{ display:flex; align-items:center; gap:4px; flex:none; }
+
+/* Logoet og Kontraktbridge er ét link til forsiden. */
+#topbjaelke .tb-brand, #tb-menu .tb-brand{ display:inline-flex; align-items:center; gap:10px; flex:none; min-width:44px; min-height:44px;
+  color:#fff; text-decoration:none; border-radius:12px; }
+#topbjaelke .tb-logo, #tb-menu .tb-logo{ display:inline-flex; align-items:center; justify-content:center; flex:none; width:36px; height:36px;
+  border-radius:9px; background:#ff9f4a; color:#1a1a1a; font:800 13px/1 Manrope, Inter, system-ui, sans-serif; letter-spacing:-.02em; }
+#topbjaelke .tb-navn, #tb-menu .tb-navn{ font:800 19px/1 Manrope, Inter, system-ui, sans-serif; letter-spacing:-.01em; white-space:nowrap; }
+#topbjaelke .tb-skille{ flex:none; margin:0 8px 0 10px; color:#8a8a8a; font-weight:400; }
+#topbjaelke .tb-sektion{ min-width:0; overflow:hidden; color:#f2f3f4; white-space:nowrap; text-overflow:ellipsis; }
+#topbjaelke a.tb-sektion{ display:inline-flex; align-items:center; min-height:44px; padding:0 8px; margin-left:-8px; border-radius:9999px; text-decoration:none; }
+#topbjaelke a.tb-sektion:hover{ background:rgba(255,255,255,.08); color:#fff; }
+
+/* Trænere ▾, Opslag ▾, Om mig og kontakt og sprogknappen som piller. Den aktive gruppe og Om mig på sin egen side har
+   samme markering som Konventionstrænerens aktive punkt. */
+#topbjaelke .tb-knap, #topbjaelke .tb-om{ display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 14px; border:0;
+  border-radius:9999px; background:transparent; color:#f2f3f4; font:inherit; text-decoration:none; white-space:nowrap; cursor:pointer; }
+#topbjaelke .tb-pil{ font-size:12px; line-height:1; color:#c9cdd2; transition:transform .15s ease; }
+#topbjaelke .tb-knap[aria-expanded="true"] .tb-pil{ transform:rotate(180deg); }
+#topbjaelke .tb-knap:hover, #topbjaelke .tb-om:hover, #topbjaelke .tb-knap[aria-expanded="true"]{ background:rgba(255,255,255,.08); color:#fff; }
+#topbjaelke .tb-knap[aria-current="true"], #topbjaelke .tb-om[aria-current="page"]{ background:rgba(255,255,255,.12); color:#fff; }
+#topbjaelke .tb-lang, #tb-menu .tb-lang{ min-width:44px; min-height:44px; padding:0 14px; border:0; border-radius:9999px; background:transparent;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.3); color:#f2f3f4; font:inherit; white-space:nowrap; cursor:pointer; }
+#topbjaelke .tb-lang{ margin-left:6px; }
+#topbjaelke .tb-lang:hover, #tb-menu .tb-lang:hover{ background:rgba(255,255,255,.08); color:#fff; }
+#topbjaelke .tb-burger{ display:none; align-items:center; justify-content:center; flex:none; width:44px; height:44px; padding:0; border:0;
+  border-radius:9999px; background:transparent; box-shadow:inset 0 0 0 1px rgba(255,255,255,.3); cursor:pointer; }
+#topbjaelke .tb-burger:hover{ background:rgba(255,255,255,.08); }
+
+/* Panelerne under knapperne: punkterne med undertitel som i menu-dialogen. */
+#topbjaelke .tb-gruppe{ position:relative; }
+#topbjaelke .tb-panel{ position:absolute; top:calc(100% + 12px); left:0; z-index:1000; width:360px; max-width:calc(100vw - 40px); padding:8px;
+  border-radius:16px; background:#1a1a1a; box-shadow:0 24px 40px -20px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.14); }
+#topbjaelke .tb-panel-opslag{ width:260px; }
+#topbjaelke .tb-liste{ display:flex; flex-direction:column; gap:2px; margin:0; padding:0; list-style:none; }
+#topbjaelke .tb-panel a, #tb-menu .tb-menu-gruppe a{ display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:48px;
+  padding:0 12px; border-radius:12px; color:#fff; text-decoration:none; font-size:15px; font-weight:600; }
+#tb-menu .tb-menu-gruppe a{ font-size:17px; }
+#topbjaelke .tb-panel a b, #tb-menu .tb-menu-gruppe a b{ font-weight:600; }
+#topbjaelke .tb-panel a span, #tb-menu .tb-menu-gruppe a span{ font-size:12px; font-weight:400; line-height:16px; color:#c9cdd2; text-align:right; }
+#topbjaelke .tb-lille a, #tb-menu .tb-menu-gruppe.tb-lille a{ min-height:44px; font-weight:400; }
+#tb-menu .tb-menu-gruppe.tb-lille a{ font-size:16px; }
+#topbjaelke .tb-panel a.tb-oversigt, #tb-menu .tb-menu-gruppe a.tb-oversigt{ min-height:44px; color:#ffc48f; font-size:14px; }
+#topbjaelke .tb-panel-fod{ margin-top:6px; padding-top:6px; border-top:1px solid #4a4a4a; }
+#topbjaelke .tb-panel a:hover, #topbjaelke .tb-panel a:focus-visible, #tb-menu .tb-menu-gruppe a:hover, #tb-menu .tb-menu-gruppe a:focus-visible{ background:rgba(255,255,255,.08); }
+#topbjaelke .tb-panel a[aria-current="page"], #tb-menu .tb-menu-gruppe a[aria-current="page"]{ background:rgba(255,255,255,.12); }
+
+/* Menu-dialogen under 1000 px som forsidens: begge grupper, Om mig og kontakt nederst, og logoet, sprogknappen og ✕
+   i øverste række. Resten af siden mørklægges. */
+.tb-bag{ position:fixed; inset:0; z-index:1000; background:rgba(26,26,26,.45); }
+#tb-menu{ position:fixed; top:12px; left:16px; right:16px; z-index:1001; display:flex; flex-direction:column; gap:18px; max-width:688px;
+  max-height:calc(100dvh - 24px); margin:0 auto; padding:14px 18px 22px; overflow-y:auto; border-radius:24px; background:#1a1a1a;
+  box-shadow:0 24px 40px -20px rgba(0,0,0,.55); color:#fff; font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size:14px; line-height:20px; font-weight:600; letter-spacing:normal; text-align:left; }
+#tb-menu .tb-menu-top{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+#tb-menu .tb-navn{ font-size:18px; }
+#tb-menu .tb-menu-knapper{ display:flex; align-items:center; gap:8px; flex:none; }
+#tb-menu .tb-luk{ display:inline-flex; align-items:center; justify-content:center; flex:none; width:44px; height:44px; padding:0; border:0;
+  border-radius:9999px; background:#ff9f4a; cursor:pointer; }
+#tb-menu .tb-luk:hover{ background:#ffc48f; }
+#tb-menu .tb-menu-gruppe{ display:flex; flex-direction:column; gap:4px; }
+#tb-menu .tb-menu-gruppe + .tb-menu-gruppe, #tb-menu .tb-menu-bund{ padding-top:10px; border-top:1px solid #4a4a4a; }
+#tb-menu .tb-menu-titel{ padding:0 12px 4px; font-size:11px; font-weight:600; letter-spacing:.08em; line-height:16px; color:#9aa0a6; text-transform:uppercase; }
+#tb-menu .tb-menu-bund{ display:flex; padding-top:12px; }
+#tb-menu .tb-menu-om{ display:inline-flex; flex:1; align-items:center; justify-content:center; min-height:48px; padding:12px 26px;
+  border-radius:24px; background:#ff9f4a; color:#1a1a1a; font-size:16px; font-weight:600; text-decoration:none; }
+#tb-menu .tb-menu-om:hover{ background:#ffc48f; }
+
+#topbjaelke a:focus-visible, #topbjaelke button:focus-visible, #tb-menu a:focus-visible, #tb-menu button:focus-visible{
+  outline:2px solid #ff9f4a; outline-offset:2px; }
+
+/* Under 1000 px står kun ☰ til højre; fra 1000 px er der ingen menu-dialog. */
+@media (max-width:999px){
+  #topbjaelke .tb-gruppe, #topbjaelke .tb-om, #topbjaelke .tb-lang{ display:none; }
+  #topbjaelke .tb-burger{ display:inline-flex; }
+}
+@media (min-width:1000px){
+  #tb-menu, .tb-bag{ display:none !important; }
+}
+/* Under 600 px er logoet 30 px, og ordet Kontraktbridge er skjult for øjet, så sektionens navn får pladsen; linket hedder
+   stadig Kontraktbridge. Forsiden, der intet sektionsnavn har, viser ordet selv (index.html). */
+@media (max-width:599px){
+  #topbjaelke .tb-bar{ padding:8px 12px; gap:8px; }
+  #topbjaelke .tb-logo, #tb-menu .tb-logo{ width:30px; height:30px; border-radius:8px; font-size:11px; }
+  #topbjaelke .tb-navn, #tb-menu .tb-navn{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden;
+    clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0; }
+  #topbjaelke .tb-skille{ display:none; }
+  #tb-menu{ padding:12px 14px 18px; }
+}
+@media (prefers-reduced-motion:reduce){ #topbjaelke .tb-pil{ transition:none; } }
+@media print{ #topbjaelke{ display:none; } }

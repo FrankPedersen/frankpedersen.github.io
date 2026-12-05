@@ -113,7 +113,8 @@ class Kontaktformularen(unittest.TestCase):
     def test_scriptet_sender_til_funktionens_adresse_uden_bibliotek(self):
         self.assertIn(f"const KONTAKT_API = '{API}'", self.html)
         self.assertIn('Beskeden kunne ikke sendes. Prøv igen senere.', self.html)
-        self.assertNotRegex(self.html, r'<script[^>]+src=')
+        # Det eneste hentede script er sitets egen topbjælke (../SPEC-navigation-og-layout.md); formularen bruger intet bibliotek.
+        self.assertEqual(re.findall(r'<script[^>]+src="([^"]+)"', self.html), ['../assets/topbjaelke.js'])
 
 
 if __name__ == '__main__':

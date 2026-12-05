@@ -303,7 +303,9 @@ try {
         tjek(s.navLabel === t(DATA.tekster.hovedmenu, lang), `${hvor}: menuen hedder ${t(DATA.tekster.hovedmenu, lang)}`, s.navLabel);
         tjek(s.brand && s.brand.href === '/' && s.brand.logo?.[0] === '7NT' && s.brand.logo?.[2] === 'true' && s.brand.navn === 'Kontraktbridge', `${hvor}: logoet og Kontraktbridge er ét link til forsiden`, JSON.stringify(s.brand));
         tjek(s.brand && s.brand.font === 'Manrope' && s.brand.vægt === '800', `${hvor}: Kontraktbridge står i Manrope 800`, JSON.stringify(s.brand && [s.brand.font, s.brand.vægt]));
-        if (b < 600) tjek(s.brand && !s.brand.navnSynligt && s.brand.label === 'Kontraktbridge', `${hvor}: ordet Kontraktbridge er skjult, og linket hedder Kontraktbridge`, JSON.stringify(s.brand));
+        // Under 600 px giver ordet Kontraktbridge plads til sektionens navn. Forsiden har kun logo og navn (specens tabel) og
+        // beholder ordet ved alle bredder.
+        if (b < 600 && side.sektion !== 'forside') tjek(s.brand && !s.brand.navnSynligt && s.brand.label === 'Kontraktbridge', `${hvor}: ordet Kontraktbridge er skjult, og linket hedder Kontraktbridge`, JSON.stringify(s.brand));
         else tjek(s.brand && s.brand.navnSynligt, `${hvor}: ordet Kontraktbridge står i bjælken`, JSON.stringify(s.brand));
         if (side.sektion !== 'forside') {
           tjek(s.brand && s.brand.logo?.[1] === (b < 600 ? 30 : 36), `${hvor}: logoet er ${b < 600 ? 30 : 36} px`, JSON.stringify(s.brand?.logo));
@@ -546,7 +548,8 @@ try {
       if (lang === 'da') tjek(/modspil/.test(sæt) && /håndevaluering/.test(sæt) && !/håndvurdering/.test(sæt), `${hvor}: topbåndets sætning nævner modspil og håndevaluering`, sæt);
       else tjek(/defence/.test(sæt) && /hand evaluation/.test(sæt), `${hvor}: topbåndets sætning nævner defence og hand evaluation`, sæt);
       if (BILLEDER && lang === 'da' && b === 1280) {
-        await kør(`document.querySelector('#traenere').scrollIntoView(); true`);
+        // Spilplan står i anden række og Modspil i tredje; Modspils kort nederst i vinduet viser begge.
+        await kør(`document.querySelector('#traenere .card[href$="#modspil"]').scrollIntoView({ block: 'end' }); scrollBy(0, 24); true`);
         await gem('nye-kort-1280.png');
       }
       if (BILLEDER && lang === 'da' && b === 390) {

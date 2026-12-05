@@ -2,10 +2,12 @@
 
     python tools/tjek_fagord.py
 
-Testen læser forsiden, Om mig og ordbogssidens egne tekster og fejler, hvis et af husets "Ikke"-ord står der.
+Testen læser forsiden, Om mig og ordbogssidens egne tekster og den fælles topbjælkes danske tekster
+(tools/topbjaelke.json) og fejler, hvis et af husets "Ikke"-ord står der.
 Ordbogens opslag må have de andre ord som alternative termer, der peger på husets ord; derfor læses ordbogens
 markdown uden linjerne med alternative termer, og ordbogssidens opslag og indeks springes over (de bygges fra den).
 """
+import json
 import pathlib
 import re
 import unittest
@@ -67,6 +69,27 @@ def dansk_tekst():
     ud.append(('ordbog/Dansk_bridgeordbog.md',
                '\n'.join(linje for linje in markdown.splitlines()
                          if not linje.startswith(('**Alternative termer:**', '**Engelsk:**')) and ' → ' not in linje)))
+    # Den fælles topbjælke (../SPEC-navigation-og-layout.md): punkterne, undertitlerne, sektionsnavnene og knappernes
+    # tekster på dansk, én pr. linje. Scriptet assets/topbjaelke.js tegner dem på alle sider.
+    ud.append(('tools/topbjaelke.json', '\n'.join(topbjaelkens_danske(
+        json.loads((ROD / 'tools' / 'topbjaelke.json').read_text(encoding='utf-8'))))))
+    return ud
+
+
+def topbjaelkens_danske(data):
+    """Alle danske tekster i topbjælkens kilde (værdierne under "da"), i filens rækkefølge og uden gentagelser."""
+    ud = []
+
+    def gå(x):
+        if isinstance(x, dict):
+            if isinstance(x.get('da'), str) and x['da'] not in ud:
+                ud.append(x['da'])
+            for v in x.values():
+                gå(v)
+        elif isinstance(x, list):
+            for v in x:
+                gå(v)
+    gå(data)
     return ud
 
 
@@ -74,6 +97,12 @@ class Fagord(unittest.TestCase):
     def test_sidens_danske_tekster_bruger_husets_ord(self):
         for navn, tekst in dansk_tekst():
             self.assertEqual(fund(tekst), [], navn)
+
+    def test_testen_læser_topbjælkens_tekster(self):
+        linjer = dict(dansk_tekst())['tools/topbjaelke.json'].splitlines()
+        for tekst in ('Trænere', 'Udspil og markeringer', 'Oversigt med dagens status →', 'Åbn menuen', 'Bridgeordbog'):
+            self.assertIn(tekst, linjer)
+        self.assertNotIn('Trainers', linjer)
 
     def test_husets_ord_t1_til_t3(self):
         self.assertEqual(fund('12 HCP'), [('HCP', 'hp')])

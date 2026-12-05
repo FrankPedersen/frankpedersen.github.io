@@ -154,7 +154,8 @@ class Ordbogssiden(unittest.TestCase):
         self.assertIn('data-en-placeholder=', self.html)
 
     def test_ingen_eksterne_scripts(self):
-        self.assertNotRegex(self.html, r'<script[^>]+src=')
+        # Det eneste hentede script er sitets egen topbjælke (../SPEC-navigation-og-layout.md).
+        self.assertEqual(re.findall(r'<script[^>]+src="([^"]+)"', self.html), ['../assets/topbjaelke.js'])
 
     def test_struktureret_data_definedtermset_med_et_definedterm_pr_opslag(self):
         blokke = re.findall(r'<script type="application/ld\+json">(.*?)</script>', self.html, re.S)

@@ -1,11 +1,20 @@
 // Accepttest for den fælles topbjælke (../SPEC-navigation-og-layout.md, del 2; 2a skriver den for forsidens fire sider,
-// 2b–2d tilføjer deres sider). Siderne vises fra en lille webserver i arbejdsmappen og åbnes i Chrome eller Edge uden
-// vindue. Kopierne i de andre repoer sammenlignes byte for byte med kilden; findes en kopi ikke endnu, meldes den som
-// "ikke lavet endnu" uden at fejle.
+// 2b–2d lægger deres sider i deres egen tools/topbjaelke-sider.json). Siderne står i en liste med sidens sti, sektionen,
+// om siden findes på engelsk, og den aktive gruppe og det aktive punkt (forsidens i tools/topbjaelke-sider.json). De
+// vises fra en lille webserver i arbejdsmappen eller fra --url og åbnes i Chrome eller Edge uden vindue. Kopierne i de
+// andre repoer sammenlignes byte for byte med kilden; findes en kopi eller en liste ikke endnu, meldes den som "ikke
+// lavet endnu" uden at fejle.
 //
-//   node tools/tjek_topbjaelke.mjs                    tjekker punkt 1–7, 9 og 10 (punkt 10 kører de andre tjek)
+//   node tools/tjek_topbjaelke.mjs                    tjekker punkt 1–7, 9 og 10 for forsidens sider (punkt 10 kører
+//                                                     de andre tjek)
 //   node tools/tjek_topbjaelke.mjs --hurtig           springer punkt 10 over
-//   node tools/tjek_topbjaelke.mjs --live             siderne fra www.kontraktbridge.dk (uden kopierne og punkt 10)
+//   node tools/tjek_topbjaelke.mjs --sider=fil --url=adresse
+//                                                     siderne i fil (fx et andet repos tools/topbjaelke-sider.json, stien
+//                                                     regnet fra mappen, scriptet køres i) fra adresse (fx repoets egen
+//                                                     server); punkt 6 og 9 kræver forsiden på listen, og punkt 10 køres
+//                                                     kun for forsidens liste
+//   node tools/tjek_topbjaelke.mjs --live             siderne fra www.kontraktbridge.dk (uden kopierne og punkt 10): alle
+//                                                     repoers lister, hver under sin rod
 //   node tools/tjek_topbjaelke.mjs --billeder=mappe   gemmer bjælken, et åbent panel, burgermenuen og de to nye kort
 //                                                     ved 1280, 390 og 320 px
 //   node tools/tjek_topbjaelke.mjs --skriv            lægger tools/topbjaelke.json ind i assets/topbjaelke.js og stopper
@@ -15,14 +24,17 @@ import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
-import { extname, join, normalize } from 'node:path';
+import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROD = fileURLToPath(new URL('..', import.meta.url));
 const ARG = process.argv.slice(2);
+const valg = (navn) => ARG.find((a) => a.startsWith(`--${navn}=`))?.slice(navn.length + 3);
 const LIVE = ARG.includes('--live');
 const HURTIG = ARG.includes('--hurtig') || LIVE;
-const BILLEDER = ARG.find((a) => a.startsWith('--billeder='))?.slice('--billeder='.length);
+const BILLEDER = valg('billeder');
+const SIDER_FIL = valg('sider');
+const URL_VALG = valg('url')?.replace(/\/*$/, '/');
 const SITE = 'https://www.kontraktbridge.dk/';
 const KILDE = join(ROD, 'tools', 'topbjaelke.json');
 const SCRIPT = join(ROD, 'assets', 'topbjaelke.js');
@@ -54,13 +66,41 @@ if (!CHROME) {
   process.exit(2);
 }
 
-/** Forsidens fire sider med sektionen fra specens tabel (Sektionens navn). */
-const SIDER = [
-  { sti: '', sektion: 'forside' },
-  { sti: 'om-mig/', sektion: 'om-mig' },
-  { sti: 'ordbog/', sektion: 'ordbog' },
-  { sti: 'scoring/', sektion: 'scoring' },
-];
+const stop = (tekst) => { console.error(tekst); process.exit(2); };
+/** Sidelisterne (specens "Kontrollen"): forsidens egen eller den fra --sider, og med --live også de andre repoers. */
+const EGEN_LISTE = join(ROD, 'tools', 'topbjaelke-sider.json');
+const ens = (a, b) => (process.platform === 'win32' ? a.toLowerCase() === b.toLowerCase() : a === b);
+const EGEN = !SIDER_FIL || ens(resolve(SIDER_FIL), EGEN_LISTE);
+const LISTER = SIDER_FIL ? [[resolve(SIDER_FIL), SIDER_FIL]] : [[EGEN_LISTE, 'tools/topbjaelke-sider.json']];
+if (LIVE && !SIDER_FIL) {
+  for (const repo of ['Konventionstræner', 'Fordelingstræneren', 'Postmortem']) {
+    const vis = `../${repo}/tools/topbjaelke-sider.json`;
+    if (existsSync(join(ROD, vis))) LISTER.push([join(ROD, vis), vis]);
+    else console.log(`---- ${vis}: ikke lavet endnu`);
+  }
+}
+if (!EGEN && !LIVE && !URL_VALG) stop(`--sider=${SIDER_FIL} kræver --url (repoets egen server) eller --live; scriptets egen webserver viser kun Forside.`);
+const PUNKTER = new Set([...DATA.traenere, DATA.oversigt, ...DATA.opslag, DATA.omMig].map((p) => p.id));
+/** En liste: { rod, sider: [{ sti, sektion, engelsk, gruppe, punkt }] }. rod er listens sted på www.kontraktbridge.dk. */
+const læsListe = ([fil, vis]) => {
+  let l;
+  try { l = JSON.parse(readFileSync(fil, 'utf8')); } catch (e) { stop(`${vis} kan ikke læses: ${e.message}`); }
+  if (typeof l.rod !== 'string' || !l.rod.startsWith('/') || !l.rod.endsWith('/')) stop(`${vis}: rod skal begynde og slutte med /`);
+  if (!Array.isArray(l.sider) || !l.sider.length) stop(`${vis}: listen sider mangler eller er tom`);
+  return l.sider.map((s, i) => {
+    const hvor = `${vis}, side ${i + 1}`;
+    if (typeof s.sti !== 'string' || s.sti.startsWith('/')) stop(`${hvor}: sti skal være en tekst uden / først`);
+    if (!DATA.sektioner[s.sektion]) stop(`${hvor}: sektionen "${s.sektion}" står ikke under sektioner i tools/topbjaelke.json`);
+    if (typeof s.engelsk !== 'boolean') stop(`${hvor}: engelsk skal være true eller false`);
+    if (s.gruppe !== null && !DATA.grupper[s.gruppe]) stop(`${hvor}: gruppen "${s.gruppe}" står ikke under grupper i tools/topbjaelke.json (null for ingen)`);
+    if (s.punkt !== null && !PUNKTER.has(s.punkt)) stop(`${hvor}: punktet "${s.punkt}" står ikke i tools/topbjaelke.json (null for intet)`);
+    return { ...s, rod: l.rod, navn: l.rod.slice(1) + s.sti || 'forsiden', sprog: s.engelsk ? ['da', 'en'] : ['da'] };
+  });
+};
+const SIDER = LISTER.flatMap(læsListe);
+const FORSIDE = SIDER.find((s) => s.sektion === 'forside');
+/** Siden til fokusringen og skærmbillederne af panelerne og burgeren: ordbogen, ellers den første side efter forsiden. */
+const UNDERSIDE = SIDER.find((s) => s.sektion === 'ordbog') ?? SIDER.find((s) => s !== FORSIDE) ?? SIDER[0];
 const BREDDER = [1280, 999, 390, 320];
 /** Kopierne i de andre repoer (2b–2d). */
 const KOPIER = [
@@ -118,8 +158,15 @@ async function webserver() {
   await new Promise((r) => s.listen(0, '127.0.0.1', r));
   return { s, url: `http://127.0.0.1:${s.address().port}/` };
 }
-const server = LIVE ? { s: { close() {} }, url: SITE } : await webserver();
+const server = LIVE || URL_VALG ? { s: { close() {} }, url: URL_VALG ?? SITE } : await webserver();
 const URL0 = server.url;
+/** Sidens adresse: under --url eller scriptets webserver, og med --live under listens rod. ?lang= står før #. */
+const adresse = (side, query = '') => {
+  const i = side.sti.indexOf('#');
+  const vej = i < 0 ? side.sti : side.sti.slice(0, i);
+  const hash = i < 0 ? '' : side.sti.slice(i);
+  return URL0 + (LIVE ? side.rod.slice(1) : '') + vej + (query && vej.includes('?') ? `&${query.slice(1)}` : query) + hash;
+};
 
 const profil = mkdtempSync(join(tmpdir(), 'topbjaelke-'));
 const port = 9300 + Math.floor(Math.random() * 500);
@@ -148,9 +195,12 @@ const størrelse = async (b, h = 900) => {
   bredde = b;
   await send('Emulation.setDeviceMetricsOverride', { width: b, height: h, deviceScaleFactor: 1, mobile: b < 600 });
 };
-const åbn = async (sti, b, query = '', h = 900) => {
+const åbn = async (side, b, query = '', h = 900) => {
   await størrelse(b, h);
-  await send('Page.navigate', { url: URL0 + sti + query });
+  const url = adresse(side, query);
+  // En adresse med # åbnes fra en tom side; ellers skifter browseren kun # og henter ikke siden igen.
+  if (url.includes('#')) await send('Page.navigate', { url: 'about:blank' });
+  await send('Page.navigate', { url });
   for (let i = 0; i < 50; i++) {
     await vent(100);
     if (await kør(`document.readyState === 'complete'`)) break;
@@ -280,11 +330,10 @@ const forventet = (lang) => ({
     { titel: t(DATA.grupper.opslag, lang), links: DATA.opslag.map((p) => [t(p.navn, lang), p.href]) },
   ],
 });
-/** Den aktive gruppe og det aktive punkt (adressen) på en side. */
-const aktiv = (sektion) => {
-  const s = DATA.sektioner[sektion];
+/** Den aktive gruppe og det aktive punkt (adressen) på en side, som sidelisten giver dem. */
+const aktiv = (side) => {
   const alle = [...DATA.traenere, DATA.oversigt, ...DATA.opslag, DATA.omMig];
-  return { gruppe: s.gruppe, href: s.punkt ? alle.find((p) => p.id === s.punkt).href : null };
+  return { gruppe: side.gruppe, href: side.punkt ? alle.find((p) => p.id === side.punkt).href : null };
 };
 
 try {
@@ -293,11 +342,11 @@ try {
   const højder = {};
   for (const side of SIDER) {
     for (const b of BREDDER) {
-      for (const lang of ['da', 'en']) {
-        await åbn(side.sti, b, `?lang=${lang}`);
+      for (const lang of side.sprog) {
+        await åbn(side, b, `?lang=${lang}`);
         const f = forventet(lang);
         const s = await kør(BJÆLKEN);
-        const hvor = `${side.sti || 'forsiden'} ved ${b} px på ${lang === 'da' ? 'dansk' : 'engelsk'}`;
+        const hvor = `${side.navn} ved ${b} px på ${lang === 'da' ? 'dansk' : 'engelsk'}`;
         if (!s) { tjek(false, `${hvor}: bjælken står på siden (#topbjaelke)`); continue; }
         const sek = DATA.sektioner[side.sektion];
         tjek(s.navLabel === t(DATA.tekster.hovedmenu, lang), `${hvor}: menuen hedder ${t(DATA.tekster.hovedmenu, lang)}`, s.navLabel);
@@ -330,10 +379,12 @@ try {
       }
     }
   }
-  for (const [hvor, set] of Object.entries(højder)) tjek(set.size === 1, `Bjælken har samme højde på Om mig, ordbogen og Scoring i bridge ved ${hvor.replace(' ', ' px på ')}`, [...set].join(', '));
+  const underNavne = [...new Set(SIDER.filter((s) => s.sektion !== 'forside').map((s) => t(DATA.sektioner[s.sektion].navn, 'da')))];
+  const underTekst = underNavne.length > 1 ? `${underNavne.slice(0, -1).join(', ')} og ${underNavne.at(-1)}` : underNavne[0];
+  for (const [hvor, set] of Object.entries(højder)) tjek(set.size === 1, `Bjælken har samme højde på ${underTekst} ved ${hvor.replace(' ', ' px på ')}`, [...set].join(', '));
 
   // Fokusringen er orange (#ff9f4a).
-  await åbn('ordbog/', 1280, '?lang=da');
+  await åbn(UNDERSIDE, 1280, '?lang=da');
   await kør(`document.body.focus(); true`);
   let ring = null;
   for (let i = 0; i < 4 && !ring; i++) {
@@ -345,11 +396,11 @@ try {
   // Punkt 2 og 4: panelerne og den aktive markering fra 1000 px.
   info('Punkt 2 og 4: panelerne og den aktive markering');
   for (const side of SIDER) {
-    for (const lang of ['da', 'en']) {
-      await åbn(side.sti, 1280, `?lang=${lang}`);
+    for (const lang of side.sprog) {
+      await åbn(side, 1280, `?lang=${lang}`);
       const f = forventet(lang);
-      const a = aktiv(side.sektion);
-      const hvor = `${side.sti || 'forsiden'} på ${lang === 'da' ? 'dansk' : 'engelsk'}`;
+      const a = aktiv(side);
+      const hvor = `${side.navn} på ${lang === 'da' ? 'dansk' : 'engelsk'}`;
       const s = await kør(BJÆLKEN);
       if (!s || s.grupper.length !== 2) { tjek(false, `${hvor}: bjælken har grupperne Trænere og Opslag`, JSON.stringify(s?.grupper)); continue; }
       for (const g of s.grupper) {
@@ -357,7 +408,7 @@ try {
         const erAktiv = a.gruppe === navn;
         tjek(erAktiv ? g.current === 'true' && g.baggrund === MARKERET : g.current === null && g.baggrund !== MARKERET, `${hvor}: ${g.navn} ${erAktiv ? 'er markeret med aria-current="true"' : 'er ikke markeret'}`, JSON.stringify(g));
       }
-      if (side.sektion === 'om-mig') tjek(s.om.current === 'page' && s.om.baggrund === MARKERET, `${hvor}: Om mig og kontakt er markeret med aria-current="page"`, JSON.stringify(s.om));
+      if (side.punkt === DATA.omMig.id) tjek(s.om.current === 'page' && s.om.baggrund === MARKERET, `${hvor}: Om mig og kontakt er markeret med aria-current="page"`, JSON.stringify(s.om));
       else tjek(s.om.current === null && s.om.baggrund !== MARKERET, `${hvor}: Om mig og kontakt er ikke markeret`, JSON.stringify(s.om));
 
       for (const navn of ['traenere', 'opslag']) {
@@ -378,7 +429,7 @@ try {
         tjek(p && p.små.length === 0, `${hvor}: punkterne i ${navn} har mindst 44 px trykflade`, JSON.stringify(p?.små));
         const forventetAktiv = a.gruppe === navn && a.href ? [a.href] : [];
         tjek(p && JSON.stringify(p.current) === JSON.stringify(forventetAktiv) && JSON.stringify(p.markeret) === JSON.stringify(forventetAktiv), `${hvor}: det aktive punkt i ${navn} er ${forventetAktiv[0] || 'intet'}`, JSON.stringify([p?.current, p?.markeret]));
-        if (BILLEDER && lang === 'da' && side.sektion === 'ordbog') await gem(`panel-${navn}-1280.png`);
+        if (BILLEDER && lang === 'da' && side === UNDERSIDE) await gem(`panel-${navn}-1280.png`);
         // Esc lukker, og fokus går tilbage til knappen.
         await tast('Escape', 'Escape', 27);
         p = await kør(PANEL(navn));
@@ -423,11 +474,11 @@ try {
   info('Punkt 3 og 4: burgeren');
   for (const side of SIDER) {
     for (const b of [999, 390, 320]) {
-      for (const lang of ['da', 'en']) {
-        await åbn(side.sti, b, `?lang=${lang}`);
+      for (const lang of side.sprog) {
+        await åbn(side, b, `?lang=${lang}`);
         const f = forventet(lang);
-        const a = aktiv(side.sektion);
-        const hvor = `${side.sti || 'forsiden'} ved ${b} px på ${lang === 'da' ? 'dansk' : 'engelsk'}`;
+        const a = aktiv(side);
+        const hvor = `${side.navn} ved ${b} px på ${lang === 'da' ? 'dansk' : 'engelsk'}`;
         let m = await kør(MENUEN);
         tjek(m && !m.åben && m.udvidet === 'false', `${hvor}: menuen er lukket fra start`, JSON.stringify(m && [m.åben, m.udvidet]));
         await kør(`(() => { const k = document.querySelector('#topbjaelke button.tb-burger'); if (k) { k.focus(); k.click(); } return true; })()`);
@@ -451,7 +502,7 @@ try {
         // Punkt 7 i menuen.
         tjek(m.små.length === 0, `${hvor}: knapper og links i menuen har mindst 44 px trykflade`, JSON.stringify(m.små));
         tjek(m.ud <= 0, `${hvor}: ingen vandret scroll med menuen åben`, `${m.ud} px`);
-        if (BILLEDER && lang === 'da' && side.sektion === 'ordbog' && b !== 999) await gem(`burger-${b}.png`);
+        if (BILLEDER && lang === 'da' && side === UNDERSIDE && b !== 999) await gem(`burger-${b}.png`);
         // Fokus bliver i menuen.
         for (let i = 0; i < 22; i++) await tast('Tab', 'Tab', 9);
         tjek(await kør(`!!document.getElementById('tb-menu')?.contains(document.activeElement)`), `${hvor}: Tab bliver i menuen`);
@@ -479,55 +530,71 @@ try {
   // Punkt 5: menuen og sidefoden har den fælles liste på alle sider.
   info('Punkt 5: sidefoden');
   for (const side of SIDER) {
-    for (const lang of ['da', 'en']) {
+    for (const lang of side.sprog) {
       for (const b of [1280, 390]) {
-        await åbn(side.sti, b, `?lang=${lang}`);
+        await åbn(side, b, `?lang=${lang}`);
         const fod = await kør(SIDEFODEN);
-        tjek(JSON.stringify(fod) === JSON.stringify(forventet(lang).fod), `Sidefoden på ${side.sti || 'forsiden'} ved ${b} px på ${lang === 'da' ? 'dansk' : 'engelsk'}: den fælles liste uden undertitler`, JSON.stringify(fod));
+        tjek(JSON.stringify(fod) === JSON.stringify(forventet(lang).fod), `Sidefoden på ${side.navn} ved ${b} px på ${lang === 'da' ? 'dansk' : 'engelsk'}: den fælles liste uden undertitler`, JSON.stringify(fod));
       }
     }
   }
 
   // Punkt 6: sproget følger med på tværs af sitet (gemmes under lang).
   info('Punkt 6: sproget');
-  await åbn('', 1280);
-  await kør(`localStorage.clear(); true`);
-  await åbn('', 1280);
-  const da = await kør(`({ lang: document.documentElement.lang, knap: document.getElementById('langBtn')?.textContent.trim() })`);
-  tjek(da.lang === 'da' && da.knap === 'English', 'Forsiden er på dansk fra start', JSON.stringify(da));
-  await kør(`document.getElementById('langBtn')?.click(); true`);
-  await vent(900);
-  await kør('document.fonts.ready.then(() => true)');
-  const gemt = await kør(`({ lang: document.documentElement.lang, gemt: localStorage.getItem('lang') })`);
-  tjek(gemt.lang === 'en' && gemt.gemt === 'en', 'English på forsiden gemmes under lang', JSON.stringify(gemt));
-  for (const side of SIDER.slice(1)) {
-    await åbn(side.sti, 1280);
-    const s = await kør(BJÆLKEN);
-    const lang = await kør('document.documentElement.lang');
-    tjek(lang === 'en' && s && s.grupper[0]?.navn === 'Trainers' && s.lang?.tekst === 'Dansk', `${side.sti} følger med på engelsk`, JSON.stringify([lang, s?.grupper, s?.lang]));
+  const følgere = SIDER.filter((s) => s !== FORSIDE && s.engelsk);
+  const følgerMed = async () => {
+    for (const side of følgere) {
+      await åbn(side, 1280);
+      const s = await kør(BJÆLKEN);
+      const lang = await kør('document.documentElement.lang');
+      tjek(lang === 'en' && s && s.grupper[0]?.navn === 'Trainers' && s.lang?.tekst === 'Dansk', `${side.navn} følger med på engelsk`, JSON.stringify([lang, s?.grupper, s?.lang]));
+    }
+  };
+  if (FORSIDE?.engelsk) {
+    await åbn(FORSIDE, 1280);
+    await kør(`localStorage.clear(); true`);
+    await åbn(FORSIDE, 1280);
+    const da = await kør(`({ lang: document.documentElement.lang, knap: document.getElementById('langBtn')?.textContent.trim() })`);
+    tjek(da.lang === 'da' && da.knap === 'English', 'Forsiden er på dansk fra start', JSON.stringify(da));
+    await kør(`document.getElementById('langBtn')?.click(); true`);
+    await vent(900);
+    await kør('document.fonts.ready.then(() => true)');
+    const gemt = await kør(`({ lang: document.documentElement.lang, gemt: localStorage.getItem('lang') })`);
+    tjek(gemt.lang === 'en' && gemt.gemt === 'en', 'English på forsiden gemmes under lang', JSON.stringify(gemt));
+    await følgerMed();
+    await kør(`document.getElementById('langBtn')?.click(); true`);
+    await vent(900);
+    await åbn(FORSIDE, 1280);
+    const tilbage = await kør(`({ lang: document.documentElement.lang, gemt: localStorage.getItem('lang') })`);
+    tjek(tilbage.lang === 'da' && tilbage.gemt === 'da', 'Dansk på en anden side følger med tilbage til forsiden', JSON.stringify(tilbage));
+  } else if (følgere.length) {
+    // Forsiden står ikke på listen (et andet repos sider fra dets egen server): English lægges under lang, som
+    // forsidens sprogknap gør, og Dansk på den sidste side skal gemmes samme sted.
+    await åbn(følgere[0], 1280);
+    await kør(`localStorage.clear(); localStorage.setItem('lang', 'en'); true`);
+    await følgerMed();
+    await kør(`document.getElementById('langBtn')?.click(); true`);
+    await vent(900);
+    const gemt = await kør(`({ lang: document.documentElement.lang, gemt: localStorage.getItem('lang') })`);
+    tjek(gemt.lang === 'da' && gemt.gemt === 'da', `Dansk på ${følgere.at(-1).navn} gemmes under lang`, JSON.stringify(gemt));
   }
-  await kør(`document.getElementById('langBtn')?.click(); true`);
-  await vent(900);
-  await åbn('', 1280);
-  const tilbage = await kør(`({ lang: document.documentElement.lang, gemt: localStorage.getItem('lang') })`);
-  tjek(tilbage.lang === 'da' && tilbage.gemt === 'da', 'Dansk på en anden side følger med tilbage til forsiden', JSON.stringify(tilbage));
-  console.log('---- Konventionstræneren og Trænere læser lang fra 2b og 2c: ikke lavet endnu');
+  if (!SIDER.some((s) => s.sektion === 'konventionstraener' || s.sektion === 'traenere')) console.log('---- Konventionstræneren og Trænere læser lang fra 2b og 2c: ikke lavet endnu');
 
   // Punkt 7: ingen vandret scroll ved 320 px på hele siden.
   info('Punkt 7: 320 px');
   for (const side of SIDER) {
-    for (const lang of ['da', 'en']) {
-      await åbn(side.sti, 320, `?lang=${lang}`, 700);
+    for (const lang of side.sprog) {
+      await åbn(side, 320, `?lang=${lang}`, 700);
       const ud = await kør('document.documentElement.scrollWidth - document.documentElement.clientWidth');
-      tjek(ud <= 0, `${side.sti || 'forsiden'} ved 320 px på ${lang === 'da' ? 'dansk' : 'engelsk'}: ingen vandret scroll`, `${ud} px`);
+      tjek(ud <= 0, `${side.navn} ved 320 px på ${lang === 'da' ? 'dansk' : 'engelsk'}: ingen vandret scroll`, `${ud} px`);
     }
   }
 
   // Punkt 9: forsidens "Alle trænere" og topbåndets sætning.
-  info('Punkt 9: forsiden');
-  for (const lang of ['da', 'en']) {
+  info(FORSIDE ? 'Punkt 9: forsiden' : 'Punkt 9: forsiden står ikke på listen');
+  for (const lang of FORSIDE ? FORSIDE.sprog : []) {
     for (const b of [1280, 390]) {
-      await åbn('', b, `?lang=${lang}`);
+      await åbn(FORSIDE, b, `?lang=${lang}`);
       const hvor = `Forsiden ved ${b} px på ${lang === 'da' ? 'dansk' : 'engelsk'}`;
       const k = await kør(`(() => {
         const synlige = (x) => [...document.querySelectorAll(x)].filter((e) => e.getClientRects().length);
@@ -565,12 +632,12 @@ try {
       }
     }
   }
-  if (BILLEDER) {
-    await åbn('', 320, '?lang=da', 700);
+  if (BILLEDER && FORSIDE) {
+    await åbn(FORSIDE, 320, '?lang=da', 700);
     await kør(`document.querySelector('#traenere .card[href$="#spilplan"]').scrollIntoView({ block: 'center' }); true`);
     await gem('nye-kort-320.png');
     for (const b of [1280, 390, 320]) {
-      await åbn('', b, '?lang=da');
+      await åbn(FORSIDE, b, '?lang=da');
       await gem(`forside-${b}.png`);
     }
   }
@@ -582,8 +649,8 @@ try {
   try { rmSync(profil, { recursive: true, force: true }); } catch {}
 }
 
-// Punkt 10: repoets tjek med de nye forventninger.
-if (!HURTIG) {
+// Punkt 10: repoets tjek med de nye forventninger (kun med forsidens egen liste).
+if (!HURTIG && EGEN) {
   info('Punkt 10: repoets tjek');
   for (const [prg, args] of [['python', ['tools/tjek_fagord.py']], ['python', ['tools/tjek_bydeform.py']], ['node', ['tools/tjek_kun_siden.mjs']], ['node', ['tools/tjek_ny_forside.mjs']]]) {
     const r = spawnSync(prg, args, { cwd: ROD, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });

@@ -14,7 +14,8 @@
 //                                                     server); punkt 6 og 9 kræver forsiden på listen, og punkt 10 køres
 //                                                     kun for forsidens liste
 //   node tools/tjek_topbjaelke.mjs --live             siderne fra www.kontraktbridge.dk (uden kopierne og punkt 10): alle
-//                                                     repoers lister, hver under sin rod
+//                                                     repoers lister, hver under sin rod; sider med "live": false springes
+//                                                     over, og antallet skrives
 //   node tools/tjek_topbjaelke.mjs --billeder=mappe   gemmer bjælken, et åbent panel, burgermenuen og de to nye kort
 //                                                     ved 1280, 390 og 320 px
 //   node tools/tjek_topbjaelke.mjs --skriv            lægger tools/topbjaelke.json ind i assets/topbjaelke.js og stopper
@@ -81,8 +82,9 @@ if (LIVE && !SIDER_FIL) {
 }
 if (!EGEN && !LIVE && !URL_VALG) stop(`--sider=${SIDER_FIL} kræver --url (repoets egen server) eller --live; scriptets egen webserver viser kun Forside.`);
 const PUNKTER = new Set([...DATA.traenere, DATA.oversigt, ...DATA.opslag, DATA.omMig].map((p) => p.id));
-/** En liste: { rod, sider: [{ sti, sektion, engelsk, gruppe, punkt, under }] }. rod er listens sted på www.kontraktbridge.dk,
- *  og under (valgfrit) siger, at siden er en underskærm, hvor sektionsnavnet er et link til sektionens forside. */
+/** En liste: { rod, sider: [{ sti, sektion, engelsk, gruppe, punkt, under, live }] }. rod er listens sted på
+ *  www.kontraktbridge.dk, under (valgfrit) siger, at siden er en underskærm, hvor sektionsnavnet er et link til sektionens
+ *  forside, og live: false (valgfrit), at siden kun kan vises lokalt (fx med testdata), så --live springer den over. */
 const læsListe = ([fil, vis]) => {
   let l;
   try { l = JSON.parse(readFileSync(fil, 'utf8')); } catch (e) { stop(`${vis} kan ikke læses: ${e.message}`); }
@@ -94,12 +96,16 @@ const læsListe = ([fil, vis]) => {
     if (!DATA.sektioner[s.sektion]) stop(`${hvor}: sektionen "${s.sektion}" står ikke under sektioner i tools/topbjaelke.json`);
     if (typeof s.engelsk !== 'boolean') stop(`${hvor}: engelsk skal være true eller false`);
     if (s.under !== undefined && typeof s.under !== 'boolean') stop(`${hvor}: under skal være true eller false, når feltet står der`);
+    if (s.live !== undefined && typeof s.live !== 'boolean') stop(`${hvor}: live skal være true eller false, når feltet står der`);
     if (s.gruppe !== null && !DATA.grupper[s.gruppe]) stop(`${hvor}: gruppen "${s.gruppe}" står ikke under grupper i tools/topbjaelke.json (null for ingen)`);
     if (s.punkt !== null && !PUNKTER.has(s.punkt)) stop(`${hvor}: punktet "${s.punkt}" står ikke i tools/topbjaelke.json (null for intet)`);
     return { ...s, rod: l.rod, navn: l.rod.slice(1) + s.sti || 'forsiden', sprog: s.engelsk ? ['da', 'en'] : ['da'] };
   });
 };
-const SIDER = LISTER.flatMap(læsListe);
+const ALLE_SIDER = LISTER.flatMap(læsListe);
+const SIDER = LIVE ? ALLE_SIDER.filter((s) => s.live !== false) : ALLE_SIDER;
+if (LIVE) console.log(`---- ${ALLE_SIDER.length - SIDER.length} sider med "live": false er sprunget over`);
+if (!SIDER.length) stop('Der er ingen sider at tjekke.');
 const FORSIDE = SIDER.find((s) => s.sektion === 'forside');
 /** Siden til fokusringen og skærmbillederne af panelerne og burgeren: ordbogen, ellers den første side efter forsiden. */
 const UNDERSIDE = SIDER.find((s) => s.sektion === 'ordbog') ?? SIDER.find((s) => s !== FORSIDE) ?? SIDER[0];

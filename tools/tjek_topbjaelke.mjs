@@ -81,7 +81,8 @@ if (LIVE && !SIDER_FIL) {
 }
 if (!EGEN && !LIVE && !URL_VALG) stop(`--sider=${SIDER_FIL} kræver --url (repoets egen server) eller --live; scriptets egen webserver viser kun Forside.`);
 const PUNKTER = new Set([...DATA.traenere, DATA.oversigt, ...DATA.opslag, DATA.omMig].map((p) => p.id));
-/** En liste: { rod, sider: [{ sti, sektion, engelsk, gruppe, punkt }] }. rod er listens sted på www.kontraktbridge.dk. */
+/** En liste: { rod, sider: [{ sti, sektion, engelsk, gruppe, punkt, under }] }. rod er listens sted på www.kontraktbridge.dk,
+ *  og under (valgfrit) siger, at siden er en underskærm, hvor sektionsnavnet er et link til sektionens forside. */
 const læsListe = ([fil, vis]) => {
   let l;
   try { l = JSON.parse(readFileSync(fil, 'utf8')); } catch (e) { stop(`${vis} kan ikke læses: ${e.message}`); }
@@ -92,6 +93,7 @@ const læsListe = ([fil, vis]) => {
     if (typeof s.sti !== 'string' || s.sti.startsWith('/')) stop(`${hvor}: sti skal være en tekst uden / først`);
     if (!DATA.sektioner[s.sektion]) stop(`${hvor}: sektionen "${s.sektion}" står ikke under sektioner i tools/topbjaelke.json`);
     if (typeof s.engelsk !== 'boolean') stop(`${hvor}: engelsk skal være true eller false`);
+    if (s.under !== undefined && typeof s.under !== 'boolean') stop(`${hvor}: under skal være true eller false, når feltet står der`);
     if (s.gruppe !== null && !DATA.grupper[s.gruppe]) stop(`${hvor}: gruppen "${s.gruppe}" står ikke under grupper i tools/topbjaelke.json (null for ingen)`);
     if (s.punkt !== null && !PUNKTER.has(s.punkt)) stop(`${hvor}: punktet "${s.punkt}" står ikke i tools/topbjaelke.json (null for intet)`);
     return { ...s, rod: l.rod, navn: l.rod.slice(1) + s.sti || 'forsiden', sprog: s.engelsk ? ['da', 'en'] : ['da'] };
@@ -249,7 +251,7 @@ const BJÆLKEN = `(() => {
     baggrund: getComputedStyle(rod).backgroundColor,
     navLabel: nav && nav.getAttribute('aria-label'),
     brand: brand && { href: brand.getAttribute('href'), label: brand.getAttribute('aria-label'), navnSynligt: synlig(navn) && navn.getBoundingClientRect().width > 2, navn: tekst(navn), font: navnStil && navnStil.fontFamily.split(',')[0].replace(/"/g, '').trim(), vægt: navnStil && navnStil.fontWeight, logo: logo && [tekst(logo), Math.round(logo.getBoundingClientRect().width), logo.getAttribute('aria-hidden')] },
-    sektion: sektion && { tekst: tekst(sektion), tag: sektion.tagName.toLowerCase(), current: sektion.getAttribute('aria-current'), synlig: synlig(sektion) },
+    sektion: sektion && { tekst: tekst(sektion), tag: sektion.tagName.toLowerCase(), href: sektion.getAttribute('href'), current: sektion.getAttribute('aria-current'), synlig: synlig(sektion) },
     grupper: grupper.map((g) => ({ navn: tekst(g).replace(/\\s*▾$/, ''), synlig: synlig(g), udvidet: g.getAttribute('aria-expanded'), current: g.getAttribute('aria-current'), baggrund: getComputedStyle(g).backgroundColor, panel: g.getAttribute('aria-controls') })),
     om: om && { tekst: tekst(om), href: om.getAttribute('href'), synlig: synlig(om), current: om.getAttribute('aria-current'), baggrund: getComputedStyle(om).backgroundColor },
     lang: lang && { tekst: tekst(lang), synlig: synlig(lang), iBjælken: rod.contains(lang) },
@@ -361,7 +363,8 @@ try {
           tjek(s.baggrund === SORT && s.bredde === b, `${hvor}: sort bjælke i fuld bredde`, JSON.stringify([s.baggrund, s.bredde]));
           (højder[`${b} ${lang}`] ??= new Set()).add(s.højde);
         }
-        if (sek.navn) tjek(s.sektion && s.sektion.synlig && s.sektion.tekst === t(sek.navn, lang) && s.sektion.tag !== 'a' && s.sektion.current === 'page', `${hvor}: sektionen "${t(sek.navn, lang)}" står som tekst med aria-current="page"`, JSON.stringify(s.sektion));
+        if (sek.navn && side.under) tjek(s.sektion && s.sektion.synlig && s.sektion.tekst === t(sek.navn, lang) && s.sektion.tag === 'a' && s.sektion.href === sek.href && s.sektion.current === null, `${hvor}: sektionen "${t(sek.navn, lang)}" er et link til sektionens forside`, JSON.stringify(s.sektion));
+        else if (sek.navn) tjek(s.sektion && s.sektion.synlig && s.sektion.tekst === t(sek.navn, lang) && s.sektion.tag !== 'a' && s.sektion.current === 'page', `${hvor}: sektionen "${t(sek.navn, lang)}" står som tekst med aria-current="page"`, JSON.stringify(s.sektion));
         else tjek(!s.sektion || !s.sektion.synlig, `${hvor}: intet sektionsnavn (kun logo og navn)`, JSON.stringify(s.sektion));
         if (b >= 1000) {
           tjek(JSON.stringify(s.grupper.filter((g) => g.synlig).map((g) => g.navn)) === JSON.stringify(f.grupper), `${hvor}: ${f.grupper.join(' ▾ og ')} ▾`, JSON.stringify(s.grupper));

@@ -12,13 +12,15 @@
     { "id": "spilplan", "navn": { "da": "Spilplan", "en": "Game plan" }, "under": { "da": "Spilføring", "en": "Declarer play" }, "href": "/fordelingstraeneren/#spilplan" },
     { "id": "haandevaluering", "navn": { "da": "Håndevaluering", "en": "Hand evaluation" }, "under": { "da": "Vurdering", "en": "Hand evaluation" }, "href": "/fordelingstraeneren/#haandevaluering" },
     { "id": "modspil", "navn": { "da": "Modspil", "en": "Defence" }, "under": { "da": "Udspil og markeringer", "en": "Leads and signals" }, "href": "/fordelingstraeneren/#modspil" },
-    { "id": "postmortem", "navn": { "da": "Post Mortem", "en": "Post Mortem" }, "under": { "da": "Analyse", "en": "Analysis" }, "href": "/postmortem/" }
+    { "id": "postmortem", "navn": { "da": "Post Mortem", "en": "Post Mortem" }, "under": { "da": "Analyse", "en": "Analysis" }, "href": "/postmortem/" },
+    { "id": "bridgelove", "navn": { "da": "Bridgelove", "en": "Laws of bridge" }, "under": { "da": "Lovene", "en": "The laws" }, "href": "/konventionstraener/bridgelove/" }
   ],
   "oversigt": { "id": "oversigt", "navn": { "da": "Oversigt med dagens status →", "en": "Overview with today's status →" }, "href": "/fordelingstraeneren/" },
   "opslag": [
     { "id": "analyse", "navn": { "da": "Analyse", "en": "Analysis" }, "href": "/fordelingstraeneren/#analyse" },
     { "id": "ordbog", "navn": { "da": "Bridgeordbog", "en": "Bridge dictionary" }, "href": "/ordbog/" },
-    { "id": "scoring", "navn": { "da": "Scoring i bridge", "en": "Scoring in bridge" }, "href": "/scoring/" }
+    { "id": "scoring", "navn": { "da": "Scoring i bridge", "en": "Scoring in bridge" }, "href": "/scoring/" },
+    { "id": "lovene", "navn": { "da": "Bridgelove", "en": "Laws of bridge" }, "href": "/konventionstraener/bridgelove/" }
   ],
   "omMig": { "id": "om-mig", "navn": { "da": "Om mig og kontakt", "en": "About me and contact" }, "href": "/om-mig/" },
   "sektioner": {
@@ -35,7 +37,8 @@
     "analyse": { "navn": { "da": "Analyse", "en": "Analysis" }, "href": "/fordelingstraeneren/#analyse", "gruppe": "opslag", "punkt": "analyse" },
     "modspil": { "navn": { "da": "Modspil", "en": "Defence" }, "href": "/fordelingstraeneren/#modspil", "gruppe": "traenere", "punkt": "modspil" },
     "haandevaluering": { "navn": { "da": "Håndevaluering", "en": "Hand evaluation" }, "href": "/fordelingstraeneren/#haandevaluering", "gruppe": "traenere", "punkt": "haandevaluering" },
-    "postmortem": { "navn": { "da": "Post Mortem", "en": "Post Mortem" }, "href": "/postmortem/", "gruppe": "traenere", "punkt": "postmortem" }
+    "postmortem": { "navn": { "da": "Post Mortem", "en": "Post Mortem" }, "href": "/postmortem/", "gruppe": "traenere", "punkt": "postmortem" },
+    "bridgelove": { "navn": { "da": "Bridgelove", "en": "Laws of bridge" }, "href": "/konventionstraener/bridgelove/", "gruppe": "traenere", "punkt": "bridgelove" }
   },
   "tekster": {
     "hovedmenu": { "da": "Hovedmenu", "en": "Main menu" },

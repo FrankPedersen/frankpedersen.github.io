@@ -95,7 +95,10 @@ h2,h3,p,ul,figure{ margin:0; }
 
 /* de fire tal */
 .tal{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
-.tal > div{ padding:20px 22px; background:var(--canvas); border-radius:20px; }
+.tal > a{ padding:20px 22px; background:var(--canvas); border-radius:20px; text-decoration:none; color:var(--ink); transition:transform .12s ease, box-shadow .12s ease; }
+.tal > a:hover{ transform:translateY(-3px); box-shadow:0 12px 28px -16px rgba(26,26,26,.45), inset 0 3px 0 0 var(--primary); }
+/* a:focus-visible giver ellers en mindre runding end kortets. */
+.tal > a:focus-visible{ border-radius:20px; }
 .tal-tal{ font:800 34px/1 var(--display); }
 .tal-navn{ margin-top:6px; color:var(--body); }
 
@@ -187,7 +190,9 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
   .hero-btns{ align-self:stretch; margin-top:0; }
   .hero-btns .btn{ flex:1; min-height:52px; border-radius:26px; font-size:17px; }
   .tal{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-  .tal > div{ padding:16px; border-radius:18px; }
+  .tal > a{ padding:16px; border-radius:18px; }
+  .tal > a:hover{ transform:none; box-shadow:inset 0 0 0 1px var(--ink); }
+  .tal > a:focus-visible{ border-radius:18px; }
   .tal-tal{ font-size:28px; }
   .tal-navn{ margin-top:4px; font-size:14px; line-height:20px; }
   .afsnit{ gap:14px; }
@@ -229,7 +234,7 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
 @media (max-width:599px){
   .hero #topbjaelke .tb-navn{ position:static; width:auto; height:auto; margin:0; overflow:visible; clip:auto; clip-path:none; }
 }
-@media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } .card{ transition:none; } .card:hover{ transform:none; } }
+@media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } .card, .tal > a{ transition:none; } .card:hover, .tal > a:hover{ transform:none; } }
 </style>
 </head>
 <body>
@@ -275,10 +280,10 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
   </header>
 
   <section class="tal" aria-label="Kort om trænerne" data-en-aria="The trainers in short">
-    <div><div class="tal-tal">64</div><div class="tal-navn kun-bred" data-en="conventions to practise">konventioner at træne</div><div class="tal-navn kun-mobil" data-en="conventions">konventioner</div></div>
-    <div><div class="tal-tal">657</div><div class="tal-navn kun-bred" data-en="suit combinations, solved exactly">farvekombinationer, løst præcist</div><div class="tal-navn kun-mobil" data-en="suit combinations">farvekombinationer</div></div>
-    <div><div class="tal-tal">39</div><div class="tal-navn kun-bred" data-en="distribution patterns with frequency">fordelingsmønstre med hyppighed</div><div class="tal-navn kun-mobil" data-en="distribution patterns">fordelingsmønstre</div></div>
-    <div><div class="tal-tal">438</div><div class="tal-navn kun-bred" data-en="words in the bridge dictionary">ord i bridgeordbogen</div><div class="tal-navn kun-mobil" data-en="words in the dictionary">ord i ordbogen</div></div>
+    <a href="/konventionstraener/"><div class="tal-tal">64</div><div class="tal-navn kun-bred" data-en="conventions to practise">konventioner at træne</div><div class="tal-navn kun-mobil" data-en="conventions">konventioner</div></a>
+    <a href="/fordelingstraeneren/#analyse"><div class="tal-tal">657</div><div class="tal-navn kun-bred" data-en="suit combinations, solved exactly">farvekombinationer, løst præcist</div><div class="tal-navn kun-mobil" data-en="suit combinations">farvekombinationer</div></a>
+    <a href="/fordelingstraeneren/#fordeling"><div class="tal-tal">39</div><div class="tal-navn kun-bred" data-en="distribution patterns with frequency">fordelingsmønstre med hyppighed</div><div class="tal-navn kun-mobil" data-en="distribution patterns">fordelingsmønstre</div></a>
+    <a href="/ordbog/"><div class="tal-tal">438</div><div class="tal-navn kun-bred" data-en="words in the bridge dictionary">ord i bridgeordbogen</div><div class="tal-navn kun-mobil" data-en="words in the dictionary">ord i ordbogen</div></a>
   </section>
 
   <section class="afsnit" id="start" aria-labelledby="h-start">

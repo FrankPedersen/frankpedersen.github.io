@@ -100,7 +100,7 @@ class Fagord(unittest.TestCase):
 
     def test_testen_læser_topbjælkens_tekster(self):
         linjer = dict(dansk_tekst())['tools/topbjaelke.json'].splitlines()
-        for tekst in ('Trænere', 'Udspil og markeringer', 'Oversigt med dagens status →', 'Åbn menuen', 'Bridgeordbog'):
+        for tekst in ('Trænere', 'Spilføring og modspil', 'Oversigt med dagens status →', 'Åbn menuen', 'Bridgeordbog'):
             self.assertIn(tekst, linjer)
         self.assertNotIn('Trainers', linjer)
 

@@ -536,7 +536,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .footer-about p{ margin:0; color:#c9cdd2; }
 .footer .brand{ gap:10px; font-size:18px; }
 .footer .logo{ width:32px; height:32px; border-radius:8px; font-size:12px; }
-.footer-cols{ display:flex; gap:48px; }
+.footer-cols{ display:flex; flex-wrap:wrap; gap:16px 28px; }
 .footer-col{ display:flex; flex-direction:column; gap:4px; }
 .footer .footer-title{ margin:0 0 2px; font:600 11px/16px var(--sans); letter-spacing:.08em; text-transform:uppercase; color:#9aa0a6; }
 .footer-col ul{ display:flex; flex-direction:column; gap:4px; margin:0; padding:0; list-style:none; }
@@ -557,7 +557,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .footer .logo{ width:30px; height:30px; font-size:11px; }
   .footer a.footer-cta{ min-height:44px; font-size:13px; }
   .footer-cta .pil{ display:none; }
-  .footer-cols{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .footer-cols{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 12px; }
   .footer-col, .footer-col ul{ gap:2px; }
   .footer-col li a{ display:block; padding:3px 0; }
   .legal{ padding-top:10px; }
@@ -630,27 +630,37 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
         <a class="footer-cta" href="/om-mig/" data-en="About me and contact &lt;span class=&quot;pil&quot; aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;">Om mig og kontakt <span class="pil" aria-hidden="true">→</span></a>
       </div>
       <div class="footer-cols">
-        <nav class="footer-col" aria-labelledby="footer-traenere">
-          <h2 class="footer-title" id="footer-traenere" data-en="Trainers">Trænere</h2>
+        <nav class="footer-col" aria-labelledby="footer-meldinger">
+          <h2 class="footer-title" id="footer-meldinger" data-en="Bidding">Meldinger</h2>
           <ul>
             <li><a href="/konventionstraener/" data-en="Convention trainer">Konventionstræner</a></li>
-            <li><a href="/fordelingstraeneren/#fordeling" data-en="Distribution">Fordeling</a></li>
-            <li><a href="/fordelingstraeneren/#pointregnskab" data-en="Point count">Pointregnskab</a></li>
+            <li><a href="/konventionstraener/meldebord/" data-en="The bidding table">Meldebordet</a></li>
+            <li><a href="/fordelingstraeneren/#haandevaluering" data-en="Hand evaluation">Håndevaluering</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-spil">
+          <h2 class="footer-title" id="footer-spil" data-en="Play and defence">Spilføring og modspil</h2>
+          <ul>
             <li><a href="/fordelingstraeneren/#farvebehandling" data-en="Suit combinations">Farvebehandling</a></li>
             <li><a href="/fordelingstraeneren/#spilplan" data-en="Game plan">Spilplan</a></li>
-            <li><a href="/fordelingstraeneren/#haandevaluering" data-en="Hand evaluation">Håndevaluering</a></li>
             <li><a href="/fordelingstraeneren/#modspil" data-en="Defence">Modspil</a></li>
-            <li><a href="/postmortem/" data-en="Post Mortem">Post Mortem</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-optaelling">
+          <h2 class="footer-title" id="footer-optaelling" data-en="Counting and laws">Optælling og regler</h2>
+          <ul>
+            <li><a href="/fordelingstraeneren/#fordeling" data-en="Distribution">Fordeling</a></li>
+            <li><a href="/fordelingstraeneren/#pointregnskab" data-en="Point count">Pointregnskab</a></li>
             <li><a href="/konventionstraener/bridgelove/" data-en="Laws of bridge">Bridgelove</a></li>
           </ul>
         </nav>
         <nav class="footer-col" aria-labelledby="footer-opslag">
-          <h2 class="footer-title" id="footer-opslag" data-en="Reference">Opslag</h2>
+          <h2 class="footer-title" id="footer-opslag" data-en="Reference and analysis">Opslag og analyse</h2>
           <ul>
+            <li><a href="/postmortem/" data-en="Post Mortem">Post Mortem</a></li>
             <li><a href="/fordelingstraeneren/#analyse" data-en="Analysis">Analyse</a></li>
             <li><a href="/ordbog/" data-en="Bridge dictionary">Bridgeordbog</a></li>
             <li><a href="/scoring/" data-en="Scoring in bridge">Scoring i bridge</a></li>
-            <li><a href="/konventionstraener/bridgelove/" data-en="Laws of bridge">Bridgelove</a></li>
           </ul>
         </nav>
       </div>

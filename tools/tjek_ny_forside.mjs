@@ -207,11 +207,11 @@ try {
     return { titler: g.map((x) => t(x.querySelector('.tb-menu-titel'))), trænere: [...g[0].querySelectorAll('a')].map((a) => t(a)), trænerHref: [...g[0].querySelectorAll('a')].map((a) => a.getAttribute('href')), opslag: [...g[1].querySelectorAll('a')].map((a) => [t(a), a.getAttribute('href')]), bund: [...document.querySelectorAll('#tb-menu .tb-menu-bund a, #tb-menu .tb-menu-bund button')].map(t), top: [...document.querySelectorAll('#tb-menu .tb-menu-top button')].map((b) => t(b) || b.getAttribute('aria-label')) };
   })()`);
   tjek(JSON.stringify(inMenu.titler) === JSON.stringify(['Trænere', 'Opslag']), 'Menuen har Trænere og Opslag', inMenu.titler.join());
-  tjek(JSON.stringify(inMenu.trænere) === JSON.stringify(['KonventionstrænerMeldinger', 'FordelingOptælling', 'PointregnskabOptælling', 'FarvebehandlingSpilføring', 'SpilplanSpilføring', 'HåndevalueringVurdering', 'ModspilUdspil og markeringer', 'Post MortemAnalyse', 'BridgeloveLovene', 'Oversigt med dagens status →']), 'Trænerne og Post Mortem i menuen har kategorien til højre, og Oversigt står nederst', inMenu.trænere.join());
-  tjek(inMenu.trænerHref.at(-4) === '/fordelingstraeneren/#modspil', 'Modspil i menuen fører til /fordelingstraeneren/#modspil', inMenu.trænerHref.join());
-  tjek(inMenu.trænerHref.at(-3) === '/postmortem/', 'Post Mortem i menuen fører til /postmortem/', inMenu.trænerHref.join());
+  tjek(JSON.stringify(inMenu.trænere) === JSON.stringify(['Konventionstræner', 'Meldebordet', 'Håndevaluering', 'Farvebehandling', 'Spilplan', 'Modspil', 'Fordeling', 'Pointregnskab', 'Bridgelove', 'Oversigt med dagens status →']), 'Trænerne i menuen efter emne, og Oversigt til sidst', inMenu.trænere.join());
+  tjek(inMenu.trænerHref.includes('/fordelingstraeneren/#modspil') && inMenu.trænerHref.includes('/konventionstraener/meldebord/'), 'Modspil og Meldebordet i menuen fører til deres sider', inMenu.trænerHref.join());
+  tjek(inMenu.opslag[0][1] === '/postmortem/' && !inMenu.trænerHref.includes('/postmortem/'), 'Post Mortem står under Opslag og fører til /postmortem/', JSON.stringify(inMenu.opslag));
   tjek(inMenu.trænerHref.at(-1) === '/fordelingstraeneren/', 'Oversigt med dagens status fører til /fordelingstraeneren/', inMenu.trænerHref.join());
-  tjek(inMenu.opslag[0][0] === 'Analyse' && inMenu.opslag[0][1] === '/fordelingstraeneren/#analyse' && inMenu.opslag.length === 4 && inMenu.opslag[3][1] === '/konventionstraener/bridgelove/', 'Analyse står under Opslag i menuen', JSON.stringify(inMenu.opslag));
+  tjek(inMenu.opslag[1][0] === 'Analyse' && inMenu.opslag[1][1] === '/fordelingstraeneren/#analyse' && inMenu.opslag.length === 4 && !inMenu.opslag.some(([, h]) => h.includes('bridgelove')), 'Analyse står under Opslag, og Bridgelove står der ikke', JSON.stringify(inMenu.opslag));
   tjek(JSON.stringify(inMenu.bund) === JSON.stringify(['Om mig og kontakt']), 'Kun Om mig og kontakt nederst i menuen', inMenu.bund.join());
   tjek(JSON.stringify(inMenu.top) === JSON.stringify(['English', 'Luk menuen']), 'English øverst i menuen lige før ✕', inMenu.top.join());
   await gem('390-forside-menu-aaben.png', false);
@@ -247,8 +247,10 @@ try {
     return { højde: Math.round(k(f).height), kolonner, polstring: [cs.paddingTop, cs.paddingRight, cs.paddingBottom, cs.paddingLeft].join(' '), linjehøjde: cs.lineHeight, logo: [Math.round(k(logo).width), Math.round(k(logo).height)], rækker: links.map((a) => Math.round(k(a).height)), afstand: Math.round(k(links[1].closest('li')).top - k(links[0].closest('li')).bottom), samme: Math.abs((k(cta).top + k(cta).height / 2) - (k(brand).top + k(brand).height / 2)) < 2, ctaHøjde: Math.round(k(cta).height), om: /Jeg er bridgeentusiast/.test(f.textContent), legal: t(f.querySelector('.legal')), p: synlig(f.querySelector('p')), ud: document.documentElement.scrollWidth - document.documentElement.clientWidth };
   })()`);
   const KOLONNER = JSON.stringify([
-    { titel: 'Trænere', links: [['Konventionstræner', '/konventionstraener/'], ['Fordeling', '/fordelingstraeneren/#fordeling'], ['Pointregnskab', '/fordelingstraeneren/#pointregnskab'], ['Farvebehandling', '/fordelingstraeneren/#farvebehandling'], ['Spilplan', '/fordelingstraeneren/#spilplan'], ['Håndevaluering', '/fordelingstraeneren/#haandevaluering'], ['Modspil', '/fordelingstraeneren/#modspil'], ['Post Mortem', '/postmortem/'], ['Bridgelove', '/konventionstraener/bridgelove/']] },
-    { titel: 'Opslag', links: [['Analyse', '/fordelingstraeneren/#analyse'], ['Bridgeordbog', '/ordbog/'], ['Scoring i bridge', '/scoring/'], ['Bridgelove', '/konventionstraener/bridgelove/']] },
+    { titel: 'Meldinger', links: [['Konventionstræner', '/konventionstraener/'], ['Meldebordet', '/konventionstraener/meldebord/'], ['Håndevaluering', '/fordelingstraeneren/#haandevaluering']] },
+    { titel: 'Spilføring og modspil', links: [['Farvebehandling', '/fordelingstraeneren/#farvebehandling'], ['Spilplan', '/fordelingstraeneren/#spilplan'], ['Modspil', '/fordelingstraeneren/#modspil']] },
+    { titel: 'Optælling og regler', links: [['Fordeling', '/fordelingstraeneren/#fordeling'], ['Pointregnskab', '/fordelingstraeneren/#pointregnskab'], ['Bridgelove', '/konventionstraener/bridgelove/']] },
+    { titel: 'Opslag og analyse', links: [['Post Mortem', '/postmortem/'], ['Analyse', '/fordelingstraeneren/#analyse'], ['Bridgeordbog', '/ordbog/'], ['Scoring i bridge', '/scoring/']] },
   ]);
   const ens = {};
   for (const side of SIDER) {
@@ -257,9 +259,8 @@ try {
         await åbn(side, bredde, 900, `?lang=${lang}`);
         const f = await fod();
         const hvor = `Sidefoden på ${side} ved ${bredde} px på ${lang === 'da' ? 'dansk' : 'engelsk'}`;
-        const links = f.kolonner[0].links;
-        const i = links.findIndex(([, h]) => h === '/fordelingstraeneren/#modspil');
-        tjek(i > 0 && links[i][0] === (lang === 'da' ? 'Modspil' : 'Defence') && links[i - 1][1] === '/fordelingstraeneren/#haandevaluering' && links[i + 1]?.[1] === '/postmortem/', `${hvor}: Modspil efter Håndevaluering og før Post Mortem`, JSON.stringify(links));
+        const links = f.kolonner.flatMap((k) => k.links);
+        tjek(links.length === 13 && new Set(links.map(([, h]) => h)).size === 13, `${hvor}: 13 links og ingen gentagelser`, JSON.stringify(links));
         const højst = FØR_MODSPIL[lang][bredde] + NYE_LINJER * LINJE(bredde);
         tjek(f.højde <= højst, `${hvor}: højst tre linjer (Modspil, Spilplan og Bridgelove) højere end før Modspil (${højst} px)`, `${f.højde} px`);
         tjek(f.ud <= 0, `${hvor}: intet stikker ud`, `${f.ud} px`);
@@ -271,7 +272,7 @@ try {
       const f = await fod();
       const hvor = `Sidefoden på ${side} ved ${bredde} px`;
       tjek(f.højde < HØJDE_FØR[bredde], `${hvor}: lavere end i dag (${HØJDE_FØR[bredde]} px)`, `${f.højde} px`);
-      tjek(JSON.stringify(f.kolonner) === KOLONNER, `${hvor}: Trænere (otte og Post Mortem) og Opslag (Analyse, Bridgeordbog, Scoring i bridge, Bridgelove)`, JSON.stringify(f.kolonner));
+      tjek(JSON.stringify(f.kolonner) === KOLONNER, `${hvor}: Meldinger, Spilføring og modspil, Optælling og regler og Opslag og analyse`, JSON.stringify(f.kolonner));
       tjek(f.linjehøjde === '20px', `${hvor}: linjehøjde 20 px`, f.linjehøjde);
       if (bredde === 1280) {
         tjek(f.polstring === '24px 28px 18px 28px' && f.logo[0] === 32 && f.afstand === 4, `${hvor}: polstring 24/28 px, logo 32 px og 4 px mellem links`, JSON.stringify([f.polstring, f.logo, f.afstand]));
@@ -322,11 +323,11 @@ try {
     tjek(en.lang === 'en' && en.h1 === 'Better bridge in 5 minutes a day', `Engelsk ved ${bredde} px: overskriften`, en.h1);
     tjek(en.ud.length === 0, `Engelsk ved ${bredde} px: ingen dansk tekst`, en.ud.slice(0, 6).join(' | '));
     tjek(en.knap === 'Dansk', `Engelsk ved ${bredde} px: knappen hedder Dansk`, en.knap);
-    const tal = await kør(`(() => { const s = (x) => [...document.querySelectorAll(x)].filter((e) => e.getClientRects().length).map((e) => e.textContent.trim()); return { tal: s('.tal-tal'), mærkat: s('#traenere .card[href="/konventionstraener/"] ' + (innerWidth >= 1000 ? '.badge' : '.kicker')), menu: [...document.querySelectorAll('#tb-menu nav[aria-labelledby="tb-menu-traenere"] a')].map((a) => [...a.children].map((c) => c.textContent.trim()).join(' | ') + ' ' + a.getAttribute('href')) }; })()`);
+    const tal = await kør(`(() => { const s = (x) => [...document.querySelectorAll(x)].filter((e) => e.getClientRects().length).map((e) => e.textContent.trim()); return { tal: s('.tal-tal'), mærkat: s('#traenere .card[href="/konventionstraener/"] ' + (innerWidth >= 1000 ? '.badge' : '.kicker')), menu: [...document.querySelectorAll('#tb-menu nav[aria-labelledby="tb-menu-traenere"] a')].map((a) => a.textContent.trim() + ' ' + a.getAttribute('href')) }; })()`);
     tjek(JSON.stringify(tal.tal) === JSON.stringify(['64', '657', '39', '438']) && JSON.stringify(tal.mærkat) === JSON.stringify([bredde >= 1000 ? '64 conventions' : 'Bidding · 64 conventions']), `Engelsk ved ${bredde} px: 64, 657, 39 og 438 og 64 conventions`, JSON.stringify([tal.tal, tal.mærkat]));
     if (bredde === 390) {
-      const i = tal.menu.indexOf('Defence | Leads and signals /fordelingstraeneren/#modspil');
-      tjek(i > 0 && tal.menu[i - 1].endsWith('/fordelingstraeneren/#haandevaluering'), 'Engelsk: Defence og Leads and signals i menuen efter Hand evaluation', JSON.stringify(tal.menu));
+      const i = tal.menu.indexOf('Defence /fordelingstraeneren/#modspil');
+      tjek(i > 0 && tal.menu[i - 1].endsWith('/fordelingstraeneren/#spilplan'), 'Engelsk: Defence i menuen efter Game plan', JSON.stringify(tal.menu));
     }
   }
   await åbn('index.html', 1280, 900, '?lang=en');
@@ -335,7 +336,7 @@ try {
   for (const side of SIDER.slice(1)) {
     await åbn(side, 390, 900, '?lang=en');
     const f = await fod();
-    tjek(f.kolonner[0].titel === 'Trainers' && f.kolonner[1].titel === 'Reference' && f.kolonner[1].links[0][0] === 'Analysis', `Engelsk: sidefoden på ${side}`, JSON.stringify(f.kolonner));
+    tjek(f.kolonner[0].titel === 'Bidding' && f.kolonner[3].titel === 'Reference and analysis' && f.kolonner[3].links[1][0] === 'Analysis', `Engelsk: sidefoden på ${side}`, JSON.stringify(f.kolonner));
   }
   await åbn('index.html', 390, 900, '?lang=da');
 } catch (e) {

@@ -329,13 +329,14 @@ const fokusId = () => kør(`(() => { const a = document.activeElement; return a 
 /** Forventningerne fra tools/topbjaelke.json. */
 const forventet = (lang) => ({
   grupper: [t(DATA.grupper.traenere, lang), t(DATA.grupper.opslag, lang)],
-  traenere: [...DATA.traenere.map((p) => [`${t(p.navn, lang)} | ${t(p.under, lang)}`, p.href]), [t(DATA.oversigt.navn, lang), DATA.oversigt.href]],
+  traenere: [...DATA.traenere.map((p) => [t(p.navn, lang), p.href]), [t(DATA.oversigt.navn, lang), DATA.oversigt.href]],
+  omraader: DATA.omraader.map((o) => t(o.navn, lang)),
   opslag: DATA.opslag.map((p) => [t(p.navn, lang), p.href]),
   om: [t(DATA.omMig.navn, lang), DATA.omMig.href],
   sprog: t(DATA.tekster.sprog, lang),
   fod: [
-    { titel: t(DATA.grupper.traenere, lang), links: DATA.traenere.map((p) => [t(p.navn, lang), p.href]) },
-    { titel: t(DATA.grupper.opslag, lang), links: DATA.opslag.map((p) => [t(p.navn, lang), p.href]) },
+    ...DATA.omraader.map((o) => ({ titel: t(o.navn, lang), links: DATA.traenere.filter((p) => p.omraade === o.id).map((p) => [t(p.navn, lang), p.href]) })),
+    { titel: t(DATA.grupper.opslag.fod, lang), links: DATA.opslag.map((p) => [t(p.navn, lang), p.href]) },
   ],
 });
 /** Den aktive gruppe og det aktive punkt (adressen) på en side, som sidelisten giver dem. */
@@ -436,6 +437,10 @@ try {
         const sb = await kør(BJÆLKEN);
         tjek(p && p.synlig && sb.grupper.find((g) => g.panel === `tb-panel-${navn}`)?.udvidet === 'true', `${hvor}: klik åbner ${navn}, og aria-expanded er true`, JSON.stringify([p?.synlig, sb.grupper]));
         tjek(p && JSON.stringify(p.punkter) === JSON.stringify(navn === 'traenere' ? f.traenere : f.opslag), `${hvor}: panelet ${navn} har punkterne fra kilden`, JSON.stringify(p?.punkter));
+        if (navn === 'traenere') {
+          const overskrifter = await kør(`[...document.querySelectorAll('#tb-panel-traenere .tb-omraade')].map((e) => e.textContent.trim())`);
+          tjek(JSON.stringify(overskrifter) === JSON.stringify(f.omraader), `${hvor}: trænerne står under ${f.omraader.join(', ')}`, JSON.stringify(overskrifter));
+        }
         tjek(p && p.små.length === 0, `${hvor}: punkterne i ${navn} har mindst 44 px trykflade`, JSON.stringify(p?.små));
         const forventetAktiv = a.gruppe === navn && a.href ? [a.href] : [];
         tjek(p && JSON.stringify(p.current) === JSON.stringify(forventetAktiv) && JSON.stringify(p.markeret) === JSON.stringify(forventetAktiv), `${hvor}: det aktive punkt i ${navn} er ${forventetAktiv[0] || 'intet'}`, JSON.stringify([p?.current, p?.markeret]));
@@ -618,8 +623,9 @@ try {
           beskrivelser: ['meta[name="description"]', 'meta[property="og:description"]'].map((s) => document.querySelector(s)?.content ?? ''),
         };
       })()`);
-      const kort = DATA.traenere.map((p) => [t(p.navn, lang), p.href]);
-      tjek(JSON.stringify(k.kort) === JSON.stringify(kort), `${hvor}: Alle trænere har ni kort i listens rækkefølge med Spilplan og Modspil`, JSON.stringify(k.kort));
+      // Kortene er trænerne uden Meldebordet (et kort på Konventionstrænerens forside) og med Post Mortem, i forsidens egen rækkefølge.
+      const kort = [...DATA.traenere.filter((p) => p.id !== 'meldebord'), ...DATA.opslag.filter((p) => p.id === 'postmortem')].map((p) => [t(p.navn, lang), p.href]);
+      tjek(JSON.stringify([...k.kort].sort()) === JSON.stringify([...kort].sort()), `${hvor}: Alle trænere har ni kort: trænerne og Post Mortem`, JSON.stringify(k.kort));
       tjek(k.billeder.length === 9 && k.billeder.every(Boolean), `${hvor}: hvert kort har et billede`, JSON.stringify(k.billeder));
       const lead = lang === 'da' ? 'Otte trænere og en analyse af jeres klubaften. Hele kortet er et link.' : 'Eight trainers and an analysis of your club evening. The whole card is a link.';
       tjek(k.lead.length === 1 && k.lead[0] === lead, `${hvor}: teksten passer til tallet (otte trænere og Post Mortem)`, JSON.stringify(k.lead));

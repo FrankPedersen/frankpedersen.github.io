@@ -2,25 +2,30 @@
   "om": "Kilden til den fælles topbjælke, menuen og sidefodens lister på hele www.kontraktbridge.dk (../SPEC-navigation-og-layout.md, Menuens og sidefodens indhold). Kopierne står i Konventionstræner/data/, Fordelingstræneren/src/ui/ og Postmortem/src/ og skal være byte for byte som denne fil; assets/topbjaelke.js har dataene indlejret. node tools/tjek_topbjaelke.mjs tjekker begge dele, og --skriv lægger filen ind i scriptet.",
   "grupper": {
     "traenere": { "da": "Trænere", "en": "Trainers" },
-    "opslag": { "da": "Opslag", "en": "Reference" }
+    "opslag": { "da": "Opslag", "en": "Reference", "fod": { "da": "Opslag og analyse", "en": "Reference and analysis" } }
   },
+  "omraader": [
+    { "id": "meldinger", "navn": { "da": "Meldinger", "en": "Bidding" } },
+    { "id": "spil", "navn": { "da": "Spilføring og modspil", "en": "Play and defence" } },
+    { "id": "optaelling", "navn": { "da": "Optælling og regler", "en": "Counting and laws" } }
+  ],
   "traenere": [
-    { "id": "konventionstraener", "navn": { "da": "Konventionstræner", "en": "Convention trainer" }, "under": { "da": "Meldinger", "en": "Bidding" }, "href": "/konventionstraener/" },
-    { "id": "fordeling", "navn": { "da": "Fordeling", "en": "Distribution" }, "under": { "da": "Optælling", "en": "Counting" }, "href": "/fordelingstraeneren/#fordeling" },
-    { "id": "pointregnskab", "navn": { "da": "Pointregnskab", "en": "Point count" }, "under": { "da": "Optælling", "en": "Counting" }, "href": "/fordelingstraeneren/#pointregnskab" },
-    { "id": "farvebehandling", "navn": { "da": "Farvebehandling", "en": "Suit combinations" }, "under": { "da": "Spilføring", "en": "Declarer play" }, "href": "/fordelingstraeneren/#farvebehandling" },
-    { "id": "spilplan", "navn": { "da": "Spilplan", "en": "Game plan" }, "under": { "da": "Spilføring", "en": "Declarer play" }, "href": "/fordelingstraeneren/#spilplan" },
-    { "id": "haandevaluering", "navn": { "da": "Håndevaluering", "en": "Hand evaluation" }, "under": { "da": "Vurdering", "en": "Hand evaluation" }, "href": "/fordelingstraeneren/#haandevaluering" },
-    { "id": "modspil", "navn": { "da": "Modspil", "en": "Defence" }, "under": { "da": "Udspil og markeringer", "en": "Leads and signals" }, "href": "/fordelingstraeneren/#modspil" },
-    { "id": "postmortem", "navn": { "da": "Post Mortem", "en": "Post Mortem" }, "under": { "da": "Analyse", "en": "Analysis" }, "href": "/postmortem/" },
-    { "id": "bridgelove", "navn": { "da": "Bridgelove", "en": "Laws of bridge" }, "under": { "da": "Lovene", "en": "The laws" }, "href": "/konventionstraener/bridgelove/" }
+    { "id": "konventionstraener", "navn": { "da": "Konventionstræner", "en": "Convention trainer" }, "omraade": "meldinger", "href": "/konventionstraener/" },
+    { "id": "meldebord", "navn": { "da": "Meldebordet", "en": "The bidding table" }, "omraade": "meldinger", "href": "/konventionstraener/meldebord/" },
+    { "id": "haandevaluering", "navn": { "da": "Håndevaluering", "en": "Hand evaluation" }, "omraade": "meldinger", "href": "/fordelingstraeneren/#haandevaluering" },
+    { "id": "farvebehandling", "navn": { "da": "Farvebehandling", "en": "Suit combinations" }, "omraade": "spil", "href": "/fordelingstraeneren/#farvebehandling" },
+    { "id": "spilplan", "navn": { "da": "Spilplan", "en": "Game plan" }, "omraade": "spil", "href": "/fordelingstraeneren/#spilplan" },
+    { "id": "modspil", "navn": { "da": "Modspil", "en": "Defence" }, "omraade": "spil", "href": "/fordelingstraeneren/#modspil" },
+    { "id": "fordeling", "navn": { "da": "Fordeling", "en": "Distribution" }, "omraade": "optaelling", "href": "/fordelingstraeneren/#fordeling" },
+    { "id": "pointregnskab", "navn": { "da": "Pointregnskab", "en": "Point count" }, "omraade": "optaelling", "href": "/fordelingstraeneren/#pointregnskab" },
+    { "id": "bridgelove", "navn": { "da": "Bridgelove", "en": "Laws of bridge" }, "omraade": "optaelling", "href": "/konventionstraener/bridgelove/" }
   ],
   "oversigt": { "id": "oversigt", "navn": { "da": "Oversigt med dagens status →", "en": "Overview with today's status →" }, "href": "/fordelingstraeneren/" },
   "opslag": [
+    { "id": "postmortem", "navn": { "da": "Post Mortem", "en": "Post Mortem" }, "href": "/postmortem/" },
     { "id": "analyse", "navn": { "da": "Analyse", "en": "Analysis" }, "href": "/fordelingstraeneren/#analyse" },
     { "id": "ordbog", "navn": { "da": "Bridgeordbog", "en": "Bridge dictionary" }, "href": "/ordbog/" },
-    { "id": "scoring", "navn": { "da": "Scoring i bridge", "en": "Scoring in bridge" }, "href": "/scoring/" },
-    { "id": "lovene", "navn": { "da": "Bridgelove", "en": "Laws of bridge" }, "href": "/konventionstraener/bridgelove/" }
+    { "id": "scoring", "navn": { "da": "Scoring i bridge", "en": "Scoring in bridge" }, "href": "/scoring/" }
   ],
   "omMig": { "id": "om-mig", "navn": { "da": "Om mig og kontakt", "en": "About me and contact" }, "href": "/om-mig/" },
   "sektioner": {
@@ -37,7 +42,8 @@
     "analyse": { "navn": { "da": "Analyse", "en": "Analysis" }, "href": "/fordelingstraeneren/#analyse", "gruppe": "opslag", "punkt": "analyse" },
     "modspil": { "navn": { "da": "Modspil", "en": "Defence" }, "href": "/fordelingstraeneren/#modspil", "gruppe": "traenere", "punkt": "modspil" },
     "haandevaluering": { "navn": { "da": "Håndevaluering", "en": "Hand evaluation" }, "href": "/fordelingstraeneren/#haandevaluering", "gruppe": "traenere", "punkt": "haandevaluering" },
-    "postmortem": { "navn": { "da": "Post Mortem", "en": "Post Mortem" }, "href": "/postmortem/", "gruppe": "traenere", "punkt": "postmortem" },
+    "postmortem": { "navn": { "da": "Post Mortem", "en": "Post Mortem" }, "href": "/postmortem/", "gruppe": "opslag", "punkt": "postmortem" },
+    "meldebord": { "navn": { "da": "Meldebordet", "en": "The bidding table" }, "href": "/konventionstraener/meldebord/", "gruppe": "traenere", "punkt": "meldebord" },
     "bridgelove": { "navn": { "da": "Bridgelove", "en": "Laws of bridge" }, "href": "/konventionstraener/bridgelove/", "gruppe": "traenere", "punkt": "bridgelove" }
   },
   "tekster": {

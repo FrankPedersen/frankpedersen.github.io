@@ -44,15 +44,17 @@
 
 /* Panelerne under knapperne: punkterne med undertitel som i menu-dialogen. */
 #topbjaelke .tb-gruppe{ position:relative; }
-#topbjaelke .tb-panel{ position:absolute; top:calc(100% + 12px); left:0; z-index:1000; width:360px; max-width:calc(100vw - 40px); padding:8px;
+#topbjaelke .tb-panel{ position:absolute; top:calc(100% + 12px); left:0; z-index:1000; width:360px; max-width:calc(100vw - 40px); max-height:calc(100dvh - 90px); overflow-y:auto; padding:8px;
   border-radius:16px; background:#1a1a1a; box-shadow:0 24px 40px -20px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.14); }
 #topbjaelke .tb-panel-opslag{ width:260px; }
+#topbjaelke .tb-omraade, #tb-menu .tb-omraade{ padding:10px 12px 2px; font-size:12px; font-weight:600; line-height:16px; color:#ffc48f; }
 #topbjaelke .tb-liste{ display:flex; flex-direction:column; gap:2px; margin:0; padding:0; list-style:none; }
 #topbjaelke .tb-panel a, #tb-menu .tb-menu-gruppe a{ display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:48px;
   padding:0 12px; border-radius:12px; color:#fff; text-decoration:none; font-size:15px; font-weight:600; }
 #tb-menu .tb-menu-gruppe a{ font-size:17px; }
 #topbjaelke .tb-panel a b, #tb-menu .tb-menu-gruppe a b{ font-weight:600; }
 #topbjaelke .tb-panel a span, #tb-menu .tb-menu-gruppe a span{ font-size:12px; font-weight:400; line-height:16px; color:#c9cdd2; text-align:right; }
+#topbjaelke .tb-panel-traenere a{ min-height:44px; }
 #topbjaelke .tb-lille a, #tb-menu .tb-menu-gruppe.tb-lille a{ min-height:44px; font-weight:400; }
 #tb-menu .tb-menu-gruppe.tb-lille a{ font-size:16px; }
 #topbjaelke .tb-panel a.tb-oversigt, #tb-menu .tb-menu-gruppe a.tb-oversigt{ min-height:44px; color:#ffc48f; font-size:14px; }

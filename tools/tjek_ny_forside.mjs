@@ -105,6 +105,24 @@ try {
 
   tjek(readFileSync(join(ROD, 'sitemap.xml'), 'utf8').includes('<loc>https://www.kontraktbridge.dk/postmortem/</loc>'), 'Post Mortem står i sitemap.xml');
 
+  // Talkortene er links, og hele kortet kan trykkes (SPEC-talkort-links.md).
+  for (const bredde of [1280, 390]) {
+    await åbn('index.html', bredde);
+    const kort = await kør(`[...document.querySelectorAll('.tal > *')].map((e) => {
+      e.scrollIntoView({ block: 'center' });
+      const r = e.getBoundingClientRect();
+      const hjørner = [[r.left + 20, r.top + 6], [r.right - 20, r.top + 6], [r.left + 20, r.bottom - 6], [r.right - 20, r.bottom - 6]];
+      return { href: e.getAttribute('href'), hele: hjørner.every(([x, y]) => document.elementFromPoint(x, y)?.closest('.tal > *') === e && !!document.elementFromPoint(x, y).closest('a')) };
+    })`);
+    tjek(JSON.stringify(kort.map((k) => k.href)) === JSON.stringify(['/konventionstraener/', '/fordelingstraeneren/#analyse', '/fordelingstraeneren/#fordeling', '/ordbog/']), `Ved ${bredde} px: talkortene linker til de fire sider`, JSON.stringify(kort.map((k) => k.href)));
+    tjek(kort.every((k) => k.hele), `Ved ${bredde} px: hele talkortet kan trykkes`, JSON.stringify(kort));
+    await tast('Shift'); // tastaturet bruges, så focus-visible gælder
+    const fokus = await kør(`[...document.querySelectorAll('.tal > a')].map((e) => { const før = getComputedStyle(e).borderRadius; e.focus({ focusVisible: true }); const s = getComputedStyle(e); return { ramme: s.outlineStyle + ' ' + s.outlineWidth, radius: s.borderRadius === før, streg: s.textDecorationLine }; })`);
+    tjek(fokus.length === 4 && fokus.every((f) => f.ramme === 'solid 2px' && f.radius && f.streg === 'none'), `Ved ${bredde} px: talkortene har fokusramme med kortets runding og ingen understregning`, JSON.stringify(fokus));
+  }
+  const talHover = await kør(`[...document.querySelectorAll('style')].map((s) => s.textContent).join(' ')`);
+  tjek(/\.tal > a:hover[^{]*\{[^}]*translateY\(-3px\)/.test(talHover), 'Talkortene har samme hover som trænerkortene');
+
   // Indholdet: tal, kort og links.
   await åbn('index.html', 1280);
   const ind = await kør(`(() => {
@@ -156,7 +174,7 @@ try {
   const mob = await kør(`(() => {
     const k = (e) => e.getBoundingClientRect();
     const synlige = (x) => [...document.querySelectorAll(x)].filter((e) => e.getClientRects().length);
-    const tal = synlige('.tal > div').map(k);
+    const tal = synlige('.tal > a').map(k);
     const art = synlige('#traenere .art-lille').map(k);
     const kort = synlige('#traenere .card');
     return { tal: [tal[0].top === tal[1].top, tal[1].top < tal[2].top], art: art.map((a) => [Math.round(a.width), Math.round(a.height)]), række: kort.every((c) => { const b = c.querySelector('.card-tekst').getBoundingClientRect(); const a = c.querySelector('.art-lille').getBoundingClientRect(); return a.right <= b.left; }), knapper: synlige('.hero-btns a').map((e) => [e.textContent.trim(), Math.round(k(e).width)]), bånd: Math.round(k(document.querySelector('.hero-body')).width), burger: [Math.round(k(document.querySelector('#topbjaelke .tb-burger')).width), Math.round(k(document.querySelector('#topbjaelke .tb-burger')).height)] };

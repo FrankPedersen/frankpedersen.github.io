@@ -131,7 +131,7 @@ try {
       pm: (() => { const k = [...document.querySelectorAll('#traenere .card')].find((c) => c.getAttribute('href') === '/postmortem/'); return k ? { kicker: synlige('#traenere .card[href="/postmortem/"] .kicker').map(tekst), tekst: synlige('#traenere .card[href="/postmortem/"] p').map(tekst), mærke: synlige('#traenere .card[href="/postmortem/"] .badge').map(tekst) } : null; })(),
     };
   })()`);
-  tjek(JSON.stringify(ind.tal) === JSON.stringify(['65', '657', '39', '438']), 'Fire tal: 65, 657, 39 og 438', ind.tal.join());
+  tjek(JSON.stringify(ind.tal) === JSON.stringify(['66', '657', '39', '438']), 'Fire tal: 66, 657, 39 og 438', ind.tal.join());
   // Post Mortem er det sidste kort (SPEC-postmortem-1c-app.md i postmortem-repoet), og Spilplan og Modspil kom med i
   // del 2a (../SPEC-navigation-og-layout.md) i menuens rækkefølge.
   tjek(JSON.stringify(ind.trænere) === JSON.stringify(['Konventionstræner', 'Fordeling', 'Pointregnskab', 'Farvebehandling', 'Spilplan', 'Håndevaluering', 'Modspil', 'Post Mortem', 'Bridgelove']), 'Otte trænerkort og Post Mortem, uden Analyse', ind.trænere.join());
@@ -146,7 +146,7 @@ try {
   tjek(JSON.stringify(ind.knapper) === JSON.stringify([['Start træningen', '#start'], ['Se alle trænere', '#traenere']]), 'Knapperne i båndet', JSON.stringify(ind.knapper));
   tjek(ind.punkter.length === 3 && ind.eyebrow === 'Gratis bridgetræning · ingen login', 'Mærkaten og de tre punkter i båndet', JSON.stringify([ind.eyebrow, ind.punkter]));
   tjek(!ind.saadan, 'Sådan virker det er væk som eget afsnit');
-  tjek(JSON.stringify(ind.mærkater) === JSON.stringify(['65 konventioner', '5 min om dagen', '657 kombinationer', 'God til begyndere', 'Ny', 'Ny']), 'Mærkaterne på trænerkortene', ind.mærkater.join());
+  tjek(JSON.stringify(ind.mærkater) === JSON.stringify(['66 konventioner', '5 min om dagen', '657 kombinationer', 'God til begyndere', 'Ny', 'Ny']), 'Mærkaterne på trænerkortene', ind.mærkater.join());
   const hover = await kør(`(() => { const kilde = [...document.querySelectorAll('style')].map((s) => s.textContent).join(' '); const m = kilde.match(/\\.card:hover\\{([^}]*)\\}/); return m ? m[1] : ''; })()`);
   tjek(/translateY\(-3px\)/.test(hover) && /inset 0 3px 0 0 var\(--primary\)|inset 0 3px 0 0 #ff9f4a/.test(hover), 'Ved hover løftes kortet 3 px, med skygge og en orange streg øverst', hover);
   await kør(`document.fonts.ready.then(() => true)`);
@@ -167,7 +167,7 @@ try {
   tjek(mob.burger[0] === 44 && mob.burger[1] === 44, 'Ved 390 px: ☰ er 44 × 44 px', mob.burger.join());
   await gem('390-forside-menu-lukket.png', true);
   const mobTal = await kør(`(() => { const s = (x) => [...document.querySelectorAll(x)].filter((e) => e.getClientRects().length).map((e) => e.textContent.trim()); return { tal: s('.tal-tal'), mærkat: s('#traenere .card[href="/konventionstraener/"] .kicker') }; })()`);
-  tjek(JSON.stringify(mobTal) === JSON.stringify({ tal: ['65', '657', '39', '438'], mærkat: ['Meldinger · 65 konventioner'] }), 'Ved 390 px: tallene og Meldinger · 65 konventioner', JSON.stringify(mobTal));
+  tjek(JSON.stringify(mobTal) === JSON.stringify({ tal: ['66', '657', '39', '438'], mærkat: ['Meldinger · 66 konventioner'] }), 'Ved 390 px: tallene og Meldinger · 66 konventioner', JSON.stringify(mobTal));
 
   // Menuen.
   const menu = () => kør(`(() => {
@@ -305,7 +305,7 @@ try {
     tjek(en.ud.length === 0, `Engelsk ved ${bredde} px: ingen dansk tekst`, en.ud.slice(0, 6).join(' | '));
     tjek(en.knap === 'Dansk', `Engelsk ved ${bredde} px: knappen hedder Dansk`, en.knap);
     const tal = await kør(`(() => { const s = (x) => [...document.querySelectorAll(x)].filter((e) => e.getClientRects().length).map((e) => e.textContent.trim()); return { tal: s('.tal-tal'), mærkat: s('#traenere .card[href="/konventionstraener/"] ' + (innerWidth >= 1000 ? '.badge' : '.kicker')), menu: [...document.querySelectorAll('#tb-menu nav[aria-labelledby="tb-menu-traenere"] a')].map((a) => [...a.children].map((c) => c.textContent.trim()).join(' | ') + ' ' + a.getAttribute('href')) }; })()`);
-    tjek(JSON.stringify(tal.tal) === JSON.stringify(['65', '657', '39', '438']) && JSON.stringify(tal.mærkat) === JSON.stringify([bredde >= 1000 ? '65 conventions' : 'Bidding · 65 conventions']), `Engelsk ved ${bredde} px: 65, 657, 39 og 438 og 65 conventions`, JSON.stringify([tal.tal, tal.mærkat]));
+    tjek(JSON.stringify(tal.tal) === JSON.stringify(['66', '657', '39', '438']) && JSON.stringify(tal.mærkat) === JSON.stringify([bredde >= 1000 ? '66 conventions' : 'Bidding · 66 conventions']), `Engelsk ved ${bredde} px: 66, 657, 39 og 438 og 66 conventions`, JSON.stringify([tal.tal, tal.mærkat]));
     if (bredde === 390) {
       const i = tal.menu.indexOf('Defence | Leads and signals /fordelingstraeneren/#modspil');
       tjek(i > 0 && tal.menu[i - 1].endsWith('/fordelingstraeneren/#haandevaluering'), 'Engelsk: Defence og Leads and signals i menuen efter Hand evaluation', JSON.stringify(tal.menu));

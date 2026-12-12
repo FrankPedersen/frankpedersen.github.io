@@ -623,8 +623,8 @@ try {
           beskrivelser: ['meta[name="description"]', 'meta[property="og:description"]'].map((s) => document.querySelector(s)?.content ?? ''),
         };
       })()`);
-      // Kortene er trænerne uden Meldebordet (et kort på Konventionstrænerens forside) og med Post Mortem, i forsidens egen rækkefølge.
-      const kort = [...DATA.traenere.filter((p) => p.id !== 'meldebord'), ...DATA.opslag.filter((p) => p.id === 'postmortem')].map((p) => [t(p.navn, lang), p.href]);
+      // Kortene er trænerne uden Meldebordet og Systembygger (kort på Konventionstrænerens forside) og med Post Mortem, i forsidens egen rækkefølge.
+      const kort = [...DATA.traenere.filter((p) => p.id !== 'meldebord' && p.id !== 'systembygger'), ...DATA.opslag.filter((p) => p.id === 'postmortem')].map((p) => [t(p.navn, lang), p.href]);
       tjek(JSON.stringify([...k.kort].sort()) === JSON.stringify([...kort].sort()), `${hvor}: Alle trænere har ni kort: trænerne og Post Mortem`, JSON.stringify(k.kort));
       tjek(k.billeder.length === 9 && k.billeder.every(Boolean), `${hvor}: hvert kort har et billede`, JSON.stringify(k.billeder));
       const lead = lang === 'da' ? 'Otte trænere og en analyse af jeres klubaften. Hele kortet er et link.' : 'Eight trainers and an analysis of your club evening. The whole card is a link.';

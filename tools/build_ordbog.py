@@ -490,6 +490,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
           <ul>
             <li><a href="/konventionstraener/" data-en="Convention trainer">Konventionstræner</a></li>
             <li><a href="/konventionstraener/meldebord/" data-en="The bidding table">Meldebordet</a></li>
+            <li><a href="/konventionstraener/systembygger/" data-en="System builder">Systembygger</a></li>
             <li><a href="/fordelingstraeneren/#haandevaluering" data-en="Hand evaluation">Håndevaluering</a></li>
           </ul>
         </nav>

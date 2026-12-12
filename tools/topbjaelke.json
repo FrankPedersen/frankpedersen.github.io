@@ -12,6 +12,7 @@
   "traenere": [
     { "id": "konventionstraener", "navn": { "da": "Konventionstræner", "en": "Convention trainer" }, "omraade": "meldinger", "href": "/konventionstraener/" },
     { "id": "meldebord", "navn": { "da": "Meldebordet", "en": "The bidding table" }, "omraade": "meldinger", "href": "/konventionstraener/meldebord/" },
+    { "id": "systembygger", "navn": { "da": "Systembygger", "en": "System builder" }, "omraade": "meldinger", "href": "/konventionstraener/systembygger/" },
     { "id": "haandevaluering", "navn": { "da": "Håndevaluering", "en": "Hand evaluation" }, "omraade": "meldinger", "href": "/fordelingstraeneren/#haandevaluering" },
     { "id": "farvebehandling", "navn": { "da": "Farvebehandling", "en": "Suit combinations" }, "omraade": "spil", "href": "/fordelingstraeneren/#farvebehandling" },
     { "id": "spilplan", "navn": { "da": "Spilplan", "en": "Game plan" }, "omraade": "spil", "href": "/fordelingstraeneren/#spilplan" },
@@ -44,6 +45,7 @@
     "haandevaluering": { "navn": { "da": "Håndevaluering", "en": "Hand evaluation" }, "href": "/fordelingstraeneren/#haandevaluering", "gruppe": "traenere", "punkt": "haandevaluering" },
     "postmortem": { "navn": { "da": "Post Mortem", "en": "Post Mortem" }, "href": "/postmortem/", "gruppe": "opslag", "punkt": "postmortem" },
     "meldebord": { "navn": { "da": "Meldebordet", "en": "The bidding table" }, "href": "/konventionstraener/meldebord/", "gruppe": "traenere", "punkt": "meldebord" },
+    "systembygger": { "navn": { "da": "Systembygger", "en": "System builder" }, "href": "/konventionstraener/systembygger/", "gruppe": "traenere", "punkt": "systembygger" },
     "bridgelove": { "navn": { "da": "Bridgelove", "en": "Laws of bridge" }, "href": "/konventionstraener/bridgelove/", "gruppe": "traenere", "punkt": "bridgelove" }
   },
   "tekster": {

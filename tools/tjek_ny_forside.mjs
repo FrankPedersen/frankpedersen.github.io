@@ -34,7 +34,7 @@ const FØR_MODSPIL = { da: { 1280: 249, 999: 313, 390: 329, 320: 345 }, en: { 12
 const LINJE = (bredde) => (bredde >= 1000 ? 24 : 28);
 // Spilplan kom med i sidefoden med den fælles topbjælke (../SPEC-navigation-og-layout.md, del 2a): én linje mere i Trænere.
 // Bridgelove: én linje mere i Trænere (SPEC-bridgelove-menu.md).
-const NYE_LINJER = 3;
+const NYE_LINJER = 4;
 
 const vent = (ms) => new Promise((r) => setTimeout(r, ms));
 let fejl = 0;
@@ -207,7 +207,7 @@ try {
     return { titler: g.map((x) => t(x.querySelector('.tb-menu-titel'))), trænere: [...g[0].querySelectorAll('a')].map((a) => t(a)), trænerHref: [...g[0].querySelectorAll('a')].map((a) => a.getAttribute('href')), opslag: [...g[1].querySelectorAll('a')].map((a) => [t(a), a.getAttribute('href')]), bund: [...document.querySelectorAll('#tb-menu .tb-menu-bund a, #tb-menu .tb-menu-bund button')].map(t), top: [...document.querySelectorAll('#tb-menu .tb-menu-top button')].map((b) => t(b) || b.getAttribute('aria-label')) };
   })()`);
   tjek(JSON.stringify(inMenu.titler) === JSON.stringify(['Trænere', 'Opslag']), 'Menuen har Trænere og Opslag', inMenu.titler.join());
-  tjek(JSON.stringify(inMenu.trænere) === JSON.stringify(['Konventionstræner', 'Meldebordet', 'Håndevaluering', 'Farvebehandling', 'Spilplan', 'Modspil', 'Fordeling', 'Pointregnskab', 'Bridgelove', 'Oversigt med dagens status →']), 'Trænerne i menuen efter emne, og Oversigt til sidst', inMenu.trænere.join());
+  tjek(JSON.stringify(inMenu.trænere) === JSON.stringify(['Konventionstræner', 'Meldebordet', 'Systembygger', 'Håndevaluering', 'Farvebehandling', 'Spilplan', 'Modspil', 'Fordeling', 'Pointregnskab', 'Bridgelove', 'Oversigt med dagens status →']), 'Trænerne i menuen efter emne, og Oversigt til sidst', inMenu.trænere.join());
   tjek(inMenu.trænerHref.includes('/fordelingstraeneren/#modspil') && inMenu.trænerHref.includes('/konventionstraener/meldebord/'), 'Modspil og Meldebordet i menuen fører til deres sider', inMenu.trænerHref.join());
   tjek(inMenu.opslag[0][1] === '/postmortem/' && !inMenu.trænerHref.includes('/postmortem/'), 'Post Mortem står under Opslag og fører til /postmortem/', JSON.stringify(inMenu.opslag));
   tjek(inMenu.trænerHref.at(-1) === '/fordelingstraeneren/', 'Oversigt med dagens status fører til /fordelingstraeneren/', inMenu.trænerHref.join());
@@ -247,7 +247,7 @@ try {
     return { højde: Math.round(k(f).height), kolonner, polstring: [cs.paddingTop, cs.paddingRight, cs.paddingBottom, cs.paddingLeft].join(' '), linjehøjde: cs.lineHeight, logo: [Math.round(k(logo).width), Math.round(k(logo).height)], rækker: links.map((a) => Math.round(k(a).height)), afstand: Math.round(k(links[1].closest('li')).top - k(links[0].closest('li')).bottom), samme: Math.abs((k(cta).top + k(cta).height / 2) - (k(brand).top + k(brand).height / 2)) < 2, ctaHøjde: Math.round(k(cta).height), om: /Jeg er bridgeentusiast/.test(f.textContent), legal: t(f.querySelector('.legal')), p: synlig(f.querySelector('p')), ud: document.documentElement.scrollWidth - document.documentElement.clientWidth };
   })()`);
   const KOLONNER = JSON.stringify([
-    { titel: 'Meldinger', links: [['Konventionstræner', '/konventionstraener/'], ['Meldebordet', '/konventionstraener/meldebord/'], ['Håndevaluering', '/fordelingstraeneren/#haandevaluering']] },
+    { titel: 'Meldinger', links: [['Konventionstræner', '/konventionstraener/'], ['Meldebordet', '/konventionstraener/meldebord/'], ['Systembygger', '/konventionstraener/systembygger/'], ['Håndevaluering', '/fordelingstraeneren/#haandevaluering']] },
     { titel: 'Spilføring og modspil', links: [['Farvebehandling', '/fordelingstraeneren/#farvebehandling'], ['Spilplan', '/fordelingstraeneren/#spilplan'], ['Modspil', '/fordelingstraeneren/#modspil']] },
     { titel: 'Optælling og regler', links: [['Fordeling', '/fordelingstraeneren/#fordeling'], ['Pointregnskab', '/fordelingstraeneren/#pointregnskab'], ['Bridgelove', '/konventionstraener/bridgelove/']] },
     { titel: 'Opslag og analyse', links: [['Post Mortem', '/postmortem/'], ['Analyse', '/fordelingstraeneren/#analyse'], ['Bridgeordbog', '/ordbog/'], ['Scoring i bridge', '/scoring/']] },
@@ -260,9 +260,9 @@ try {
         const f = await fod();
         const hvor = `Sidefoden på ${side} ved ${bredde} px på ${lang === 'da' ? 'dansk' : 'engelsk'}`;
         const links = f.kolonner.flatMap((k) => k.links);
-        tjek(links.length === 13 && new Set(links.map(([, h]) => h)).size === 13, `${hvor}: 13 links og ingen gentagelser`, JSON.stringify(links));
+        tjek(links.length === 14 && new Set(links.map(([, h]) => h)).size === 14, `${hvor}: 14 links og ingen gentagelser`, JSON.stringify(links));
         const højst = FØR_MODSPIL[lang][bredde] + NYE_LINJER * LINJE(bredde);
-        tjek(f.højde <= højst, `${hvor}: højst tre linjer (Modspil, Spilplan og Bridgelove) højere end før Modspil (${højst} px)`, `${f.højde} px`);
+        tjek(f.højde <= højst, `${hvor}: højst fire linjer (Modspil, Spilplan, Bridgelove og Systembygger) højere end før Modspil (${højst} px)`, `${f.højde} px`);
         tjek(f.ud <= 0, `${hvor}: intet stikker ud`, `${f.ud} px`);
         (ens[`${bredde} ${lang}`] ??= new Set()).add(JSON.stringify([f.højde, f.kolonner, f.polstring, f.logo, f.rækker, f.legal]));
       }

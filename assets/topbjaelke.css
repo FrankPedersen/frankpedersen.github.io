@@ -116,5 +116,16 @@
 @media (max-width:479px){
   #topbjaelke .tb-led-foraelder{ max-width:42%; }
 }
-@media (prefers-reduced-motion:reduce){ #topbjaelke .tb-pil{ transition:none; } }
+/* Fælles tilgængelighed for hele www.kontraktbridge.dk (WCAG 2.1 AA; denne fil er kopieret byte for byte til alle repoer og
+   hentes af alle sider og apps). Reduceret bevægelse: ingen animationer, overgange eller glidende rulning, når besøgende har bedt
+   om det i systemet. 0,01 ms i stedet for none, så animationend og transitionend stadig udløses. */
+@media (prefers-reduced-motion:reduce){
+  *, *::before, *::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important;
+    transition-duration:.01ms !important; transition-delay:0s !important; scroll-behavior:auto !important; }
+}
+/* Fokusmarkering som sikkerhedsnet (specificitet 0, så en sides egne regler vinder): en mørk streg med en hvid kant uden om,
+   så markeringen kan ses mod både lys og mørk baggrund (WCAG 1.4.11, mindst 3:1). */
+:where(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"]), [role="button"]):focus-visible{
+  outline:2px solid #1a1a1a; outline-offset:2px; box-shadow:0 0 0 5px #fff;
+}
 @media print{ #topbjaelke{ display:none; } }

@@ -623,12 +623,12 @@ try {
           beskrivelser: ['meta[name="description"]', 'meta[property="og:description"]'].map((s) => document.querySelector(s)?.content ?? ''),
         };
       })()`);
-      // Kortene er trænerne uden Systembygger (står under Opslag og værktøjer) og med Post Mortem; Meldebordet kom med 15. december 2026 (SPEC-forside-aktiv-top.md).
-      const kort = [...DATA.traenere.filter((p) => p.id !== 'systembygger'), ...DATA.opslag.filter((p) => p.id === 'postmortem')].map((p) => [t(p.navn, lang), p.href]);
-      tjek(JSON.stringify([...k.kort].sort()) === JSON.stringify([...kort].sort()), `${hvor}: Find din træner har ti kort: trænerne uden Systembygger og Post Mortem`, JSON.stringify(k.kort));
-      tjek(k.billeder.length === 10 && k.billeder.every(Boolean), `${hvor}: hvert kort har et billede`, JSON.stringify(k.billeder));
-      const lead = lang === 'da' ? 'Ni trænere og en analyse af jeres klubaften, samlet som ved bordet. Hele kortet er et link.' : 'Nine trainers and an analysis of your club evening, grouped as at the table. The whole card is a link.';
-      tjek(k.lead.length === 1 && k.lead[0] === lead, `${hvor}: teksten passer til tallet (ni trænere og Post Mortem)`, JSON.stringify(k.lead));
+      // Kortene er trænerne, Post Mortem og Analyse; Meldebordet og Systembygger kom med 15. december 2026 (SPEC-forside-aktiv-top.md).
+      const kort = [...DATA.traenere, ...DATA.opslag.filter((p) => p.id === 'postmortem' || p.id === 'analyse')].map((p) => [t(p.navn, lang), p.href]);
+      tjek(JSON.stringify([...k.kort].sort()) === JSON.stringify([...kort].sort()), `${hvor}: Find din træner har tolv kort: trænerne, Post Mortem og Analyse`, JSON.stringify(k.kort));
+      tjek(k.billeder.length === 12 && k.billeder.every(Boolean), `${hvor}: hvert kort har et billede`, JSON.stringify(k.billeder));
+      const lead = lang === 'da' ? 'Trænere, analyser og systembygger, samlet som ved bordet. Hele kortet er et link.' : 'Trainers, analyses and the system builder, grouped as at the table. The whole card is a link.';
+      tjek(k.lead.length === 1 && k.lead[0] === lead, `${hvor}: teksten passer til tallet (trænere, analyser og systembygger)`, JSON.stringify(k.lead));
       const sæt = k.sætning.join(' ');
       if (lang === 'da') tjek(/modspil/.test(sæt) && /håndevaluering/.test(sæt) && !/håndvurdering/.test(sæt), `${hvor}: topbåndets sætning nævner modspil og håndevaluering`, sæt);
       else tjek(/defence/.test(sæt) && /hand evaluation/.test(sæt), `${hvor}: topbåndets sætning nævner defence og hand evaluation`, sæt);

@@ -43,6 +43,7 @@ UNDTAGELSER = [
     'Åbn træneren →',
     'Åbn analysen →',
     'Åbn meldebordet →',
+    'Åbn systembyggeren →',
     'Åbn hele træneren →',
     # Forsidens fortsæt-knap og bjælke (kun med gemt fremgang)
     'Fortsæt:',

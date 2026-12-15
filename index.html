@@ -93,6 +93,29 @@ h2,h3,p,ul,figure{ margin:0; }
 .demo-valg > :first-child{ color:var(--body); font-weight:400; }
 .demo-valg > :not(:first-child){ padding:6px 10px; border:1px solid var(--hairline); border-radius:10px; }
 
+/* mini-øvelsen: to knapper, svar med tallene fra Farvebehandlings motor */
+.demo-spoerg{ font-size:14px; line-height:20px; font-weight:600; }
+button.demo-linje{ width:100%; min-height:44px; text-align:left; font:inherit; font-size:14px; line-height:20px; color:var(--ink); background:var(--canvas); cursor:pointer; }
+button.demo-linje:hover{ border-color:var(--ink); }
+button.demo-linje[aria-pressed=true]{ padding:9px 11px; border:2px solid var(--ink); background:var(--primary-pale); }
+button.demo-linje.rigtig{ border-color:var(--positive-deep); background:#e6f3ec; }
+.demo-svar{ display:flex; flex-direction:column; gap:6px; padding:10px 12px; border-radius:var(--r-md); background:var(--primary-pale); font-size:14px; line-height:20px; }
+.demo-svar a{ display:inline-flex; align-items:center; min-height:44px; font-weight:600; }
+
+/* bjælken for den tilbagevendende bruger (kun med gemt fremgang) */
+.bruger{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 20px; padding:4px 20px; background:var(--canvas); border-radius:var(--r-lg); font-size:15px; line-height:22px; }
+.bruger-naeste{ flex:1 1 220px; color:var(--body); }
+.bruger-link{ display:inline-flex; align-items:center; min-height:44px; font-weight:600; }
+.bruger-streak{ font-weight:600; }
+
+/* niveaupiller og grupper */
+.filt{ display:flex; flex-wrap:wrap; gap:8px; }
+.filt button{ min-height:44px; padding:0 18px; border:1px solid var(--hairline); border-radius:var(--r-pill); background:var(--canvas); color:var(--ink); font:inherit; font-weight:600; cursor:pointer; }
+.filt button[aria-pressed=true]{ background:var(--ink); border-color:var(--ink); color:var(--primary); }
+.gruppe{ display:flex; flex-direction:column; gap:12px; }
+.gruppe-titel{ font:600 13px/20px var(--sans); letter-spacing:.08em; text-transform:uppercase; color:var(--body); }
+.prog{ font-size:13px; line-height:18px; font-weight:600; color:var(--positive-deep); }
+
 /* de fire tal */
 .tal{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
 .tal > a{ padding:20px 22px; background:var(--canvas); border-radius:20px; text-decoration:none; color:var(--ink); transition:transform .12s ease, box-shadow .12s ease; }
@@ -255,13 +278,13 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#ff9f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span class="kun-bred" data-en="Free, no account, and your data stays with you">Gratis, uden konto, og dine data bliver hos dig</span><span class="kun-mobil" data-en="Free, no account">Gratis, uden konto</span></li>
         </ul>
         <div class="hero-btns">
-          <a class="btn" href="#start" data-en="Start training">Start træningen</a>
-          <a class="btn ghost kun-bred" href="#traenere" data-en="See all trainers">Se alle trænere</a>
+          <a class="btn" id="fortsaet-knap" href="/fordelingstraeneren/" hidden data-en="Your latest trainer">Din seneste træner</a>
+          <a class="btn" id="start-knap" href="#traenere" data-en="Start training">Start træningen</a>
         </div>
       </div>
 
-      <figure class="demo" aria-label="Eksempel fra Farvebehandling" data-en-aria="Example from Suit combinations">
-        <div class="demo-top"><b data-en="Suit combinations · Training">Farvebehandling · Træning</b><span data-en="3 of 8">3 af 8</span></div>
+      <figure class="demo" id="oevelse" aria-label="En opgave fra Farvebehandling" data-en-aria="A task from Suit combinations">
+        <div class="demo-top"><b data-en="Suit combinations · Try it">Farvebehandling · Prøv selv</b><span data-en="1 task">1 opgave</span></div>
         <div class="bord">
           <span class="bord-n"><span class="bord-side" data-en="NORTH · DUMMY">NORD · BORDET</span><span class="bord-hand"><span class="su su-s">♠</span> 4 3 2</span></span>
           <span class="bord-side bord-v" data-en="WEST">VEST</span>
@@ -270,60 +293,41 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
           <span class="bord-s"><span class="bord-hand" data-en="&lt;span class=&quot;su su-s&quot;&gt;♠&lt;/span&gt; A Q 6 5"><span class="su su-s">♠</span> E D 6 5</span><span class="bord-side" data-en="SOUTH · YOU">SYD · DIG</span></span>
         </div>
         <div class="demo-mål" data-en="Goal: 2 tricks">Mål: 2 stik</div>
+        <div class="demo-spoerg" data-en="Which line gives the best chance?">Hvilken linje giver størst chance?</div>
         <div class="demo-linjer">
-          <div class="demo-linje" data-en="&lt;b&gt;Line A&lt;/b&gt; · Low from dummy towards the queen (finesse)"><b>Linje A</b> · Lille fra bordet mod damen (kipning)</div>
-          <div class="demo-linje valgt" data-en="&lt;b&gt;Line B&lt;/b&gt; · The queen from hand; if West covers, low is played"><b>Linje B</b> · Damen fra hånden; dækker Vest, lægges der lille</div>
+          <button type="button" class="demo-linje" data-svar="rigtig" data-en="&lt;b&gt;Line A&lt;/b&gt; · The ace first, then low from both hands and low from dummy towards the queen (finesse)"><b>Linje A</b> · Esset først, derefter lille fra begge hænder og lille fra bordet mod damen (kipning)</button>
+          <button type="button" class="demo-linje" data-svar="forkert" data-en="&lt;b&gt;Line B&lt;/b&gt; · The queen from hand; if West covers, low is played"><b>Linje B</b> · Damen fra hånden; dækker Vest, lægges der lille</button>
         </div>
-        <div class="demo-valg"><span data-en="Chance of 2 tricks?">Chancen for 2 stik?</span><span>Under 50 %</span><span>50–75 %</span><span data-en="Over 75 %">Over 75 %</span></div>
+        <div class="demo-svar" id="oevelse-svar" role="status" hidden>
+          <b id="oevelse-svar-titel"></b>
+          <span data-en="Line A gives 2 tricks in 77 % of the layouts, line B in only 36 %. The chances are worked out for all layouts.">Linje A giver 2 stik i 77 % af sidningerne, linje B kun i 36 %. Chancerne er regnet ud for alle sidninger.</span>
+          <a href="/fordelingstraeneren/#farvebehandling" data-en="Open the whole trainer →">Åbn hele træneren →</a>
+        </div>
       </figure>
     </div>
   </header>
 
-  <section class="tal" aria-label="Kort om trænerne" data-en-aria="The trainers in short">
-    <a href="/konventionstraener/"><div class="tal-tal">70</div><div class="tal-navn kun-bred" data-en="conventions to practise">konventioner at træne</div><div class="tal-navn kun-mobil" data-en="conventions">konventioner</div></a>
-    <a href="/fordelingstraeneren/#analyse"><div class="tal-tal">657</div><div class="tal-navn kun-bred" data-en="suit combinations, solved exactly">farvekombinationer, løst præcist</div><div class="tal-navn kun-mobil" data-en="suit combinations">farvekombinationer</div></a>
-    <a href="/fordelingstraeneren/#fordeling"><div class="tal-tal">39</div><div class="tal-navn kun-bred" data-en="distribution patterns with frequency">fordelingsmønstre med hyppighed</div><div class="tal-navn kun-mobil" data-en="distribution patterns">fordelingsmønstre</div></a>
-    <a href="/ordbog/"><div class="tal-tal">438</div><div class="tal-navn kun-bred" data-en="words in the bridge dictionary">ord i bridgeordbogen</div><div class="tal-navn kun-mobil" data-en="words in the dictionary">ord i ordbogen</div></a>
-  </section>
-
-  <section class="afsnit" id="start" aria-labelledby="h-start">
-    <div>
-      <h2 class="section" id="h-start" data-en="Where do I start?">Hvor starter jeg?</h2>
-      <p class="lead kun-bred" data-en="Three paths depending on where you are in bridge. All the trainers can be used straight away.">Tre veje efter, hvor du er i bridge. Alle trænere kan bruges med det samme.</p>
-    </div>
-    <div class="tre">
-      <a class="path" href="/fordelingstraeneren/#fordeling">
-        <span class="tag" data-en="New to bridge">Ny i bridge</span>
-        <h3 data-en="Distribution and Hand evaluation">Fordeling og Håndevaluering</h3>
-        <p class="kun-bred" data-en="The patterns of the hands and when there is game. The foundation for everything else.">Hændernes mønstre og hvornår der er udgang. Grundlaget for alt det andet.</p>
-        <p class="kun-mobil" data-en="The patterns of the hands and when there is game.">Hændernes mønstre og hvornår der er udgang.</p>
-        <span class="videre" data-en="Start with Distribution →">Start med Fordeling →</span>
-      </a>
-      <a class="path" href="/konventionstraener/">
-        <span class="tag" data-en="Club player">Klubspiller</span>
-        <h3 data-en="Convention trainer and Point count">Konventionstræner og Pointregnskab</h3>
-        <p class="kun-bred" data-en="The agreements with partner stick, and the honours are counted during play.">Aftalerne med makker sidder fast, og honnørerne tælles under spillet.</p>
-        <p class="kun-mobil" data-en="The agreements with partner and the honours during play.">Aftalerne med makker og honnørerne under spillet.</p>
-        <span class="videre" data-en="Start with the conventions →">Start med konventionerne →</span>
-      </a>
-      <a class="path" href="/fordelingstraeneren/#farvebehandling">
-        <span class="tag" data-en="Declarer">Spilfører</span>
-        <h3 data-en="Suit combinations and Analysis">Farvebehandling og Analyse</h3>
-        <p class="kun-bred" data-en="The best line in a suit, and its chance, worked out for all layouts.">Den bedste linje i en farve, og chancen for den, regnet ud for alle sidninger.</p>
-        <p class="kun-mobil" data-en="The best line in a suit and its chance.">Den bedste linje i en farve og chancen for den.</p>
-        <span class="videre" data-en="Start with Suit combinations →">Start med Farvebehandling →</span>
-      </a>
-    </div>
-  </section>
+  <aside class="bruger" id="bruger" aria-label="Din træning" data-en-aria="Your training" hidden>
+    <span class="bruger-streak" id="bruger-streak"></span>
+    <span class="bruger-naeste" id="bruger-naeste"></span>
+    <a class="bruger-link" id="bruger-link" href="/fordelingstraeneren/"></a>
+  </aside>
 
   <section class="afsnit" id="traenere" aria-labelledby="h-traenere">
     <div>
-      <h2 class="section" id="h-traenere" data-en="All trainers">Alle trænere</h2>
-      <p class="lead kun-bred" data-en="Eight trainers and an analysis of your club evening. The whole card is a link.">Otte trænere og en analyse af jeres klubaften. Hele kortet er et link.</p>
+      <h2 class="section" id="h-traenere" data-en="Find your trainer">Find din træner</h2>
+      <p class="lead kun-bred" data-en="Trainers, analyses and the system builder, grouped as at the table. The whole card is a link.">Trænere, analyser og systembygger, samlet som ved bordet. Hele kortet er et link.</p>
     </div>
-    <div class="tre stor">
-
-      <a class="card" href="/konventionstraener/">
+    <div class="filt" id="filt" role="group" aria-label="Niveau" data-en-aria="Level" hidden>
+      <button type="button" aria-pressed="true" data-niveau="alle" data-en="All">Alle</button>
+      <button type="button" aria-pressed="false" data-niveau="ny" data-en="New to bridge">Ny i bridge</button>
+      <button type="button" aria-pressed="false" data-niveau="klub" data-en="Club player">Klubspiller</button>
+      <button type="button" aria-pressed="false" data-niveau="turn" data-en="Tournament player">Turneringsspiller</button>
+    </div>
+    <div class="gruppe" data-gruppe>
+      <h3 class="gruppe-titel" id="g-meldinger" data-en="Bidding">Meldinger</h3>
+      <div class="tre stor" aria-labelledby="g-meldinger">
+      <a class="card" href="/konventionstraener/" data-niveau="klub turn">
         <div class="art kun-bred" aria-hidden="true"><span class="bc">1NT</span><span class="bc">2<span class="su su-s">♣</span></span><span class="bc pas" data-en="pass">pas</span></div>
         <div class="art-lille kun-mobil" aria-hidden="true">2<span class="su su-s">♣</span></div>
         <div class="card-tekst">
@@ -332,37 +336,44 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
           <h3 data-en="Convention trainer">Konventionstræner</h3>
           <p class="kun-bred" data-en="Eight random auctions at a time – as opener, responder or overcaller.">Otte tilfældige meldeforløb ad gangen – som åbner, svarer eller indmelder.</p>
           <p class="kun-mobil" data-en="Eight random auctions at a time.">Otte tilfældige meldeforløb ad gangen.</p>
+          <span class="prog" hidden></span>
           <span class="videre kun-bred" data-en="Open the trainer →">Åbn træneren →</span>
         </div>
       </a>
 
-      <a class="card" href="/fordelingstraeneren/#fordeling">
-        <div class="art kun-bred" aria-hidden="true"><span class="sky"><span>4<i style="height:52px"></i></span><span>4<i style="height:52px"></i></span><span>3<i style="height:39px"></i></span><span>2<i style="height:26px"></i></span></span></div>
-        <div class="art-lille kun-mobil" aria-hidden="true"><span class="sky" style="gap:3px"><span><i style="width:10px;height:30px"></i></span><span><i style="width:10px;height:30px"></i></span><span><i style="width:10px;height:22px"></i></span><span><i style="width:10px;height:15px"></i></span></span></div>
+      <a class="card" href="/konventionstraener/meldebord/" data-niveau="klub">
+        <div class="art kun-bred" aria-hidden="true"><span class="bc">1<span class="su su-h">♥</span></span><span class="compass" data-en="partner">makker</span><span class="bc pas" data-en="pass">pas</span></div>
+        <div class="art-lille kun-mobil" aria-hidden="true">1<span class="su su-h">♥</span></div>
         <div class="card-tekst">
-          <div class="card-top kun-bred"><span class="kicker" data-en="Counting">Optælling</span><span class="badge orange" data-en="5 min a day">5 min om dagen</span></div>
-          <span class="kicker kun-mobil" data-en="Counting · 5 min a day">Optælling · 5 min om dagen</span>
-          <h3 data-en="Distribution">Fordeling</h3>
-          <p class="kun-bred" data-en="The 39 patterns and how often they occur, so hands are counted out faster.">De 39 mønstre og deres hyppighed, så hænderne tælles hurtigere ud.</p>
-          <p class="kun-mobil" data-en="The 39 patterns and how often they occur.">De 39 mønstre og deres hyppighed.</p>
-          <span class="videre kun-bred" data-en="Open the trainer →">Åbn træneren →</span>
+          <div class="card-top kun-bred"><span class="kicker" data-en="Bidding">Meldinger</span><span class="badge orange" data-en="New">Ny</span></div>
+          <span class="kicker kun-mobil" data-en="Bidding · New">Meldinger · Ny</span>
+          <h3 data-en="The bidding table">Meldebordet</h3>
+          <p class="kun-bred" data-en="Auctions with a partner at a table where you know the goal but not the hands.">Meldeforløb med makker ved et bord, hvor du kender målet, men ikke hænderne.</p>
+          <p class="kun-mobil" data-en="Auctions with a partner at a table.">Meldeforløb med makker ved et bord.</p>
+          <span class="videre kun-bred" data-en="Open the bidding table →">Åbn meldebordet →</span>
         </div>
       </a>
 
-      <a class="card" href="/fordelingstraeneren/#pointregnskab">
-        <div class="art kun-bred" aria-hidden="true" style="gap:8px"><span class="chip" data-en="A">E</span><span class="chip">K</span><span class="chip on" data-en="Q">D</span><span class="big" style="margin-left:6px">= 9</span></div>
-        <div class="art-lille kun-mobil big" aria-hidden="true" style="font-size:20px">= 9</div>
+      <a class="card" href="/fordelingstraeneren/#haandevaluering" data-niveau="ny" data-spor="haandevaluering">
+        <div class="art kun-bred" aria-hidden="true" style="gap:14px"><span class="big" style="font-size:42px">P 26</span><span class="pill-dark" data-en="Game">Udgang</span></div>
+        <div class="art-lille kun-mobil big" aria-hidden="true" style="font-size:20px">P 26</div>
         <div class="card-tekst">
-          <div class="card-top kun-bred"><span class="kicker" data-en="Counting">Optælling</span></div>
-          <span class="kicker kun-mobil" data-en="Counting">Optælling</span>
-          <h3 data-en="Point count">Pointregnskab</h3>
-          <p class="kun-bred" data-en="High-card points during play: who has shown what, and where are the missing honours?">Honnørpoint under spillet: hvem har vist hvad, og hvor sidder de manglende honnører?</p>
-          <p class="kun-mobil" data-en="Who has shown what, and where is the rest?">Hvem har vist hvad, og hvor sidder resten?</p>
+          <div class="card-top kun-bred"><span class="kicker" data-en="Hand evaluation">Vurdering</span><span class="badge orange" data-en="Good for beginners">God til begyndere</span></div>
+          <span class="kicker kun-mobil" data-en="Hand evaluation · Good for beginners">Vurdering · God til begyndere</span>
+          <h3 data-en="Hand evaluation">Håndevaluering</h3>
+          <p class="kun-bred" data-en="The P-model: your own and partner&#x27;s hand and the choice between part-score, game and slam.">P-modellen: din og makkers hånd og valget mellem delkontrakt, udgang og slem.</p>
+          <p class="kun-mobil" data-en="Part-score, game or slam with the P-model.">Delkontrakt, udgang eller slem med P-modellen.</p>
+          <span class="prog" hidden></span>
           <span class="videre kun-bred" data-en="Open the trainer →">Åbn træneren →</span>
         </div>
       </a>
 
-      <a class="card" href="/fordelingstraeneren/#farvebehandling">
+      </div>
+    </div>
+    <div class="gruppe" data-gruppe>
+      <h3 class="gruppe-titel" id="g-spil" data-en="Play and defence">Spilføring og modspil</h3>
+      <div class="tre stor" aria-labelledby="g-spil">
+      <a class="card" href="/fordelingstraeneren/#farvebehandling" data-niveau="klub turn" data-spor="farvebehandling">
         <div class="art diagram kun-bred" aria-hidden="true">
           <span data-en="&lt;span class=&quot;su su-s&quot;&gt;♠&lt;/span&gt; J 4 3 2"><span class="su su-s">♠</span> B 4 3 2</span>
           <span class="compass">N · S</span>
@@ -375,11 +386,12 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
           <h3 data-en="Suit combinations">Farvebehandling</h3>
           <p class="kun-bred" data-en="The line in one suit that gives the best chance of the tricks you need.">Den linje i én farve, der giver størst chance for de stik, du skal bruge.</p>
           <p class="kun-mobil" data-en="The line with the best chance of your tricks.">Linjen med størst chance for dine stik.</p>
+          <span class="prog" hidden></span>
           <span class="videre kun-bred" data-en="Open the trainer →">Åbn træneren →</span>
         </div>
       </a>
 
-      <a class="card" href="/fordelingstraeneren/#spilplan">
+      <a class="card" href="/fordelingstraeneren/#spilplan" data-niveau="klub" data-spor="spilplan">
         <div class="art kun-bred" aria-hidden="true" style="gap:14px"><span class="big" style="font-size:42px">7 + 2</span><span class="pill-dark" data-en="= 9 tricks">= 9 stik</span></div>
         <div class="art-lille kun-mobil big" aria-hidden="true" style="font-size:20px">7 + 2</div>
         <div class="card-tekst">
@@ -388,24 +400,12 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
           <h3 data-en="Game plan">Spilplan</h3>
           <p class="kun-bred" data-en="The count before the first trick: sure tricks, losers and the source of the missing trick.">Regnskabet før første stik: sikre stik, tabere og kilden til det manglende stik.</p>
           <p class="kun-mobil" data-en="Sure tricks, losers and the missing trick.">Sikre stik, tabere og det manglende stik.</p>
+          <span class="prog" hidden></span>
           <span class="videre kun-bred" data-en="Open the trainer →">Åbn træneren →</span>
         </div>
       </a>
 
-      <a class="card" href="/fordelingstraeneren/#haandevaluering">
-        <div class="art kun-bred" aria-hidden="true" style="gap:14px"><span class="big" style="font-size:42px">P 26</span><span class="pill-dark" data-en="Game">Udgang</span></div>
-        <div class="art-lille kun-mobil big" aria-hidden="true" style="font-size:20px">P 26</div>
-        <div class="card-tekst">
-          <div class="card-top kun-bred"><span class="kicker" data-en="Hand evaluation">Vurdering</span><span class="badge orange" data-en="Good for beginners">God til begyndere</span></div>
-          <span class="kicker kun-mobil" data-en="Hand evaluation · Good for beginners">Vurdering · God til begyndere</span>
-          <h3 data-en="Hand evaluation">Håndevaluering</h3>
-          <p class="kun-bred" data-en="The P-model: your own and partner&#x27;s hand and the choice between part-score, game and slam.">P-modellen: din og makkers hånd og valget mellem delkontrakt, udgang og slem.</p>
-          <p class="kun-mobil" data-en="Part-score, game or slam with the P-model.">Delkontrakt, udgang eller slem med P-modellen.</p>
-          <span class="videre kun-bred" data-en="Open the trainer →">Åbn træneren →</span>
-        </div>
-      </a>
-
-      <a class="card" href="/fordelingstraeneren/#modspil">
+      <a class="card" href="/fordelingstraeneren/#modspil" data-niveau="klub" data-spor="modspil">
         <div class="art kun-bred" aria-hidden="true" style="gap:12px"><span class="bc"><span class="su su-h">♥</span>7</span><span class="big">11 − 7 = 4</span></div>
         <div class="art-lille kun-mobil" aria-hidden="true" style="font-size:20px"><span class="su su-h">♥</span>7</div>
         <div class="card-tekst">
@@ -414,24 +414,45 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
           <h3 data-en="Defence">Modspil</h3>
           <p class="kun-bred" data-en="Partner&#x27;s points, the rule of 11 and 12, the length from the lead and signals by the methods you choose.">Makkers point, regel 11 og 12, udspillets længde og markeringerne efter de metoder, du vælger.</p>
           <p class="kun-mobil" data-en="Reading the cards and signalling as a defender.">Aflæsning og markeringer som modspiller.</p>
+          <span class="prog" hidden></span>
           <span class="videre kun-bred" data-en="Open the trainer →">Åbn træneren →</span>
         </div>
       </a>
 
-      <a class="card" href="/postmortem/">
-        <div class="art kun-bred" aria-hidden="true" style="gap:14px"><span class="big" style="font-size:42px">−1</span><span class="pill-dark" data-en="trick">stik</span></div>
-        <div class="art-lille kun-mobil big" aria-hidden="true" style="font-size:20px">−1</div>
+      </div>
+    </div>
+    <div class="gruppe" data-gruppe>
+      <h3 class="gruppe-titel" id="g-optaelling" data-en="Counting and laws">Optælling og regler</h3>
+      <div class="tre stor" aria-labelledby="g-optaelling">
+      <a class="card" href="/fordelingstraeneren/#fordeling" data-niveau="ny" data-spor="fordeling">
+        <div class="art kun-bred" aria-hidden="true"><span class="sky"><span>4<i style="height:52px"></i></span><span>4<i style="height:52px"></i></span><span>3<i style="height:39px"></i></span><span>2<i style="height:26px"></i></span></span></div>
+        <div class="art-lille kun-mobil" aria-hidden="true"><span class="sky" style="gap:3px"><span><i style="width:10px;height:30px"></i></span><span><i style="width:10px;height:30px"></i></span><span><i style="width:10px;height:22px"></i></span><span><i style="width:10px;height:15px"></i></span></span></div>
         <div class="card-tekst">
-          <div class="card-top kun-bred"><span class="kicker" data-en="Analysis">Analyse</span><span class="badge orange" data-en="New">Ny</span></div>
-          <span class="kicker kun-mobil" data-en="Analysis · New">Analyse · Ny</span>
-          <h3 data-en="Post Mortem">Post Mortem</h3>
-          <p class="kun-bred" data-en="With the link to your club evening from bridge.dk, the analysis shows where the points went.">Med linket til jeres klubaften fra bridge.dk viser analysen, hvor pointene gik tabt.</p>
-          <p class="kun-mobil" data-en="Your club evening from bridge.dk, board by board.">Klubaftenen fra bridge.dk, spil for spil.</p>
-          <span class="videre kun-bred" data-en="Open the analysis →">Åbn analysen →</span>
+          <div class="card-top kun-bred"><span class="kicker" data-en="Counting">Optælling</span><span class="badge orange" data-en="5 min a day">5 min om dagen</span></div>
+          <span class="kicker kun-mobil" data-en="Counting · 5 min a day">Optælling · 5 min om dagen</span>
+          <h3 data-en="Distribution">Fordeling</h3>
+          <p class="kun-bred" data-en="The 39 patterns and how often they occur, so hands are counted out faster.">De 39 mønstre og deres hyppighed, så hænderne tælles hurtigere ud.</p>
+          <p class="kun-mobil" data-en="The 39 patterns and how often they occur.">De 39 mønstre og deres hyppighed.</p>
+          <span class="prog" hidden></span>
+          <span class="videre kun-bred" data-en="Open the trainer →">Åbn træneren →</span>
         </div>
       </a>
 
-      <a class="card" href="/bridgelove/">
+      <a class="card" href="/fordelingstraeneren/#pointregnskab" data-niveau="ny" data-spor="pointregnskab">
+        <div class="art kun-bred" aria-hidden="true" style="gap:8px"><span class="chip" data-en="A">E</span><span class="chip">K</span><span class="chip on" data-en="Q">D</span><span class="big" style="margin-left:6px">= 9</span></div>
+        <div class="art-lille kun-mobil big" aria-hidden="true" style="font-size:20px">= 9</div>
+        <div class="card-tekst">
+          <div class="card-top kun-bred"><span class="kicker" data-en="Counting">Optælling</span></div>
+          <span class="kicker kun-mobil" data-en="Counting">Optælling</span>
+          <h3 data-en="Point count">Pointregnskab</h3>
+          <p class="kun-bred" data-en="High-card points during play: who has shown what, and where are the missing honours?">Honnørpoint under spillet: hvem har vist hvad, og hvor sidder de manglende honnører?</p>
+          <p class="kun-mobil" data-en="Who has shown what, and where is the rest?">Hvem har vist hvad, og hvor sidder resten?</p>
+          <span class="prog" hidden></span>
+          <span class="videre kun-bred" data-en="Open the trainer →">Åbn træneren →</span>
+        </div>
+      </a>
+
+      <a class="card" href="/bridgelove/" data-niveau="turn">
         <div class="art kun-bred" aria-hidden="true" style="gap:14px"><span class="big" style="font-size:42px">§ 27</span><span class="pill-dark">2017</span></div>
         <div class="art-lille kun-mobil big" aria-hidden="true" style="font-size:20px">§ 27</div>
         <div class="card-tekst">
@@ -440,20 +461,75 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
           <h3 data-en="Laws of bridge">Bridgelove</h3>
           <p class="kun-bred" data-en="Six tasks per round at a bidding table: irregularities in the auction, hesitations, leads out of turn, penalty cards and revokes, each with the paragraph of the law.">Seks opgaver pr. runde ved et meldebord: fejl i meldeforløbet, tænkepauser, udspil uden for tur, strafkort og kulørsvigt, hver med lovens paragraf.</p>
           <p class="kun-mobil" data-en="Irregularities at the table, with the law.">Uregelmæssigheder ved bordet med lovens paragraf.</p>
+          <span class="prog" hidden></span>
           <span class="videre kun-bred" data-en="Open the trainer →">Åbn træneren →</span>
         </div>
       </a>
 
+      </div>
+    </div>
+    <div class="gruppe" data-gruppe>
+      <h3 class="gruppe-titel" id="g-analyse" data-en="Reference and analysis">Opslag og analyse</h3>
+      <div class="tre stor" aria-labelledby="g-analyse">
+      <a class="card" href="/postmortem/" data-niveau="turn">
+        <div class="art kun-bred" aria-hidden="true" style="gap:14px"><span class="big" style="font-size:42px">−1</span><span class="pill-dark" data-en="trick">stik</span></div>
+        <div class="art-lille kun-mobil big" aria-hidden="true" style="font-size:20px">−1</div>
+        <div class="card-tekst">
+          <div class="card-top kun-bred"><span class="kicker" data-en="Analysis">Analyse</span><span class="badge orange" data-en="New">Ny</span></div>
+          <span class="kicker kun-mobil" data-en="Analysis · New">Analyse · Ny</span>
+          <h3 data-en="Post Mortem">Post Mortem</h3>
+          <p class="kun-bred" data-en="With the link to your club evening from bridge.dk, the analysis shows where the points went.">Med linket til jeres klubaften fra bridge.dk viser analysen, hvor pointene gik tabt.</p>
+          <p class="kun-mobil" data-en="Your club evening from bridge.dk, board by board.">Klubaftenen fra bridge.dk, spil for spil.</p>
+          <span class="prog" hidden></span>
+          <span class="videre kun-bred" data-en="Open the analysis →">Åbn analysen →</span>
+        </div>
+      </a>
+
+      <a class="card" href="/fordelingstraeneren/#analyse" data-niveau="klub turn">
+        <div class="art kun-bred" aria-hidden="true" style="gap:14px"><span class="big" style="font-size:42px">62 %</span><span class="pill-dark" data-en="chance">chance</span></div>
+        <div class="art-lille kun-mobil big" aria-hidden="true" style="font-size:20px">62 %</div>
+        <div class="card-tekst">
+          <div class="card-top kun-bred"><span class="kicker" data-en="Analysis">Analyse</span><span class="badge mork" data-en="657 combinations">657 kombinationer</span></div>
+          <span class="kicker kun-mobil" data-en="Analysis · 657 combinations">Analyse · 657 kombinationer</span>
+          <h3 data-en="Analysis">Analyse</h3>
+          <p class="kun-bred" data-en="Lines, chances and layouts for any suit combination.">Linjer, chancer og sidninger for enhver farvekombination.</p>
+          <p class="kun-mobil" data-en="Lines, chances and layouts.">Linjer, chancer og sidninger.</p>
+          <span class="prog" hidden></span>
+          <span class="videre kun-bred" data-en="Open the analysis →">Åbn analysen →</span>
+        </div>
+      </a>
+
+      <a class="card" href="/konventionstraener/systembygger/" data-niveau="klub turn">
+        <div class="art kun-bred" aria-hidden="true" style="gap:14px"><span class="big" style="font-size:42px">2/1</span><span class="pill-dark" data-en="system card">systemkort</span></div>
+        <div class="art-lille kun-mobil big" aria-hidden="true" style="font-size:20px">2/1</div>
+        <div class="card-tekst">
+          <div class="card-top kun-bred"><span class="kicker" data-en="Bidding system">Meldesystem</span></div>
+          <span class="kicker kun-mobil" data-en="Bidding system">Meldesystem</span>
+          <h3 data-en="System builder">Systembygger</h3>
+          <p class="kun-bred" data-en="Your own bidding system and its system card.">Dit eget meldesystem og dets systemkort.</p>
+          <p class="kun-mobil" data-en="Your own system.">Dit eget system.</p>
+          <span class="videre kun-bred" data-en="Open the system builder →">Åbn systembyggeren →</span>
+        </div>
+      </a>
+
+      </div>
     </div>
   </section>
 
   <section class="afsnit" id="opslag" aria-labelledby="h-opslag">
-    <h2 class="section" id="h-opslag" data-en="Reference">Opslag</h2>
+    <h2 class="section" id="h-opslag" data-en="Reference and tools">Opslag og værktøjer</h2>
     <div class="tre stor lille">
-      <a class="opslag" href="/fordelingstraeneren/#analyse"><span class="opslag-ikon" aria-hidden="true">62 %</span><span class="opslag-tekst"><h3 data-en="Analysis">Analyse</h3><p class="kun-bred" data-en="Lines, chances and layouts for any suit combination.">Linjer, chancer og sidninger for enhver farvekombination.</p><p class="kun-mobil" data-en="Lines, chances and layouts">Linjer, chancer og sidninger</p></span></a>
+      <a class="opslag" href="/konventionstraener/viden/konventionskort.html"><span class="opslag-ikon" aria-hidden="true">1NT</span><span class="opslag-tekst"><h3 data-en="Convention card">Konventionskortet</h3><p class="kun-bred" data-en="What each convention means, with examples.">Hvad hver konvention betyder, med eksempler.</p><p class="kun-mobil" data-en="What each convention means">Hvad hver konvention betyder</p></span></a>
       <a class="opslag" href="/ordbog/"><span class="opslag-ikon" aria-hidden="true" style="font-size:18px">Aa</span><span class="opslag-tekst"><h3 data-en="Bridge dictionary">Bridgeordbog</h3><p class="kun-bred" data-en="438 words with explanation, category and level.">438 ord med forklaring, kategori og niveau.</p><p class="kun-mobil" data-en="438 words with explanation">438 ord med forklaring</p></span></a>
       <a class="opslag" href="/scoring/"><span class="opslag-ikon" aria-hidden="true">+620</span><span class="opslag-tekst"><h3 data-en="Scoring in bridge">Scoring i bridge</h3><p class="kun-bred" data-en="Points, imps, matchpoints and handicap – with calculators.">Point, imp, matchpoint og handicap – med beregnere.</p><p class="kun-mobil" data-en="Points, imps and matchpoints">Point, imp og matchpoint</p></span></a>
     </div>
+  </section>
+
+  <section class="tal" id="omfang" aria-label="Kort om trænerne" data-en-aria="The trainers in short">
+    <a href="/konventionstraener/"><div class="tal-tal">70</div><div class="tal-navn kun-bred" data-en="conventions to practise">konventioner at træne</div><div class="tal-navn kun-mobil" data-en="conventions">konventioner</div></a>
+    <a href="/fordelingstraeneren/#analyse"><div class="tal-tal">657</div><div class="tal-navn kun-bred" data-en="suit combinations, solved exactly">farvekombinationer, løst præcist</div><div class="tal-navn kun-mobil" data-en="suit combinations">farvekombinationer</div></a>
+    <a href="/fordelingstraeneren/#fordeling"><div class="tal-tal">39</div><div class="tal-navn kun-bred" data-en="distribution patterns with frequency">fordelingsmønstre med hyppighed</div><div class="tal-navn kun-mobil" data-en="distribution patterns">fordelingsmønstre</div></a>
+    <a href="/ordbog/"><div class="tal-tal">438</div><div class="tal-navn kun-bred" data-en="words in the bridge dictionary">ord i bridgeordbogen</div><div class="tal-navn kun-mobil" data-en="words in the dictionary">ord i ordbogen</div></a>
   </section>
 
   <footer class="footer">
@@ -521,6 +597,119 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
     document.querySelectorAll('[data-en]').forEach(function (el) { el.innerHTML = el.getAttribute('data-en'); });
     document.querySelectorAll('[data-en-aria]').forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-en-aria')); });
   }
+})();
+</script>
+
+<script>
+/* Fremgang fra Fordelingstrænerens spor (samme domæne): læses kun, intet skrives. Uden gemt fremgang ses ingen af delene
+   herunder: niveaupillerne er der dog altid. Konventionstræneren gemmer endnu ikke streak og tæller derfor ikke med. */
+(function () {
+  var EN = document.documentElement.lang === 'en';
+  var T = function (da, en) { return EN ? en : da; };
+
+  /* niveaupiller */
+  var filt = document.getElementById('filt');
+  if (filt) {
+    filt.hidden = false;
+    var knapper = filt.querySelectorAll('button');
+    knapper.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var n = b.getAttribute('data-niveau');
+        knapper.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        document.querySelectorAll('#traenere .card').forEach(function (k) {
+          k.hidden = n !== 'alle' && (k.getAttribute('data-niveau') || '').split(' ').indexOf(n) < 0;
+        });
+        document.querySelectorAll('#traenere [data-gruppe]').forEach(function (g) {
+          g.hidden = !g.querySelector('.card:not([hidden])');
+        });
+      });
+    });
+  }
+
+  /* mini-øvelsen */
+  var ov = document.getElementById('oevelse');
+  if (ov) {
+    var linjer = ov.querySelectorAll('button.demo-linje');
+    linjer.forEach(function (b) {
+      b.addEventListener('click', function () {
+        linjer.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); x.classList.toggle('rigtig', x.getAttribute('data-svar') === 'rigtig'); });
+        document.getElementById('oevelse-svar-titel').textContent = b.getAttribute('data-svar') === 'rigtig' ? T('Rigtigt.', 'Correct.') : T('Ikke den bedste linje.', 'Not the best line.');
+        document.getElementById('oevelse-svar').hidden = false;
+      });
+    });
+  }
+
+  /* fremgang */
+  var SPOR = [
+    { id: 'fordeling', key: 'fordelingstraener:v1', href: '/fordelingstraeneren/#fordeling', da: 'Fordeling', en: 'Distribution' },
+    { id: 'haandevaluering', key: 'haandevaluering:v1', href: '/fordelingstraeneren/#haandevaluering', da: 'Håndevaluering', en: 'Hand evaluation' },
+    { id: 'pointregnskab', key: 'pointregnskab:v1', href: '/fordelingstraeneren/#pointregnskab', da: 'Pointregnskab', en: 'Point count' },
+    { id: 'farvebehandling', key: 'farvebehandling:v1', href: '/fordelingstraeneren/#farvebehandling', da: 'Farvebehandling', en: 'Suit combinations' },
+    { id: 'spilplan', key: 'spilplan:v1', href: '/fordelingstraeneren/#spilplan', da: 'Spilplan', en: 'Game plan' },
+    { id: 'modspil', key: 'modspil:v1', href: '/fordelingstraeneren/#modspil', da: 'Modspil', en: 'Defence' }
+  ];
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  /* dagen skifter kl. 04 lokal tid som i sporene */
+  var dag = function (d) { d = new Date(d.getTime()); if (d.getHours() < 4) d.setDate(d.getDate() - 1); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+  var nu = new Date();
+  var i_dag = dag(nu);
+  var i_gaar = dag(new Date(nu.getTime() - 86400000));
+  var pen = function (dato) { var d = dato.split('-'); return +d[2] + '. ' + (EN ? ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'] : ['jan.','feb.','mar.','apr.','maj','jun.','jul.','aug.','sep.','okt.','nov.','dec.'])[+d[1] - 1]; };
+
+  var status = SPOR.map(function (s) {
+    var r = { s: s, startet: false, sidst: '', streak: 0 };
+    try {
+      var tekst = localStorage.getItem(s.key);
+      if (!tekst) return r;
+      var d = JSON.parse(tekst);
+      if (!d || !Array.isArray(d.sessions) || !d.streak || typeof d.streak.lastDay !== 'string') return r;
+      var dage = d.sessions.map(function (x) { return x && x.day; }).filter(function (x) { return typeof x === 'string'; });
+      if (!dage.length) return r;
+      r.startet = true;
+      r.sidst = dage.reduce(function (a, b) { return a > b ? a : b; });
+      /* streaken tælles kun, når den er i live uden joker: seneste dag er i dag eller i går */
+      if (d.streak.lastDay >= i_gaar && typeof d.streak.current === 'number') r.streak = d.streak.current;
+    } catch (e) {}
+    return r;
+  });
+  var brugt = status.filter(function (r) { return r.startet; });
+  if (!brugt.length) return;
+  document.documentElement.classList.add('har-fremgang');
+
+  /* kortene: diskret markering på de prøvede spor */
+  status.forEach(function (r) {
+    if (!r.startet) return;
+    var kort = document.querySelector('#traenere .card[data-spor="' + r.s.id + '"] .prog');
+    if (!kort) return;
+    kort.textContent = r.sidst === i_dag ? T('Gennemført i dag ✓', 'Done today ✓') : T('Senest ', 'Last ') + pen(r.sidst);
+    kort.hidden = false;
+  });
+
+  /* "Fortsæt": det senest brugte spor (ved lighed det første i listen) */
+  var senest = brugt.reduce(function (a, b) { return b.sidst > a.sidst ? b : a; });
+  var fk = document.getElementById('fortsaet-knap'), sk = document.getElementById('start-knap');
+  if (fk) {
+    fk.href = senest.s.href;
+    fk.innerHTML = '';
+    fk.appendChild(document.createTextNode(T('Fortsæt: ', 'Continue: ') + (EN ? senest.s.en : senest.s.da) + ' →'));
+    fk.hidden = false;
+    if (sk) sk.hidden = true;
+  }
+
+  /* bjælken: længste levende streak og det næste anbefalede spor */
+  var bedste = brugt.reduce(function (a, b) { return b.streak > a.streak ? b : a; });
+  var streak = document.getElementById('bruger-streak');
+  streak.textContent = bedste.streak > 0 ? '🔥 ' + bedste.streak + T(' dage i træk i ', ' days in a row in ') + (EN ? bedste.s.en : bedste.s.da) : T('Velkommen tilbage', 'Welcome back');
+  /* næste: det startede spor med længst siden, ellers det første ikke-startede; er alt gjort i dag, er der ro */
+  var ikkeIdag = brugt.filter(function (r) { return r.sidst !== i_dag; });
+  var naeste = ikkeIdag.length ? ikkeIdag.reduce(function (a, b) { return b.sidst < a.sidst ? b : a; }) : null;
+  if (!naeste) naeste = status.filter(function (r) { return !r.startet; })[0] || null;
+  var tekst = document.getElementById('bruger-naeste'), link = document.getElementById('bruger-link');
+  if (naeste) {
+    tekst.textContent = T('Næste anbefalede øvelse: ', 'Next recommended task: ') + (EN ? naeste.s.en : naeste.s.da);
+    link.href = naeste.s.href; link.textContent = T('Start øvelsen →', 'Start the task →');
+  } else { tekst.textContent = T('Alle spor er gennemført i dag.', 'All tracks are done today.'); link.hidden = true; }
+  document.getElementById('bruger').hidden = false;
 })();
 </script>
 </body>

@@ -42,6 +42,13 @@ UNDTAGELSER = [
     'Se trænerne →',
     'Åbn træneren →',
     'Åbn analysen →',
+    'Åbn meldebordet →',
+    'Åbn systembyggeren →',
+    'Åbn hele træneren →',
+    # Forsidens fortsæt-knap og bjælke (kun med gemt fremgang)
+    'Fortsæt:',
+    'Find din træner',
+    'Start øvelsen →',
     'Åbn →',
     'Send besked',
     # Bridgelove-trænerens knapper (flyttet fra Konventionstræneren)

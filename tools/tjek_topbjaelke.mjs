@@ -83,8 +83,9 @@ if (LIVE && !SIDER_FIL) {
 if (!EGEN && !LIVE && !URL_VALG) stop(`--sider=${SIDER_FIL} kræver --url (repoets egen server) eller --live; scriptets egen webserver viser kun Forside.`);
 const PUNKTER = new Set([...DATA.traenere, DATA.oversigt, ...DATA.opslag, DATA.omMig].map((p) => p.id));
 /** En liste: { rod, sider: [{ sti, sektion, engelsk, gruppe, punkt, under, live }] }. rod er listens sted på
- *  www.kontraktbridge.dk, under (valgfrit) siger, at siden er en underskærm, hvor sektionsnavnet er et link til sektionens
- *  forside, og live: false (valgfrit), at siden kun kan vises lokalt (fx med testdata), så --live springer den over. */
+ *  www.kontraktbridge.dk, under (valgfrit) siger, at siden er en underskærm, hvor sektionen er forælderen i brødkrummen (et link
+ *  til sektionens forside, eller foraelder { da, en, href }, når den nærmeste forælder er en anden skærm) og side { da, en }
+ *  det sidste led, og live: false (valgfrit), at siden kun kan vises lokalt (fx med testdata), så --live springer den over. */
 const læsListe = ([fil, vis]) => {
   let l;
   try { l = JSON.parse(readFileSync(fil, 'utf8')); } catch (e) { stop(`${vis} kan ikke læses: ${e.message}`); }
@@ -96,6 +97,8 @@ const læsListe = ([fil, vis]) => {
     if (!DATA.sektioner[s.sektion]) stop(`${hvor}: sektionen "${s.sektion}" står ikke under sektioner i tools/topbjaelke.json`);
     if (typeof s.engelsk !== 'boolean') stop(`${hvor}: engelsk skal være true eller false`);
     if (s.under !== undefined && typeof s.under !== 'boolean') stop(`${hvor}: under skal være true eller false, når feltet står der`);
+    if (s.under && !(s.side && typeof s.side.da === 'string' && (!s.engelsk || typeof s.side.en === 'string'))) stop(`${hvor}: en underskærm skal have side: { da, en } (en kun, hvis siden findes på engelsk)`);
+    if (s.foraelder !== undefined && !(s.under && typeof s.foraelder.da === 'string' && typeof s.foraelder.href === 'string')) stop(`${hvor}: foraelder skal være { da, href } og kun stå på en underskærm`);
     if (s.live !== undefined && typeof s.live !== 'boolean') stop(`${hvor}: live skal være true eller false, når feltet står der`);
     if (s.gruppe !== null && !DATA.grupper[s.gruppe]) stop(`${hvor}: gruppen "${s.gruppe}" står ikke under grupper i tools/topbjaelke.json (null for ingen)`);
     if (s.punkt !== null && !PUNKTER.has(s.punkt)) stop(`${hvor}: punktet "${s.punkt}" står ikke i tools/topbjaelke.json (null for intet)`);
@@ -244,7 +247,10 @@ const BJÆLKEN = `(() => {
   const brand = rod.querySelector('a.tb-brand');
   const navn = brand && brand.querySelector('.tb-navn');
   const logo = brand && brand.querySelector('.tb-logo');
-  const sektion = rod.querySelector('.tb-sektion');
+  const krumme = rod.querySelector('nav[aria-label] > ol.tb-krumme');
+  const led = krumme ? [...krumme.children].map((li) => { const e = li.querySelector('.tb-sektion'); return { tag: li.tagName.toLowerCase(), brand: !!li.querySelector('a.tb-brand'), tekst: e ? tekst(e) : null, elTag: e && e.tagName.toLowerCase(), href: e && e.getAttribute('href'), current: e && e.getAttribute('aria-current'), synlig: e ? synlig(e) : null, bredde: e ? Math.round(li.getBoundingClientRect().width) : null, afkortet: e ? e.scrollWidth > e.clientWidth : null, skille: li.querySelector('.tb-skille') ? synlig(li.querySelector('.tb-skille')) : null }; }) : null;
+  const krummeBredde = krumme ? Math.round(krumme.getBoundingClientRect().width) : 0;
+  const krummeNav = krumme && krumme.parentElement;
   const grupper = [...rod.querySelectorAll('button[aria-controls^="tb-panel-"]')];
   const om = rod.querySelector('a.tb-om');
   const lang = document.getElementById('langBtn');
@@ -257,7 +263,8 @@ const BJÆLKEN = `(() => {
     baggrund: getComputedStyle(rod).backgroundColor,
     navLabel: nav && nav.getAttribute('aria-label'),
     brand: brand && { href: brand.getAttribute('href'), label: brand.getAttribute('aria-label'), navnSynligt: synlig(navn) && navn.getBoundingClientRect().width > 2, navn: tekst(navn), font: navnStil && navnStil.fontFamily.split(',')[0].replace(/"/g, '').trim(), vægt: navnStil && navnStil.fontWeight, logo: logo && [tekst(logo), Math.round(logo.getBoundingClientRect().width), logo.getAttribute('aria-hidden')] },
-    sektion: sektion && { tekst: tekst(sektion), tag: sektion.tagName.toLowerCase(), href: sektion.getAttribute('href'), current: sektion.getAttribute('aria-current'), synlig: synlig(sektion) },
+    krumme: { label: krummeNav && krummeNav.getAttribute('aria-label'), nav: krummeNav && krummeNav.tagName.toLowerCase(), led, bredde: krummeBredde },
+    tilbageRække: !![...document.querySelectorAll('.tilbage, .topbar-tilbage')].filter(synlig).length,
     grupper: grupper.map((g) => ({ navn: tekst(g).replace(/\\s*▾$/, ''), synlig: synlig(g), udvidet: g.getAttribute('aria-expanded'), current: g.getAttribute('aria-current'), baggrund: getComputedStyle(g).backgroundColor, panel: g.getAttribute('aria-controls') })),
     om: om && { tekst: tekst(om), href: om.getAttribute('href'), synlig: synlig(om), current: om.getAttribute('aria-current'), baggrund: getComputedStyle(om).backgroundColor },
     lang: lang && { tekst: tekst(lang), synlig: synlig(lang), iBjælken: rod.contains(lang) },
@@ -345,6 +352,19 @@ const aktiv = (side) => {
   return { gruppe: side.gruppe, href: side.punkt ? alle.find((p) => p.id === side.punkt).href : null };
 };
 
+/** Brødkrummens led efter logoet: forælderen (med href) og den aktuelle side. På en underskærm er forælderen sektionen
+ *  og den aktuelle side sidens navn; ellers er den aktuelle side sektionen, og forælderen står i sektionens foraelder. */
+const krummeForventet = (side, lang) => {
+  const sek = DATA.sektioner[side.sektion];
+  if (!sek.navn) return [];
+  if (side.under) {
+    const f = side.foraelder ? { navn: lang === 'en' && side.foraelder.en ? side.foraelder.en : side.foraelder.da, href: side.foraelder.href } : { navn: t(sek.navn, lang), href: sek.href };
+    return [f, { navn: lang === 'en' && side.side.en ? side.side.en : side.side.da }];
+  }
+  const f = sek.foraelder && DATA.sektioner[sek.foraelder];
+  return [...(f ? [{ navn: t(f.navn, lang), href: f.href }] : []), { navn: t(sek.navn, lang) }];
+};
+
 try {
   // Punkt 1: bjælken på alle sider ved alle bredder og på begge sprog.
   info('Punkt 1: bjælken');
@@ -370,9 +390,22 @@ try {
           tjek(s.baggrund === SORT && s.bredde === b, `${hvor}: sort bjælke i fuld bredde`, JSON.stringify([s.baggrund, s.bredde]));
           (højder[`${b} ${lang}`] ??= new Set()).add(s.højde);
         }
-        if (sek.navn && side.under) tjek(s.sektion && s.sektion.synlig && s.sektion.tekst === t(sek.navn, lang) && s.sektion.tag === 'a' && s.sektion.href === sek.href && s.sektion.current === null, `${hvor}: sektionen "${t(sek.navn, lang)}" er et link til sektionens forside`, JSON.stringify(s.sektion));
-        else if (sek.navn) tjek(s.sektion && s.sektion.synlig && s.sektion.tekst === t(sek.navn, lang) && s.sektion.tag !== 'a' && s.sektion.current === 'page', `${hvor}: sektionen "${t(sek.navn, lang)}" står som tekst med aria-current="page"`, JSON.stringify(s.sektion));
-        else tjek(!s.sektion || !s.sektion.synlig, `${hvor}: intet sektionsnavn (kun logo og navn)`, JSON.stringify(s.sektion));
+        // Brødkrummen: logo og Kontraktbridge, nærmeste forælder som link og den aktuelle side (aria-current="page").
+        const k = s.krumme;
+        tjek(k.nav === 'nav' && k.label === t(DATA.tekster.braedkrumme, lang), `${hvor}: brødkrummen er en <nav> med navnet ${t(DATA.tekster.braedkrumme, lang)}`, JSON.stringify([k.nav, k.label]));
+        const forv = krummeForventet(side, lang);
+        tjek(k.led && k.led.length === 1 + forv.length && k.led.every((l) => l.tag === 'li') && k.led[0].brand, `${hvor}: brødkrummen har logoet og ${forv.length} led`, JSON.stringify(k.led?.map((l) => l.tekst)));
+        forv.forEach((f, i) => {
+          const l = k.led?.[i + 1];
+          if (f.href) tjek(l && l.synlig && l.tekst === f.navn && l.elTag === 'a' && l.href === f.href && l.current === null && l.skille === true, `${hvor}: forælderen "${f.navn}" er et link til ${f.href}`, JSON.stringify(l));
+          else tjek(l && l.synlig && l.tekst === f.navn && l.elTag === 'span' && l.current === 'page' && l.skille === true, `${hvor}: den aktuelle side "${f.navn}" står som tekst med aria-current="page"`, JSON.stringify(l));
+        });
+        tjek(!s.tilbageRække, `${hvor}: ingen ekstra tilbage-række under bjælken`);
+        if (b < 480 && forv.length === 2) {
+          const [fo, nu] = k.led.slice(1);
+          tjek(fo.bredde <= Math.floor(k.bredde * 0.42) + 1, `${hvor}: forælderen fylder højst 42 % af brødkrummen`, `${fo.bredde} af ${k.bredde} px`);
+          tjek(nu.bredde > 0 && nu.synlig, `${hvor}: den aktuelle side er synlig`, JSON.stringify(nu));
+        }
         if (b >= 1000) {
           tjek(JSON.stringify(s.grupper.filter((g) => g.synlig).map((g) => g.navn)) === JSON.stringify(f.grupper), `${hvor}: ${f.grupper.join(' ▾ og ')} ▾`, JSON.stringify(s.grupper));
           tjek(s.om && s.om.synlig && s.om.tekst === f.om[0] && s.om.href === f.om[1], `${hvor}: ${f.om[0]}`, JSON.stringify(s.om));

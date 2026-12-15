@@ -492,6 +492,605 @@
      "iTur": null
     }
    ]
+  },
+  {
+   "id": "ui-16b-3",
+   "par": "§ 16B1a og § 16B1b",
+   "titel": "Tøven, men pas er ikke et logisk alternativ",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "Alle",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "1♠"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "3♠",
+     "boble": "Tænker 20 sek."
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "4♠"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Nord tænkte i 20 sekunder, før han meldte 3♠ (en begrænset hævning med 10-12 hp og mindst fire spar). Syd meldte derefter 4♠ med den viste hånd, og Vest kalder på dig, fordi Nord tøvede. Skal scoren justeres?",
+     "valg": [
+      "Ja. Tøven viste, at Nord havde en stærk hævning, så Syd må ikke melde udgang.",
+      "Nej. Med 18 hp over for en begrænset hævning er pas ikke et logisk alternativ, så tøven kan ikke have vist Syd vejen.",
+      "Ja, men kun hvis 4♠ går ned."
+     ],
+     "rigtig": 1,
+     "par": "§ 16B1a og § 16B1b",
+     "forklaring": "Ubeføjede oplysninger begrænser kun valget, når de påviseligt antyder en handling frem for et logisk alternativ. Et logisk alternativ er en handling, som en betydelig del af tilsvarende spillere med samme aftaler alvorligt ville overveje, og nogle ville vælge (§ 16B1b). Med 18 hp og en begrænset hævning som makker ville næsten ingen passe, så Syd må gerne melde udgang (§ 16B1a). Tøven er stadig en uregelmæssighed, men den giver ingen fordel, og scoren står."
+    }
+   ],
+   "hander": {
+    "S": {
+     "S": "EK1087",
+     "H": "KD5",
+     "R": "E32",
+     "K": "D4",
+     "hp": 18,
+     "form": "5-3-3-2"
+    }
+   }
+  },
+  {
+   "id": "ui-16b-4",
+   "par": "§ 16B1 og § 20F1",
+   "titel": "Spørgsmålet er lovligt, men pausen før det er ikke",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "Ø",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "Ø",
+     "bud": "1NT"
+    },
+    {
+     "s": "S",
+     "bud": "Pas"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "2♥",
+     "boble": "Tænkte 30 sek. før spørgsmålet"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": "S",
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Nord sad 30 sekunder og tænkte, før han spurgte Øst, hvad 1NT viser, og meldte 2♥. Ved nabobordet spørger Nord i samme meldeforløb straks og i normalt tempo, før han melder. Hvad gælder for Syd?",
+     "valg": [
+      "Ved begge borde giver spørgsmålet i sig selv Syd ubeføjede oplysninger.",
+      "Nord må gerne spørge, når han er i tur. Kun den lange pause er tøven, der er ubeføjet for Syd. Spørgsmålet i normalt tempo antyder ingenting.",
+      "Nord må ikke spørge om en 1NT-åbning, før han har meldt."
+     ],
+     "rigtig": 1,
+     "par": "§ 16B1 og § 20F1",
+     "forklaring": "En spiller må bede om forklaring af modstandernes meldinger, når han er i tur (§ 20F1). Ubeføjede oplysninger er tøven, der ikke kan misforstås, og andre usædvanlige tegn (§ 16B1). Et almindeligt spørgsmål i normalt tempo antyder ingenting, mens en lang tænkepause før spørgsmålet kan vise, at Nord har noget at overveje. Syd skal derfor vælge omhyggeligt blandt logiske alternativer (§ 16B1a)."
+    }
+   ],
+   "hander": {
+    "S": {
+     "S": "KB854",
+     "H": "53",
+     "R": "D97",
+     "K": "862",
+     "hp": 6,
+     "form": "5-2-3-3"
+    }
+   }
+  },
+  {
+   "id": "ui-16b-5",
+   "par": "§ 16B1a og § 12C1",
+   "titel": "Langsom pas i konkurrence og en dobling i balanceringsposition",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "N",
+   "zone": "Alle",
+   "mel": [
+    {
+     "s": "N",
+     "bud": "1♥"
+    },
+    {
+     "s": "Ø",
+     "bud": "1♠"
+    },
+    {
+     "s": "S",
+     "bud": "Pas",
+     "boble": "Tænker 25 sek."
+    },
+    {
+     "s": "V",
+     "bud": "2♠"
+    },
+    {
+     "s": "N",
+     "bud": "3♥"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "Pas"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Syd tænkte 25 sekunder, før han passede over Østs 1♠. Efter Vests 2♠ meldte Nord 3♥ med den viste hånd (13 hp), og 3♥ gik 1 ned. Øst-Vest vil have scoren justeret. Hvad dømmer du?",
+     "valg": [
+      "Resultatet står. 13 hp og en femkort i hjerter giver altid ret til at melde 3♥.",
+      "Nord havde pas som logisk alternativ, og Syds tøven antyder, at 3♥ er bedre end pas. Du justerer til 2♠ i Vest, som den sandsynlige kontrakt uden tøven.",
+      "Du giver Nord-Syd middel, fordi tøven var forkert."
+     ],
+     "rigtig": 1,
+     "par": "§ 16B1a og § 12C1",
+     "forklaring": "Syds tøven er en ubeføjet oplysning, der antyder værdier. Nord må ikke vælge den handling, som oplysningen påviseligt antyder, når pas er et logisk alternativ (§ 16B1a). Er der en fordel for den fejlende side, justerer turneringslederen scoren til det sandsynlige resultat uden lovbruddet (§ 12C1)."
+    }
+   ],
+   "hander": {
+    "N": {
+     "S": "85",
+     "H": "KD1087",
+     "R": "E76",
+     "K": "KB4",
+     "hp": 13,
+     "form": "2-5-3-3"
+    }
+   }
+  },
+  {
+   "id": "ui-16b-6",
+   "par": "§ 16B1 og § 75",
+   "titel": "Tøven og en forkert forklaring før en hævning",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "Ø",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "Ø",
+     "bud": "1♥"
+    },
+    {
+     "s": "S",
+     "bud": "Pas"
+    },
+    {
+     "s": "V",
+     "bud": "2♣"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "2♥",
+     "boble": "Tænker 20 sek."
+    },
+    {
+     "s": "S",
+     "bud": "Pas"
+    },
+    {
+     "s": "V",
+     "bud": "4♥"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Vest meldte 2♣ (en kunstig begrænset hævning, 11-12 hp). Øst tænkte i 20 sekunder og meldte 2♥ (minimum). Nord spurgte, før han passede, og Vest forklarede 2♥ som en maksimummelding, selv om parrets aftale er en minimumsmelding. Vest meldte derefter 4♥ med 12 hp. Hvad er ubeføjet for Vest, og hvad gør du?",
+     "valg": [
+      "Intet er ubeføjet, fordi Vest selv kender sit system.",
+      "Både Østs tøven og Vests viden om, at hans egen forklaring var forkert, er ubeføjet for Vest. Du tjekker, om pas var et logisk alternativ, og justerer i så fald tilbage til 2♥.",
+      "Kun forklaringen er ubeføjet. Tøven må Vest bruge, fordi den kom fra hans makker."
+     ],
+     "rigtig": 1,
+     "par": "§ 16B1 og § 75",
+     "forklaring": "Makkers tøven er en ubeføjet oplysning (§ 16B1). Det samme gælder Vests viden om, at han selv gav en forkert forklaring af makkers melding (§ 75). Begge dele kan antyde, at Øst har mere end et minimum. Er pas på 2♥ med 12 hp et logisk alternativ, må Vest ikke vælge 4♥, og turneringslederen justerer (§ 16B1a og § 12C1)."
+    }
+   ],
+   "hander": {
+    "V": {
+     "S": "D84",
+     "H": "B1074",
+     "R": "KD3",
+     "K": "E82",
+     "hp": 12,
+     "form": "3-4-3-3"
+    }
+   }
+  },
+  {
+   "id": "ui-16b2-2",
+   "par": "§ 16B2 og § 16B3",
+   "titel": "Du mener, at modstanderens tøven har hjulpet ham",
+   "type": "A",
+   "perspektiv": "S",
+   "giver": "V",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "V",
+     "bud": "1♠"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "2♠",
+     "boble": "Tænker 30 sek."
+    },
+    {
+     "s": "S",
+     "bud": "Pas"
+    },
+    {
+     "s": "V",
+     "bud": "4♠"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Du sidder Syd. Øst tænkte i 30 sekunder, før han hævede til 2♠, og Vest meldte derefter 4♠. Du passer, meldeforløbet slutter, og du mener, at Vest brugte Østs tøven. Hvad gør du?",
+     "valg": [
+      "Du nægter at spille, før turneringslederen har dømt.",
+      "Du siger straks, at du forbeholder dig retten til at tilkalde turneringslederen. Spillet spilles færdigt, og du tilkalder ham, når spillet er forbi.",
+      "Du venter, til du har set dummys hånd, og tilkalder så turneringslederen midt i spillet."
+     ],
+     "rigtig": 1,
+     "par": "§ 16B2 og § 16B3",
+     "forklaring": "En spiller må straks meddele, at han forbeholder sig retten til senere at tilkalde turneringslederen, medmindre den regulerende myndighed forbyder det (§ 16B2). Har han væsentlig grund til at tro, at en modstander med et logisk alternativ har valgt en handling, som ubeføjede oplysninger antydede, tilkalder han turneringslederen, når spillet er forbi, og turneringslederen justerer, hvis lovbruddet gav fordel (§ 16B3). Spillet afbrydes ikke."
+    }
+   ],
+   "hander": {
+    "S": {
+     "S": "962",
+     "H": "KD8",
+     "R": "B1054",
+     "K": "K72",
+     "hp": 9,
+     "form": "3-3-4-3"
+    }
+   }
+  },
+  {
+   "id": "ui-21a-1",
+   "par": "§ 21A og § 21B3",
+   "titel": "Forklaringen var rigtig, planen var spilførers egen",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "1NT"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "3NT"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "Pas"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Vest spillede ♣10 ud, og Nord-Syd fik den forklaring, som parrets aftale siger: attitude, ikke mere. Syd (spilfører) gættede forkert i stik 1 ud fra en plan, han selv lavede, og 3NT gik ned. Nord-Syd vil have scoren justeret, fordi forklaringen ikke nævnte Vests intern sekvens. Hvad dømmer du?",
+     "valg": [
+      "Du justerer til 3NT opfyldt, fordi forklaringen manglede en detalje.",
+      "Resultatet står. Forklaringen svarede til aftalen, og Syd handlede ud fra egen vurdering og ikke ud fra misinformation.",
+      "Du giver begge par middel."
+     ],
+     "rigtig": 1,
+     "par": "§ 21A og § 21B3",
+     "forklaring": "En spiller, der handler ud fra sin egen misforståelse eller sit eget skøn, har ikke ret til berigtigelse (§ 21A). Der justeres kun, når modstanderne har givet misinformation, og fejlen er sket på grund af den (§ 21B3). Her var forklaringen i overensstemmelse med aftalen, så der er ingen misinformation at rette."
+    }
+   ],
+   "hander": {
+    "S": {
+     "S": "K83",
+     "H": "D94",
+     "R": "EK5",
+     "K": "D1072",
+     "hp": 14,
+     "form": "3-3-3-4"
+    }
+   }
+  },
+  {
+   "id": "ui-21b-1",
+   "par": "§ 21B1a og § 21B3",
+   "titel": "Alerten glemt, men uden skade",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "Ø",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "Ø",
+     "bud": "1NT"
+    },
+    {
+     "s": "S",
+     "bud": "2♥"
+    },
+    {
+     "s": "V",
+     "bud": "2NT",
+     "boble": "Ikke alerteret"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "3♣"
+    },
+    {
+     "s": "S",
+     "bud": "Pas"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Vests 2NT er en kunstig relæmelding (Lebensohl), men Øst alerterede den ikke. Syd, der har meldt 2♥, spørger først efter spillet. Hans pas og Nords udspil var de samme, som de ville have været med en alert, og modspillet blev ikke påvirket. Hvad dømmer du?",
+     "valg": [
+      "Du justerer scoren, fordi en manglende alert altid giver skade.",
+      "Der er sket et brud, for manglende alert regnes som misinformation. Men Nord-Syd er ikke skadet, så resultatet står.",
+      "Du dømmer ingen uregelmæssighed, fordi alerten ikke er påkrævet."
+     ],
+     "rigtig": 1,
+     "par": "§ 21B1a og § 21B3",
+     "forklaring": "En manglende alert, hvor den er påkrævet, regnes som misinformation (§ 21B1a). Turneringslederen justerer kun, når den fejlende side har fået en fordel, og modstanderne er skadet (§ 21B3). Syds melding og Nords udspil ville have været de samme, så scoren står."
+    }
+   ],
+   "hander": {
+    "S": {
+     "S": "D64",
+     "H": "KB1085",
+     "R": "93",
+     "K": "K72",
+     "hp": 9,
+     "form": "3-5-2-3"
+    }
+   }
+  },
+  {
+   "id": "ui-21b-2",
+   "par": "§ 21B1a og § 21B3",
+   "titel": "Forklaringen rettes først efter udspillet",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "Alle",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "1♠"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "2♣"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "3♦",
+     "boble": "Forklaret som naturlig"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "3NT"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "Pas"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Syds 3♦ blev forklaret som naturlig, men er aftalt som kunstig. Øst spillede ud, og først da siger Syd, at forklaringen var forkert. Øst vil nu fortryde sin pas over 2♣ og have meldeforløbet kørt tilbage. Hvad dømmer du?",
+     "valg": [
+      "Meldeforløbet køres tilbage, så Øst kan melde igen.",
+      "Spillet fortsætter. En melding kan kun ændres, mens meldeperioden varer. Du justerer scoren efter spillet, hvis Øst-Vest er skadet af misinformationen, og Nord-Syd har fået fordel.",
+      "Øst-Vest får straks middel."
+     ],
+     "rigtig": 1,
+     "par": "§ 21B1a og § 21B3",
+     "forklaring": "En spiller kan kun ændre sin melding, så længe meldeperioden varer (§ 21B1a). Efter udspillet er det for sent, og turneringslederen justerer i stedet scoren, hvis den fejlende side har fået fordel af uregelmæssigheden (§ 21B3)."
+    }
+   ],
+   "hander": {
+    "S": {
+     "S": "EDB84",
+     "H": "K5",
+     "R": "862",
+     "K": "E103",
+     "hp": 14,
+     "form": "5-2-3-3"
+    }
+   }
+  },
+  {
+   "id": "ui-75d-1",
+   "par": "§ 75 og § 21B",
+   "titel": "Ingen aftale om meldingen",
+   "type": "A",
+   "perspektiv": "V",
+   "giver": "V",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "V",
+     "bud": "1♦"
+    },
+    {
+     "s": "N",
+     "bud": "1♠"
+    },
+    {
+     "s": "Ø",
+     "bud": "3♠"
+    },
+    {
+     "s": "S",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": "V",
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Du sidder Vest og har 1♦ foran dig. Øst har meldt 3♠, som I aldrig har talt om. Syd spørger, hvad 3♠ betyder. Hvad svarer du?",
+     "valg": [
+      "Du gætter på det mest sandsynlige og siger, at 3♠ viser 10-12 hp og støtte i ruder.",
+      "Du siger, at I ingen aftale har om 3♠, og oplyser kun det, I faktisk har aftalt eller talt om i lignende situationer.",
+      "Du siger kun, at meldingen viser 10-12 hp, for det er det eneste, du ved."
+     ],
+     "rigtig": 1,
+     "par": "§ 75 og § 21B",
+     "forklaring": "En spiller skal oplyse parrets aftaler rigtigt. Findes der ingen aftale, skal svaret være, at der ingen aftale er, og ikke en gætteforklaring. Gætter han, har han beskrevet en aftale, parret ikke har, og modstanderne kan være misinformeret (§ 75). Forklaringen skal også være fyldestgørende og ikke kun nævne point (§ 21B)."
+    }
+   ],
+   "hander": {
+    "V": {
+     "S": "K5",
+     "H": "EB4",
+     "R": "D1086",
+     "K": "K932",
+     "hp": 13,
+     "form": "2-3-4-4"
+    }
+   }
   }
  ]
 }

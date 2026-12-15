@@ -185,7 +185,7 @@
     const dbf = [...new Set([...par.matchAll(/DBf §\s*(\d+)/g)].map(m => m[1]))];
     const dele = rødder.map(r => {
       const p = S.register[r];
-      return p ? `§ ${r} ${esc(p.titel)} (lovbogens side ${p.side})` : null;
+      return p ? `§ ${r} ${esc(p.titel)}${p.side ? ` (lovbogens side ${p.side})` : ""}` : null;
     }).filter(Boolean);
     const dbfDele = dbf.map(r => {
       const p = S.dbf[r];

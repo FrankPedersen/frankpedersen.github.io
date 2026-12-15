@@ -1,0 +1,4 @@
+Contact: https://www.kontraktbridge.dk/om-mig/
+Expires: 2027-11-30T23:59:59.000Z
+Preferred-Languages: da, en
+Canonical: https://www.kontraktbridge.dk/.well-known/security.txt

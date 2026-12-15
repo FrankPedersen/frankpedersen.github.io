@@ -1,0 +1,18 @@
+# Kontraktbridge.dk
+
+> En gratis, ikke-kommerciel hobbyside med interaktive trænere til kontraktbridge: konventioner, bridgelove, fordelinger, meldetræning, ordbog og scoring.
+
+Siden drives af en privat bridgeentusiast for danske og internationale bridgespillere. Der er ingen betaling og ingen brugerkonti. Eneste personoplysninger er kontaktformularen på Om mig-siden.
+
+## Sider
+
+- [Konventionstræner](https://www.kontraktbridge.dk/konventionstraener/): øv konventioner og meldesekvenser
+- [Bridgelove](https://www.kontraktbridge.dk/konventionstraener/bridgelove/): træner i lovene
+- [Fordelingstræneren](https://www.kontraktbridge.dk/fordelingstraeneren/): øv fordelinger og håndevaluering
+- [Post Mortem](https://www.kontraktbridge.dk/postmortem/): gennemgå spillede spil
+- [Bridgeordbog](https://www.kontraktbridge.dk/ordbog/): danske bridgeudtryk
+- [Scoring i bridge](https://www.kontraktbridge.dk/scoring/): scoring, regnemaskine og imp-omregner
+
+## Kontakt
+
+- [Om mig og kontakt](https://www.kontraktbridge.dk/om-mig/): spørgsmål, fejl og sikkerhedshenvendelser

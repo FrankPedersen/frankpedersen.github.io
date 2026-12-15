@@ -19,7 +19,7 @@
     { "id": "modspil", "navn": { "da": "Modspil", "en": "Defence" }, "omraade": "spil", "href": "/fordelingstraeneren/#modspil" },
     { "id": "fordeling", "navn": { "da": "Fordeling", "en": "Distribution" }, "omraade": "optaelling", "href": "/fordelingstraeneren/#fordeling" },
     { "id": "pointregnskab", "navn": { "da": "Pointregnskab", "en": "Point count" }, "omraade": "optaelling", "href": "/fordelingstraeneren/#pointregnskab" },
-    { "id": "bridgelove", "navn": { "da": "Bridgelove", "en": "Laws of bridge" }, "omraade": "optaelling", "href": "/konventionstraener/bridgelove/" }
+    { "id": "bridgelove", "navn": { "da": "Bridgelove", "en": "Laws of bridge" }, "omraade": "optaelling", "href": "/bridgelove/" }
   ],
   "oversigt": { "id": "oversigt", "navn": { "da": "Oversigt med dagens status →", "en": "Overview with today's status →" }, "href": "/fordelingstraeneren/" },
   "opslag": [
@@ -46,7 +46,7 @@
     "postmortem": { "navn": { "da": "Post Mortem", "en": "Post Mortem" }, "href": "/postmortem/", "gruppe": "opslag", "punkt": "postmortem" },
     "meldebord": { "navn": { "da": "Meldebordet", "en": "The bidding table" }, "href": "/konventionstraener/meldebord/", "gruppe": "traenere", "punkt": "meldebord" },
     "systembygger": { "navn": { "da": "Systembygger", "en": "System builder" }, "href": "/konventionstraener/systembygger/", "gruppe": "traenere", "punkt": "systembygger" },
-    "bridgelove": { "navn": { "da": "Bridgelove", "en": "Laws of bridge" }, "href": "/konventionstraener/bridgelove/", "gruppe": "traenere", "punkt": "bridgelove" }
+    "bridgelove": { "navn": { "da": "Bridgelove", "en": "Laws of bridge" }, "href": "/bridgelove/", "gruppe": "traenere", "punkt": "bridgelove" }
   },
   "tekster": {
     "hovedmenu": { "da": "Hovedmenu", "en": "Main menu" },

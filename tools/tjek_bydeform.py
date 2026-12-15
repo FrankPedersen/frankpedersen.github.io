@@ -44,6 +44,9 @@ UNDTAGELSER = [
     'Åbn analysen →',
     'Åbn →',
     'Send besked',
+    # Bridgelove-trænerens knapper (flyttet fra Konventionstræneren)
+    'Vælg andet emne',
+    'Se resultat',
     # Linjen over privatlivsteksten på Om mig (SPEC-om-mig.md, Franks valg 5. november 2026)
     'Se privatlivspolitik',
     'Skjul privatlivspolitik',
@@ -149,7 +152,7 @@ def tekster(navn, tekst):
 
 def al_dansk_tekst():
     """(navn, tekststykker) for al dansk tekst: fagordstestens filer, regnemaskinernes modul og kontakt-API'ets svar."""
-    ud = [(navn, tekster(navn, tekst)) for navn, tekst in dansk_tekst()]
+    ud = [(navn, script_tekster(tekst) if navn.endswith('.js') else tekster(navn, tekst)) for navn, tekst in dansk_tekst()]
     ud.append(('scoring/beregn.js', script_tekster((ROD / 'scoring' / 'beregn.js').read_text(encoding='utf-8'))))
     svar = (ROD / '_kontakt-api' / 'src' / 'contact-messages.js').read_text(encoding='utf-8')
     ud.append(('_kontakt-api/src/contact-messages.js', [m.group(1) for m in re.finditer(r"\bda:\s*'([^']*)'", svar)]))

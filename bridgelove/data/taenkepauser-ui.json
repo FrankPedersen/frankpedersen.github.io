@@ -1,0 +1,497 @@
+{
+ "emneId": "taenkepauser-ui",
+ "titel": "Tænkepauser og ubeføjede oplysninger",
+ "beskrivelse": "Tøven og andre ubeføjede oplysninger (§ 16), tempo og vildledning (§ 73) og forkert forklaring (§ 75B).",
+ "scenarier": [
+  {
+   "id": "ui-16b-1",
+   "par": "§ 16B1a",
+   "titel": "Langsom pas efter modstandernes spærremelding",
+   "type": "A",
+   "perspektiv": "S",
+   "giver": "Ø",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "Ø",
+     "bud": "3♥"
+    },
+    {
+     "s": "S",
+     "bud": "Pas"
+    },
+    {
+     "s": "V",
+     "bud": "4♥"
+    },
+    {
+     "s": "N",
+     "bud": "Pas",
+     "boble": "Tænker 25 sek."
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": "S",
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Nord tænkte i 25 sekunder, før han passede over Vests 4♥. Du sidder Syd med 12 hp og formen 4-3-4-2. Hvad må du melde?",
+     "valg": [
+      "Dobling, fordi du har 12 hp, og makker viste værdier.",
+      "Pas. Tøven antyder værdier, og pas er et logisk alternativ.",
+      "4♠ på din firekort."
+     ],
+     "rigtig": 1,
+     "par": "§ 16B1a",
+     "forklaring": "Nords tøven er en ubeføjet oplysning, der antyder værdier og dermed en handling. Når pas er et logisk alternativ, må du ikke vælge dobling eller 4♠, som oplysningen peger på (§ 16B1a og § 16B1b)."
+    }
+   ],
+   "hander": {
+    "S": {
+     "S": "KD94",
+     "H": "E83",
+     "R": "B952",
+     "K": "D6",
+     "hp": 12,
+     "form": "4-3-4-2"
+    }
+   }
+  },
+  {
+   "id": "ui-16b-2",
+   "par": "§ 16B1",
+   "titel": "Tøvende 3♥-støtte: hvornår er 4♥ tilladt?",
+   "type": "A",
+   "perspektiv": "S",
+   "giver": "S",
+   "zone": "NS",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "1♥"
+    },
+    {
+     "s": "V",
+     "bud": "1♠"
+    },
+    {
+     "s": "N",
+     "bud": "3♥",
+     "boble": "Tænker 20 sek."
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": "S",
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Nord tøvede 20 sekunder, før han hævede til 3♥ (invitation). Du har 16 hp og en sekskort i hjerter. Må du melde 4♥?",
+     "valg": [
+      "Nej, du skal passe på grund af Nords tøven.",
+      "Ja, for pas er ikke et logisk alternativ med denne hånd.",
+      "Kun hvis du først tilkalder turneringslederen."
+     ],
+     "rigtig": 1,
+     "par": "§ 16B1",
+     "forklaring": "Reglen forbyder kun den handling, som tøven peger på, når der findes et logisk alternativ (§ 16B1b). Med 16 hp og en sekskort ville næsten alle spillere melde 4♥ over en invitation, så pas er ikke et logisk alternativ."
+    }
+   ],
+   "hander": {
+    "S": {
+     "S": "K4",
+     "H": "EKD974",
+     "R": "E83",
+     "K": "72",
+     "hp": 16,
+     "form": "2-6-3-2"
+    }
+   }
+  },
+  {
+   "id": "ui-16b-tl",
+   "par": "§ 16B2 og § 16B3",
+   "titel": "Tøven før pas: turneringslederens fremgangsmåde",
+   "type": "B",
+   "perspektiv": "TL",
+   "giver": "N",
+   "zone": "Alle",
+   "mel": [
+    {
+     "s": "N",
+     "bud": "1♠"
+    },
+    {
+     "s": "Ø",
+     "bud": "2♥"
+    },
+    {
+     "s": "S",
+     "bud": "4♠"
+    },
+    {
+     "s": "V",
+     "bud": "Pas",
+     "boble": "Tænker 30 sek."
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "5♥"
+    }
+   ],
+   "iTur": "S",
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Vest tænkte 30 sekunder, før han passede over Syds 4♠, og Øst meldte derefter 5♥. Nord tilkalder dig. Du kan se Østs hånd. Hvad gør du lige nu?",
+     "valg": [
+      "Du annullerer 5♥ og tvinger Øst til at passe.",
+      "Du forbyder intet. Spillet spilles færdigt, og spillerne kan forbeholde sig retten til at tilkalde dig igen efter spillet.",
+      "Du giver Øst-Vest en straf på forhånd."
+     ],
+     "rigtig": 1,
+     "par": "§ 16B2 og § 16B3",
+     "forklaring": "Turneringslederen forbyder ikke en melding på forhånd. En spiller må straks sige, at han forbeholder sig retten til senere at tilkalde turneringslederen (§ 16B2), og spillet spilles færdigt. Er der væsentlig grund til at tro, at en modstander valgte en handling, som ubeføjede oplysninger antydede, tilkaldes turneringslederen, når spillet er forbi (§ 16B3)."
+    },
+    {
+     "navn": "Efter spillet",
+     "sp": "5♥ vandt 11 stik (+650 til Øst-Vest), mens 4♠ ville have givet Nord-Syd +620. Vests tøven antydede, at han havde værdier og ville handle, og pas var et logisk alternativ for Øst med 9 hp og en sekskort. Hvad dømmer du?",
+     "valg": [
+      "Resultatet 5♥ står ved magt.",
+      "Du tildeler justeret score: 4♠ til Nord-Syd, +620 (Øst-Vest −620).",
+      "Begge par får middel."
+     ],
+     "rigtig": 1,
+     "par": "§ 16B3 og § 12C1",
+     "forklaring": "Når det skønnes, at et lovbrud har givet den fejlende en fordel, justerer turneringslederen scoren til det sandsynlige resultat uden lovbruddet (§ 16B3 og § 12C1)."
+    }
+   ],
+   "hander": {
+    "Ø": {
+     "S": "5",
+     "H": "KD10876",
+     "R": "E4",
+     "K": "10873",
+     "hp": 9,
+     "form": "1-6-2-4"
+    }
+   }
+  },
+  {
+   "id": "ui-16c-1",
+   "par": "§ 16C",
+   "titel": "Oplysninger fra en tilbagetaget melding",
+   "type": "A",
+   "perspektiv": "V",
+   "giver": "N",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "N",
+     "bud": "1♦"
+    },
+    {
+     "s": "S",
+     "bud": "1♠",
+     "fejl": "Bud uden for tur"
+    }
+   ],
+   "iTur": "Ø",
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Du sidder Vest. Nord åbner 1♦, og Syd melder 1♠ uden for tur. Du accepterer ikke, så buddet annulleres. Hvem må bruge oplysningen om, at Syd har spar?",
+     "valg": [
+      "Alle fire spillere må bruge den.",
+      "Øst og du, som er den ikke-fejlende side, må bruge den frit, men Nord og Syd må ikke.",
+      "Ingen af spillerne må bruge den."
+     ],
+     "rigtig": 1,
+     "par": "§ 16C",
+     "forklaring": "Den ikke-fejlende side må bruge alle oplysninger fra en tilbagetaget melding (§ 16C1). Den fejlende side må ikke, og den må ikke vælge en melding, som oplysningen peger på, hvis der findes et logisk alternativ (§ 16C2)."
+    }
+   ]
+  },
+  {
+   "id": "ui-75b-1",
+   "par": "§ 75B3",
+   "titel": "Makker forklarer din alert forkert",
+   "type": "A",
+   "perspektiv": "N",
+   "giver": "S",
+   "zone": "NS",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "1NT"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "2♦",
+     "alert": true
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "2♥"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Vest spurgte, hvad 2♦ betyder, og Syd svarede forkert: naturligt, ruder. I spiller overførsel til hjerter. Meldeforløbet er slut, og du sidder Nord og bliver bordet. Hvornår tilkalder du turneringslederen og retter forklaringen?",
+     "valg": [
+      "Med det samme under meldeforløbet, før Øst melder.",
+      "Efter den afsluttende pas og før åbningsudspillet.",
+      "Først når spillet er færdigt."
+     ],
+     "rigtig": 1,
+     "par": "§ 75B3",
+     "forklaring": "Skal spillerens makker være spilfører eller bordet, tilkalder makkeren turneringslederen og retter forklaringen allerede efter den afsluttende pas (§ 75B3). Under meldeforløbet må makkeren intet gøre for at rette den. Er makkeren modspiller, sker det først, når spillet er forbi."
+    }
+   ]
+  },
+  {
+   "id": "ui-73e-1",
+   "par": "§ 73D2 og § 73E2",
+   "titel": "Tøven uden bridgefagligt formål",
+   "type": "B",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "3NT"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Efter spillet",
+     "sp": "Syd tilkalder dig efter spillet. Vest sad med en singleton hjerter, men tænkte i 20 sekunder, før han lagde den. Syd tolkede tøven som tegn på et honnørkort og valgte en spilleføring, der tabte et stik. Hvilke betingelser skal være opfyldt, før du justerer scoren efter § 73E2?",
+     "valg": [
+      "Kun at Vest tøvede længe.",
+      "En uskyldig spiller har draget en fejlagtig slutning, Vest havde ingen påviselig bridgefaglig grund, og Vest kunne have vidst, at det kunne falde ud til hans egen fordel.",
+      "At Vest havde til hensigt at snyde."
+     ],
+     "rigtig": 1,
+     "par": "§ 73E2",
+     "forklaring": "Turneringslederen justerer scoren, når en uskyldig spiller har draget en fejlagtig slutning, modstanderen ikke havde nogen påviselig bridgefaglig grund, og modstanderen på tidspunktet kunne have vidst, at handlingen kunne falde ud til hans egen fordel (§ 73E2). Forsæt er ikke et krav."
+    },
+    {
+     "navn": "Kendelsen",
+     "sp": "Vest havde ingen kort at overveje og ingen anden grund til at tænke, og han kunne se, at en tøven kunne vildlede spilfører. Hvad dømmer du?",
+     "valg": [
+      "Resultatet står ved magt, for man må tænke så længe, man vil.",
+      "Du tildeler justeret score.",
+      "Vest får et lille strafkort."
+     ],
+     "rigtig": 1,
+     "par": "§ 73E2 og § 12C1",
+     "forklaring": "Alle tre betingelser er opfyldt, så turneringslederen justerer scoren (§ 12C1). Tøven før en singleton er netop nævnt som eksempel i § 73D2."
+    }
+   ]
+  },
+  {
+   "id": "ui-73d-1",
+   "par": "§ 73D1",
+   "titel": "Tøven med en reel beslutning",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "4♠"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Efter spillet",
+     "sp": "I et stik tænker Vest 20 sekunder, før han spiller. Han skulle vælge mellem to kort, som begge kunne se rigtige ud. Syd mener bagefter, at tøven lurede ham. Hvad dømmer du?",
+     "valg": [
+      "Justeret score, fordi Vest tøvede.",
+      "Ingen justering. At variere tempoet uforsætligt er ikke et lovbrud, og Vest havde en bridgefaglig grund.",
+      "Vest får en advarsel."
+     ],
+     "rigtig": 1,
+     "par": "§ 73D1",
+     "forklaring": "Det er ikke et lovbrud uforsætligt at variere tempoet, og modstanderne bruger slutninger på egen risiko (§ 73D1). Justering efter § 73E2 kræver, at modstanderen ikke havde nogen påviselig bridgefaglig grund."
+    }
+   ]
+  },
+  {
+   "id": "ui-16b2-1",
+   "par": "§ 16B2",
+   "titel": "Når modstanderens tøven kan skade dig",
+   "type": "A",
+   "perspektiv": "V",
+   "giver": "Ø",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "Ø",
+     "bud": "1♠"
+    },
+    {
+     "s": "S",
+     "bud": "2♥",
+     "boble": "Tænker 30 sek."
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "4♥"
+    }
+   ],
+   "iTur": "Ø",
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Syd tøvede 30 sekunder, før han meldte 2♥, og Nord melder nu 4♥. Du sidder Vest og mener, at tøven kan skade din side. Hvad må du gøre lige nu?",
+     "valg": [
+      "Straks sige, at du forbeholder dig retten til senere at tilkalde turneringslederen.",
+      "Tilkalde turneringslederen og kræve, at 4♥ annulleres.",
+      "Ingenting, før spillet er forbi."
+     ],
+     "rigtig": 0,
+     "par": "§ 16B2",
+     "forklaring": "En spiller har lov til straks at gøre opmærksom på, at han forbeholder sig retten til senere at tilkalde turneringslederen (§ 16B2). Er modstanderne uenige i, at der kunne være givet ubeføjede oplysninger, bør turneringslederen tilkaldes straks. Ellers tilkaldes den, når spillet er forbi (§ 16B3)."
+    }
+   ]
+  },
+  {
+   "id": "ui-75b-2",
+   "par": "§ 20F5 og § 75B3",
+   "titel": "Makkers forklaring var forkert",
+   "type": "B",
+   "perspektiv": "N",
+   "giver": "S",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "1NT"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "2♦"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "2♥"
+    }
+   ],
+   "iTur": "V",
+   "trin": [
+    {
+     "navn": "Under meldeforløbet",
+     "sp": "Du sidder Nord. Jeres aftale er, at 2♦ er naturlig, men Syd forklarede din 2♦ som en overføring til hjerter og meldte 2♥. Du har opdaget fejlen, mens meldeforløbet fortsætter. Hvad må du gøre nu?",
+     "valg": [
+      "Rette forklaringen straks over for modstanderne.",
+      "Ingenting. Du må hverken rette fejlen eller antyde, at der er sket en fejltagelse, mens meldeforløbet fortsætter.",
+      "Kalde på turneringslederen med det samme og rette forklaringen."
+     ],
+     "rigtig": 1,
+     "par": "§ 20F5a",
+     "forklaring": "En spiller, hvis makker har givet en ukorrekt forklaring, må ikke rette fejlen under meldeforløbet og må heller ikke på nogen måde antyde, at der er sket en fejltagelse (§ 20F5a og § 75B3).",
+     "iTur": "V"
+    },
+    {
+     "navn": "Efter den afsluttende pas",
+     "sp": "Meldeforløbet slutter i 2♥, så Syd bliver spilfører, og du bliver bordet. Hvad gør du nu?",
+     "valg": [
+      "Intet. Du venter, til spillet er forbi.",
+      "Du kalder på turneringslederen og retter forklaringen allerede efter den afsluttende pas.",
+      "Du retter forklaringen, før Vest spiller ud, men uden at kalde på turneringslederen."
+     ],
+     "rigtig": 1,
+     "par": "§ 75B3",
+     "forklaring": "Skal spillerens makker være spilfører eller bordet, skal makkeren tilkalde turneringslederen og derefter rette forklaringen allerede efter den afsluttende pas (§ 75B3 og § 20F5b). Bliver makkeren modspiller, retter vedkommende først forklaringen, når spillet er forbi.",
+     "tilfoej": [
+      {
+       "s": "V",
+       "bud": "Pas"
+      },
+      {
+       "s": "N",
+       "bud": "Pas"
+      },
+      {
+       "s": "Ø",
+       "bud": "Pas"
+      }
+     ],
+     "iTur": null
+    }
+   ]
+  }
+ ]
+}

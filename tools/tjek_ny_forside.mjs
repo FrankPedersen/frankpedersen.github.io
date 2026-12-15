@@ -153,7 +153,7 @@ try {
   // Post Mortem er det sidste kort (SPEC-postmortem-1c-app.md i postmortem-repoet), og Spilplan og Modspil kom med i
   // del 2a (../SPEC-navigation-og-layout.md) i menuens rækkefølge.
   tjek(JSON.stringify(ind.trænere) === JSON.stringify(['Konventionstræner', 'Fordeling', 'Pointregnskab', 'Farvebehandling', 'Spilplan', 'Håndevaluering', 'Modspil', 'Post Mortem', 'Bridgelove']), 'Otte trænerkort og Post Mortem, uden Analyse', ind.trænere.join());
-  tjek(ind.trænerHref.at(-2) === '/postmortem/' && ind.trænerHref.at(-1) === '/konventionstraener/bridgelove/', 'Post Mortem-kortet fører til /postmortem/ og Bridgelove-kortet til sin træner', ind.trænerHref.join());
+  tjek(ind.trænerHref.at(-2) === '/postmortem/' && ind.trænerHref.at(-1) === '/bridgelove/', 'Post Mortem-kortet fører til /postmortem/ og Bridgelove-kortet til sin træner', ind.trænerHref.join());
   tjek(JSON.stringify(ind.pm) === JSON.stringify({ kicker: ['Analyse'], tekst: ['Med linket til jeres klubaften fra bridge.dk viser analysen, hvor pointene gik tabt.'], mærke: ['Ny'] }), 'Post Mortem-kortet: Analyse, teksten og mærket Ny', JSON.stringify(ind.pm));
   tjek(ind.lead === 'Otte trænere og en analyse af jeres klubaften. Hele kortet er et link.', 'Ledeteksten over kortene', ind.lead);
   tjek(JSON.stringify(ind.opslag) === JSON.stringify(['Analyse', 'Bridgeordbog', 'Scoring i bridge']), 'Tre opslagskort med Analyse først', ind.opslag.join());
@@ -249,7 +249,7 @@ try {
   const KOLONNER = JSON.stringify([
     { titel: 'Meldinger', links: [['Konventionstræner', '/konventionstraener/'], ['Meldebordet', '/konventionstraener/meldebord/'], ['Systembygger', '/konventionstraener/systembygger/'], ['Håndevaluering', '/fordelingstraeneren/#haandevaluering']] },
     { titel: 'Spilføring og modspil', links: [['Farvebehandling', '/fordelingstraeneren/#farvebehandling'], ['Spilplan', '/fordelingstraeneren/#spilplan'], ['Modspil', '/fordelingstraeneren/#modspil']] },
-    { titel: 'Optælling og regler', links: [['Fordeling', '/fordelingstraeneren/#fordeling'], ['Pointregnskab', '/fordelingstraeneren/#pointregnskab'], ['Bridgelove', '/konventionstraener/bridgelove/']] },
+    { titel: 'Optælling og regler', links: [['Fordeling', '/fordelingstraeneren/#fordeling'], ['Pointregnskab', '/fordelingstraeneren/#pointregnskab'], ['Bridgelove', '/bridgelove/']] },
     { titel: 'Opslag og analyse', links: [['Post Mortem', '/postmortem/'], ['Analyse', '/fordelingstraeneren/#analyse'], ['Bridgeordbog', '/ordbog/'], ['Scoring i bridge', '/scoring/']] },
   ]);
   const ens = {};

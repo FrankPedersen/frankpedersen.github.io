@@ -134,8 +134,10 @@ try {
       tal: synlige('.tal-tal').map(tekst),
       trænere: synlige('#traenere .card').map(titel),
       opslag: synlige('#opslag .opslag').map(titel),
-      start: synlige('#start .path').map(titel),
-      startHref: a('#start .path'),
+      grupper: synlige('#traenere .gruppe-titel').map(tekst),
+      niveauer: synlige('#filt button').map(tekst),
+      niveauMap: Object.fromEntries([...document.querySelectorAll('#traenere .card')].map((c) => [c.getAttribute('href'), c.getAttribute('data-niveau')])),
+      rækkefølge: [...document.querySelectorAll('main, .page > *')].map((e) => e.id || e.className.split(' ')[0]),
       trænerHref: a('#traenere .card'),
       opslagHref: a('#opslag .opslag'),
       menu: synlige('#topbjaelke .tb-knap, #topbjaelke .tb-om').map((e) => tekst(e).replace(/\s*▾$/, '')),
@@ -150,24 +152,54 @@ try {
     };
   })()`);
   tjek(JSON.stringify(ind.tal) === JSON.stringify(['70', '657', '39', '438']), 'Fire tal: 70, 657, 39 og 438', ind.tal.join());
-  // Post Mortem er det sidste kort (SPEC-postmortem-1c-app.md i postmortem-repoet), og Spilplan og Modspil kom med i
-  // del 2a (../SPEC-navigation-og-layout.md) i menuens rækkefølge.
-  tjek(JSON.stringify(ind.trænere) === JSON.stringify(['Konventionstræner', 'Fordeling', 'Pointregnskab', 'Farvebehandling', 'Spilplan', 'Håndevaluering', 'Modspil', 'Post Mortem', 'Bridgelove']), 'Otte trænerkort og Post Mortem, uden Analyse', ind.trænere.join());
-  tjek(ind.trænerHref.at(-2) === '/postmortem/' && ind.trænerHref.at(-1) === '/bridgelove/', 'Post Mortem-kortet fører til /postmortem/ og Bridgelove-kortet til sin træner', ind.trænerHref.join());
-  tjek(JSON.stringify(ind.pm) === JSON.stringify({ kicker: ['Analyse'], tekst: ['Med linket til jeres klubaften fra bridge.dk viser analysen, hvor pointene gik tabt.'], mærke: ['Ny'] }), 'Post Mortem-kortet: Analyse, teksten og mærket Ny', JSON.stringify(ind.pm));
-  tjek(ind.lead === 'Otte trænere og en analyse af jeres klubaften. Hele kortet er et link.', 'Ledeteksten over kortene', ind.lead);
-  tjek(JSON.stringify(ind.opslag) === JSON.stringify(['Analyse', 'Bridgeordbog', 'Scoring i bridge']), 'Tre opslagskort med Analyse først', ind.opslag.join());
-  tjek(JSON.stringify(ind.start) === JSON.stringify(['Fordeling og Håndevaluering', 'Konventionstræner og Pointregnskab', 'Farvebehandling og Analyse']), 'Hvor starter jeg? har tre kort', ind.start.join());
-  tjek(JSON.stringify(ind.startHref) === JSON.stringify(['/fordelingstraeneren/#fordeling', '/konventionstraener/', '/fordelingstraeneren/#farvebehandling']), 'Hvert af de tre kort fører til den første træner', ind.startHref.join());
-  tjek(ind.opslagHref[0] === '/fordelingstraeneren/#analyse', 'Analyse-kortet fører til modulet', ind.opslagHref.join());
+  // Find din træner (SPEC-forside-aktiv-top.md): ti kort i menuens grupper, med niveauer efter Franks valg 15. december 2026.
+  tjek(JSON.stringify(ind.trænere) === JSON.stringify(['Konventionstræner', 'Meldebordet', 'Håndevaluering', 'Farvebehandling', 'Spilplan', 'Modspil', 'Fordeling', 'Pointregnskab', 'Bridgelove', 'Post Mortem']), 'Ti trænerkort i menuens rækkefølge, uden Analyse', ind.trænere.join());
+  tjek(ind.trænerHref.at(-1) === '/postmortem/' && ind.trænerHref.at(-2) === '/bridgelove/' && ind.trænerHref[1] === '/konventionstraener/meldebord/', 'Post Mortem-kortet fører til /postmortem/, Bridgelove til sin træner og Meldebordet til meldebordet', ind.trænerHref.join());
+  tjek(JSON.stringify(ind.grupper) === JSON.stringify(['Meldinger', 'Spilføring og modspil', 'Optælling og regler', 'Opslag og analyse']), 'De fire grupper som i menuen og sidefoden', ind.grupper.join());
+  tjek(JSON.stringify(ind.niveauer) === JSON.stringify(['Alle', 'Ny i bridge', 'Klubspiller', 'Turneringsspiller']), 'Fire niveaupiller', ind.niveauer.join());
+  const NIV = { '/fordelingstraeneren/#haandevaluering': 'ny', '/fordelingstraeneren/#pointregnskab': 'ny', '/fordelingstraeneren/#fordeling': 'ny', '/konventionstraener/': 'klub turn', '/konventionstraener/meldebord/': 'klub', '/fordelingstraeneren/#farvebehandling': 'klub turn', '/fordelingstraeneren/#spilplan': 'klub', '/fordelingstraeneren/#modspil': 'klub', '/bridgelove/': 'turn', '/postmortem/': 'turn' };
+  tjek(JSON.stringify(ind.niveauMap) === JSON.stringify(Object.fromEntries(Object.keys(ind.niveauMap).map((h) => [h, NIV[h]]))) && Object.keys(ind.niveauMap).length === 10, 'Niveauerne på kortene som aftalt', JSON.stringify(ind.niveauMap));
+  tjek(ind.opslag.join() === 'Konventionskortet,Systembygger,Analyse,Bridgeordbog,Scoring i bridge', 'Opslag og værktøjer: Konventionskortet, Systembygger, Analyse, Bridgeordbog og Scoring', ind.opslag.join());
+  tjek(ind.opslagHref[2] === '/fordelingstraeneren/#analyse' && ind.opslagHref[1] === '/konventionstraener/systembygger/', 'Analyse-kortet fører til modulet og Systembygger til sin side', ind.opslagHref.join());
+  tjek(ind.lead === 'Ni trænere og en analyse af jeres klubaften, samlet som ved bordet. Hele kortet er et link.', 'Ledeteksten over kortene', ind.lead);
+  tjek(ind.rækkefølge.join().includes('hero,bruger,afsnit,afsnit,tal,footer') || ind.rækkefølge.join().includes('hero,traenere,opslag,omfang,footer') || /traenere,opslag,omfang,footer/.test(ind.rækkefølge.join()), 'Tallene står nederst lige over sidefoden', ind.rækkefølge.join());
   tjek(JSON.stringify(ind.menu) === JSON.stringify(['Trænere', 'Opslag', 'Om mig og kontakt']) && JSON.stringify(ind.menuHref) === JSON.stringify(['tb-panel-traenere', 'tb-panel-opslag', '/om-mig/']), 'Menuen: Trænere ▾ og Opslag ▾ med hvert sit panel og Om mig og kontakt', JSON.stringify([ind.menu, ind.menuHref]));
-  tjek(JSON.stringify(ind.knapper) === JSON.stringify([['Start træningen', '#start'], ['Se alle trænere', '#traenere']]), 'Knapperne i båndet', JSON.stringify(ind.knapper));
+  tjek(JSON.stringify(ind.knapper) === JSON.stringify([['Start træningen', '#traenere']]), 'Knappen i båndet', JSON.stringify(ind.knapper));
   tjek(ind.punkter.length === 3 && ind.eyebrow === 'Gratis bridgetræning · ingen login', 'Mærkaten og de tre punkter i båndet', JSON.stringify([ind.eyebrow, ind.punkter]));
   tjek(!ind.saadan, 'Sådan virker det er væk som eget afsnit');
-  tjek(JSON.stringify(ind.mærkater) === JSON.stringify(['70 konventioner', '5 min om dagen', '657 kombinationer', 'God til begyndere', 'Ny', 'Ny']), 'Mærkaterne på trænerkortene', ind.mærkater.join());
+  tjek(JSON.stringify(ind.mærkater) === JSON.stringify(['70 konventioner', 'Ny', 'God til begyndere', '657 kombinationer', '5 min om dagen', 'Ny', 'Ny']), 'Mærkaterne på trænerkortene', ind.mærkater.join());
   const hover = await kør(`(() => { const kilde = [...document.querySelectorAll('style')].map((s) => s.textContent).join(' '); const m = kilde.match(/\\.card:hover\\{([^}]*)\\}/); return m ? m[1] : ''; })()`);
   tjek(/translateY\(-3px\)/.test(hover) && /inset 0 3px 0 0 var\(--primary\)|inset 0 3px 0 0 #ff9f4a/.test(hover), 'Ved hover løftes kortet 3 px, med skygge og en orange streg øverst', hover);
   await kør(`document.fonts.ready.then(() => true)`);
+
+  // Niveaupiller, mini-øvelsen og fremgangen (SPEC-forside-aktiv-top.md).
+  const synligeKort = () => kør(`[...document.querySelectorAll('#traenere .card')].filter((e) => e.getClientRects().length).map((e) => e.querySelector('h3').textContent.trim())`);
+  await kør(`document.querySelector('#filt button[data-niveau="ny"]').click(); true`);
+  tjek(JSON.stringify(await synligeKort()) === JSON.stringify(['Håndevaluering', 'Fordeling', 'Pointregnskab']), 'Pillen Ny i bridge viser Håndevaluering, Fordeling og Pointregnskab', JSON.stringify(await synligeKort()));
+  tjek(await kør(`[...document.querySelectorAll('#traenere .gruppe-titel')].filter((e) => e.getClientRects().length).length`) === 2, 'Tomme grupper skjules ved filtret');
+  await kør(`document.querySelector('#filt button[data-niveau="turn"]').click(); true`);
+  tjek(JSON.stringify(await synligeKort()) === JSON.stringify(['Konventionstræner', 'Farvebehandling', 'Bridgelove', 'Post Mortem']), 'Pillen Turneringsspiller viser de fire aftalte kort', JSON.stringify(await synligeKort()));
+  await kør(`document.querySelector('#filt button[data-niveau="alle"]').click(); true`);
+  tjek((await synligeKort()).length === 10, 'Pillen Alle viser alle ti kort');
+  const ov = await kør(`(() => { const svar = document.getElementById('oevelse-svar'); const før = !svar.hidden; document.querySelector('#oevelse .demo-linje[data-svar="forkert"]').click(); return { før, efter: !svar.hidden, titel: document.getElementById('oevelse-svar-titel').textContent, tekst: svar.textContent.replace(/\\s+/g, ' ').trim(), rigtig: document.querySelector('#oevelse .demo-linje.rigtig b')?.textContent, tryk: [...document.querySelectorAll('#oevelse .demo-linje')].map((b) => Math.round(b.getBoundingClientRect().height)) }; })()`);
+  tjek(!ov.før && ov.efter && ov.titel === 'Ikke den bedste linje.' && /77 %/.test(ov.tekst) && /36 %/.test(ov.tekst) && ov.rigtig === 'Linje A' && ov.tryk.every((h) => h >= 44), 'Mini-øvelsen: svaret vises med 77 % og 36 %, Linje A er markeret rigtig, og knapperne er mindst 44 px', JSON.stringify(ov));
+  const idag = await kør(`(() => { const d = new Date(); if (d.getHours() < 4) d.setDate(d.getDate() - 1); const p = (n) => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); })()`);
+  const gemFremgang = (nøgle, dag, streak) => kør(`localStorage.setItem(${JSON.stringify(nøgle)}, JSON.stringify({ version: 1, settings: { dayStartsAtHour: 4 }, streak: { current: ${streak}, best: ${streak}, lastDay: ${JSON.stringify(dag)} }, sessions: [{ day: ${JSON.stringify(dag)} }], items: {} })); true`);
+  await kør(`localStorage.clear(); true`);
+  await åbn('index.html', 1280);
+  tjek(await kør(`document.getElementById('bruger').hidden && document.getElementById('fortsaet-knap').hidden`), 'Uden gemt fremgang: ingen bjælke og ingen Fortsæt-knap');
+  await gemFremgang('farvebehandling:v1', idag, 4);
+  await gemFremgang('fordelingstraener:v1', '2026-01-02', 9);
+  await åbn('index.html', 1280);
+  const fr = await kør(`(() => { const t = (id) => document.getElementById(id).textContent.trim(); return { knap: t('fortsaet-knap'), href: document.getElementById('fortsaet-knap').getAttribute('href'), start: document.getElementById('start-knap').hidden, bjælke: !document.getElementById('bruger').hidden, streak: t('bruger-streak'), næste: t('bruger-naeste'), link: t('bruger-link'), prog: [...document.querySelectorAll('#traenere .prog')].filter((e) => !e.hidden).map((e) => e.closest('.card').querySelector('h3').textContent + ': ' + e.textContent), højde: Math.round(document.getElementById('bruger').getBoundingClientRect().height) }; })()`);
+  tjek(fr.knap === 'Fortsæt: Farvebehandling →' && fr.href === '/fordelingstraeneren/#farvebehandling' && fr.start, 'Med fremgang: Fortsæt: Farvebehandling → fører til senest brugte træner', JSON.stringify(fr));
+  tjek(fr.bjælke && /4 dage i træk i Farvebehandling/.test(fr.streak) && !/9 dage/.test(fr.streak) && fr.næste === 'Næste anbefalede øvelse: Fordeling', 'Bjælken viser kun en streak, der stadig er i live, og anbefaler det spor, der er ældst', JSON.stringify(fr));
+  tjek(JSON.stringify(fr.prog) === JSON.stringify(['Farvebehandling: Gennemført i dag ✓', 'Fordeling: Senest 2. jan.']), 'Prøvede kort får en diskret markering', JSON.stringify(fr.prog));
+  await kør(`localStorage.setItem('farvebehandling:v1', '{ikke json'); localStorage.setItem('fordelingstraener:v1', '{"x":1}'); true`);
+  await åbn('index.html', 1280);
+  tjek(await kør(`document.getElementById('bruger').hidden && document.getElementById('fortsaet-knap').hidden`), 'Ulæselige data giver ingen bjælke og ingen fejl');
+  await kør(`localStorage.clear(); true`);
+  await åbn('index.html', 1280);
 
   // Mobil: kompakte rækker og to og to tal.
   await åbn('index.html', 390, 844);
@@ -180,7 +212,7 @@ try {
     return { tal: [tal[0].top === tal[1].top, tal[1].top < tal[2].top], art: art.map((a) => [Math.round(a.width), Math.round(a.height)]), række: kort.every((c) => { const b = c.querySelector('.card-tekst').getBoundingClientRect(); const a = c.querySelector('.art-lille').getBoundingClientRect(); return a.right <= b.left; }), knapper: synlige('.hero-btns a').map((e) => [e.textContent.trim(), Math.round(k(e).width)]), bånd: Math.round(k(document.querySelector('.hero-body')).width), burger: [Math.round(k(document.querySelector('#topbjaelke .tb-burger')).width), Math.round(k(document.querySelector('#topbjaelke .tb-burger')).height)] };
   })()`);
   tjek(mob.tal[0] && mob.tal[1], 'Ved 390 px: tallene står to og to');
-  tjek(mob.art.length === 9 && mob.art.every(([b, h]) => b === 72 && h === 72) && mob.række, 'Ved 390 px: trænerne er rækker med et billede på 72 × 72 px til venstre', JSON.stringify(mob.art));
+  tjek(mob.art.length === 10 && mob.art.every(([b, h]) => b === 72 && h === 72) && mob.række, 'Ved 390 px: trænerne er rækker med et billede på 72 × 72 px til venstre', JSON.stringify(mob.art));
   tjek(mob.knapper.length === 1 && mob.knapper[0][0] === 'Start træningen' && mob.knapper[0][1] === mob.bånd, 'Ved 390 px: kun Start træningen i fuld bredde', JSON.stringify(mob));
   tjek(mob.burger[0] === 44 && mob.burger[1] === 44, 'Ved 390 px: ☰ er 44 × 44 px', mob.burger.join());
   await gem('390-forside-menu-lukket.png', true);
@@ -331,8 +363,8 @@ try {
     }
   }
   await åbn('index.html', 1280, 900, '?lang=en');
-  const startEn = await kør(`({ start: document.querySelector('#h-start').textContent.trim(), knap: document.querySelector('.hero-btns a').textContent.trim() })`);
-  tjek(startEn.start === 'Where do I start?' && startEn.knap === 'Start training', 'Engelsk: Where do I start? og Start training', JSON.stringify(startEn));
+  const startEn = await kør(`({ start: document.querySelector('#h-traenere').textContent.trim(), knap: document.querySelector('#start-knap').textContent.trim() })`);
+  tjek(startEn.start === 'Find your trainer' && startEn.knap === 'Start training', 'Engelsk: Find your trainer og Start training', JSON.stringify(startEn));
   for (const side of SIDER.slice(1)) {
     await åbn(side, 390, 900, '?lang=en');
     const f = await fod();

@@ -41,7 +41,7 @@
     function punktUdenUnder(p, klasse) {
       return '<a' + (klasse ? ' class="' + klasse + '"' : '') + ' href="' + esc(p.href) + '"' + current(p, 'page') + '>' + esc(t(p.navn)) + '</a>';
     }
-    var BRAND = '<a class="tb-brand" href="/" aria-label="Kontraktbridge"><span class="tb-logo" aria-hidden="true">7NT</span>'
+    var BRAND = '<a class="tb-brand" href="/" aria-label="7NT Kontraktbridge"><span class="tb-logo" aria-hidden="true">7NT</span> '
       + '<span class="tb-navn">Kontraktbridge</span></a>';
     var BURGER = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2f3f4" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
     var KRYDS = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';

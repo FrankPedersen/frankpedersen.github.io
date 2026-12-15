@@ -1,0 +1,21 @@
+# Sikkerhedstjek af sitets egne filer: farlige mønstre i scripts og sider (tools/tjek_sikkerhed.mjs).
+name: Sikkerhedstjek
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  moenstre:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node tools/tjek_sikkerhed.mjs

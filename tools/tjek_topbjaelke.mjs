@@ -383,7 +383,7 @@ try {
         tjek(s.brand && s.brand.font === 'Manrope' && s.brand.vægt === '800', `${hvor}: Kontraktbridge står i Manrope 800`, JSON.stringify(s.brand && [s.brand.font, s.brand.vægt]));
         // Under 600 px giver ordet Kontraktbridge plads til sektionens navn. Forsiden har kun logo og navn (specens tabel) og
         // beholder ordet ved alle bredder.
-        if (b < 600 && side.sektion !== 'forside') tjek(s.brand && !s.brand.navnSynligt && s.brand.label === 'Kontraktbridge', `${hvor}: ordet Kontraktbridge er skjult, og linket hedder Kontraktbridge`, JSON.stringify(s.brand));
+        if (b < 600 && side.sektion !== 'forside') tjek(s.brand && !s.brand.navnSynligt && s.brand.label === '7NT Kontraktbridge', `${hvor}: ordet Kontraktbridge er skjult, og linket hedder 7NT Kontraktbridge`, JSON.stringify(s.brand));
         else tjek(s.brand && s.brand.navnSynligt, `${hvor}: ordet Kontraktbridge står i bjælken`, JSON.stringify(s.brand));
         if (side.sektion !== 'forside') {
           tjek(s.brand && s.brand.logo?.[1] === (b < 600 ? 30 : 36), `${hvor}: logoet er ${b < 600 ? 30 : 36} px`, JSON.stringify(s.brand?.logo));

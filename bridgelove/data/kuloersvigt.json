@@ -468,7 +468,7 @@
   },
   {
    "id": "kulor-64-4",
-   "par": "§ 64B og § 64C1",
+   "par": "§ 64B2 og § 64C2a",
    "titel": "Kulørsvigt for anden gang i samme kulør",
    "type": "A",
    "perspektiv": "TL",
@@ -503,8 +503,8 @@
       "Ja, to stik mere, fordi Vest gjorde det med vilje."
      ],
      "rigtig": 1,
-     "par": "§ 64B og § 64C1",
-     "forklaring": "Der overføres ikke automatisk et stik, når spilleren svigter i samme kulør for anden gang efter en etableret kulørsvigt (§ 64B). Er den ikke-fejlende side alligevel ikke holdt skadesløs, justerer turneringslederen scoren (§ 64C1)."
+     "par": "§ 64B2 og § 64C2a",
+     "forklaring": "Der overføres ikke automatisk et stik, når spilleren svigter i samme kulør for anden gang efter en etableret kulørsvigt (§ 64B2). Er den ikke-fejlende side alligevel ikke holdt skadesløs, justerer turneringslederen scoren (§ 64C2a)."
     }
    ]
   }

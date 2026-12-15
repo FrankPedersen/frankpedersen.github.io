@@ -690,7 +690,7 @@
   },
   {
    "id": "ui-16b-6",
-   "par": "§ 16B1 og § 75",
+   "par": "§ 16B1 og § 75A",
    "titel": "Tøven og en forkert forklaring før en hævning",
    "type": "A",
    "perspektiv": "TL",
@@ -750,8 +750,8 @@
       "Kun forklaringen er ubeføjet. Tøven må Vest bruge, fordi den kom fra hans makker."
      ],
      "rigtig": 1,
-     "par": "§ 16B1 og § 75",
-     "forklaring": "Makkers tøven er en ubeføjet oplysning (§ 16B1). Det samme gælder Vests viden om, at han selv gav en forkert forklaring af makkers melding (§ 75). Begge dele kan antyde, at Øst har mere end et minimum. Er pas på 2♥ med 12 hp et logisk alternativ, må Vest ikke vælge 4♥, og turneringslederen justerer (§ 16B1a og § 12C1)."
+     "par": "§ 16B1 og § 75A",
+     "forklaring": "Makkers tøven er en ubeføjet oplysning (§ 16B1). Det samme gælder Vests viden om, at han selv gav en forkert forklaring af makkers melding (§ 75A). Begge dele kan antyde, at Øst har mere end et minimum. Er pas på 2♥ med 12 hp et logisk alternativ, må Vest ikke vælge 4♥, og turneringslederen justerer (§ 16B1a og § 12C1)."
     }
    ],
    "hander": {
@@ -1042,7 +1042,7 @@
   },
   {
    "id": "ui-75d-1",
-   "par": "§ 75 og § 21B",
+   "par": "§ 75D og § 21B",
    "titel": "Ingen aftale om meldingen",
    "type": "A",
    "perspektiv": "V",
@@ -1077,8 +1077,8 @@
       "Du siger kun, at meldingen viser 10-12 hp, for det er det eneste, du ved."
      ],
      "rigtig": 1,
-     "par": "§ 75 og § 21B",
-     "forklaring": "En spiller skal oplyse parrets aftaler rigtigt. Findes der ingen aftale, skal svaret være, at der ingen aftale er, og ikke en gætteforklaring. Gætter han, har han beskrevet en aftale, parret ikke har, og modstanderne kan være misinformeret (§ 75). Forklaringen skal også være fyldestgørende og ikke kun nævne point (§ 21B)."
+     "par": "§ 75D og § 21B",
+     "forklaring": "En spiller skal oplyse parrets aftaler rigtigt. Findes der ingen aftale, skal svaret være, at der ingen aftale er, og ikke en gætteforklaring. Gætter han, har han beskrevet en aftale, parret ikke har, og modstanderne kan være misinformeret (§ 75D). Forklaringen skal også være fyldestgørende og ikke kun nævne point (§ 21B)."
     }
    ],
    "hander": {

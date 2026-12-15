@@ -698,7 +698,7 @@
   },
   {
    "id": "krav-70d-1",
-   "par": "§ 70D og § 70A",
+   "par": "§ 70D2 og § 70A",
    "titel": "Modspillerens krav, der afhænger af makkers valg",
    "type": "A",
    "perspektiv": "TL",
@@ -745,8 +745,8 @@
       "Du tildeler spilfører alle de resterende stik uanset forløbet."
      ],
      "rigtig": 1,
-     "par": "§ 70D og § 70A",
-     "forklaring": "Turneringslederen accepterer ikke nogen del af en modspillers krav, der afhænger af, at makker vælger et bestemt spil blandt flere normale muligheder (§ 70D). Et tvivlsomt punkt afgøres imod den, der kræver (§ 70A). Stik, som kan vindes uden Syds rigtige valg, tildeles stadig modspillerne."
+     "par": "§ 70D2 og § 70A",
+     "forklaring": "Turneringslederen accepterer ikke nogen del af en modspillers krav, der afhænger af, at makker vælger et bestemt spil blandt flere normale muligheder (§ 70D2). Et tvivlsomt punkt afgøres imod den, der kræver (§ 70A). Stik, som kan vindes uden Syds rigtige valg, tildeles stadig modspillerne."
     }
    ]
   },

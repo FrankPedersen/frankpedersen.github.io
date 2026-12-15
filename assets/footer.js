@@ -93,5 +93,5 @@
         + link('/ordbog/', 'Bridgeordbog', 'Bridge dictionary')
         + link('/scoring/', 'Scoring i bridge', 'Scoring in bridge'))
     + '</div></div>'
-    + '<div class="sf-legal">© 2026 Frank Pedersen<span class="sf-legal-extra"> · ' + t('Gratis bridgetræning i browseren', 'Free bridge training in the browser') + '</span></div></div>';
+    + '<div class="sf-legal">© 2026 Frank Pedersen' + t('. Alle rettigheder forbeholdes', '. All rights reserved') + '<span class="sf-legal-extra"> · ' + t('Gratis bridgetræning i browseren', 'Free bridge training in the browser') + '</span></div></div>';
 })();

@@ -32,7 +32,8 @@ if (!browser) {
 
 // Det, der udgives (SPEC-kun-siden.md): filerne og alt under mapperne, der slutter med /. En ny fil, som en side skal
 // bruge, kommer på listen her.
-const UDGIVET = ['CNAME', 'assets/topbjaelke.css', 'assets/topbjaelke.js', 'favicon.svg', 'fonts/', 'index.html', 'llms.txt', 'om-mig/',
+const UDGIVET = ['CNAME', 'assets/footer.js', 'assets/site.css', 'assets/subtle-gradient.css', 'assets/topbjaelke.css',
+  'assets/topbjaelke.js', 'bridgelove/', 'favicon.svg', 'fonts/', 'index.html', 'llms.txt', 'om-mig/',
   'ordbog/index.html', 'robots.txt', 'scoring/beregn.js', 'scoring/index.html', 'sitemap.xml', '.well-known/security.txt'];
 const påListen = (fil) => UDGIVET.some((u) => (u.endsWith('/') ? fil.startsWith(u) : fil === u));
 // Franks liste over det, _config.yml skal udelukke

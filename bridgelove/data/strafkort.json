@@ -1,0 +1,467 @@
+{
+ "emneId": "strafkort",
+ "titel": "Strafkort",
+ "beskrivelse": "Stort og lille strafkort (§ 48–52).",
+ "scenarier": [
+  {
+   "id": "straf-50-1",
+   "par": "§ 50B og § 50C",
+   "titel": "Tabt lille kort under modspil",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "N",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "3NT"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Vest taber uforsætligt ♠4 med billedsiden opad. Det bliver et lille strafkort (§ 50B). Senere spiller Syd ♠E fra bordet, og Vest har ♠D, ♠8 og ♠4 på hånden. Hvad må Vest spille?",
+     "valg": [
+      "Vest skal spille ♠4.",
+      "Vest må spille enten ♠4 eller honnøren ♠D, men ikke ♠8.",
+      "Vest må spille et hvilket som helst sparkort."
+     ],
+     "rigtig": 1,
+     "par": "§ 50C",
+     "forklaring": "Med et lille strafkort må spilleren ikke spille et andet kort lavere end en honnør i farven, før strafkortet er spillet. Han må i stedet spille en honnør i farven (§ 50C).",
+     "midt": [
+      {
+       "kort": "♠E",
+       "fra": "N",
+       "tekst": "Kaldt fra bordet (Syd)"
+      }
+     ]
+    }
+   ],
+   "straf": [
+    {
+     "s": "V",
+     "kort": "♠4",
+     "type": "Lille strafkort"
+    }
+   ]
+  },
+  {
+   "id": "straf-50-2",
+   "par": "§ 50B",
+   "titel": "To tabte kort",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "Ø",
+   "zone": "NS",
+   "mel": [
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "4♠"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Øst taber uforsætligt to små kort samtidig: ♣3 og ♦5. Hver for sig ville de være små strafkort. Hvad bliver de?",
+     "valg": [
+      "To små strafkort.",
+      "Begge bliver store strafkort, fordi Øst har to strafkort.",
+      "Øst vælger det ene som strafkort og tager det andet op."
+     ],
+     "rigtig": 1,
+     "par": "§ 50B",
+     "forklaring": "Har en modspiller to eller flere strafkort, bliver alle disse kort store strafkort, også når hvert af dem ville have været et lille (§ 50B)."
+    }
+   ],
+   "straf": [
+    {
+     "s": "Ø",
+     "kort": "♣3",
+     "type": "Strafkort"
+    },
+    {
+     "s": "Ø",
+     "kort": "♦5",
+     "type": "Strafkort"
+    }
+   ]
+  },
+  {
+   "id": "straf-50-3",
+   "par": "§ 50D2",
+   "titel": "Makker skal spille ud, og du har et stort strafkort",
+   "type": "A",
+   "perspektiv": "S",
+   "giver": "S",
+   "zone": "Alle",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "3NT"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Du sidder Syd som spilfører. Øst har ♥D liggende som stort strafkort, og Vest skal spille ud. Hvad kan du kræve eller forbyde?",
+     "valg": [
+      "Du kan kræve, at Vest spiller hjerter ud, eller forbyde ham at spille hjerter ud. I begge tilfælde tages ♥D op på Østs hånd. Eller du kan lade ♥D ligge.",
+      "Du kan tvinge Vest til at spille spar ud.",
+      "Øst skal lægge ♥D til Vests udspil."
+     ],
+     "rigtig": 0,
+     "par": "§ 50D2",
+     "forklaring": "Spilfører kan kræve udspil i strafkortets farve eller forbyde det, så længe makkeren bevarer udspillet. Så tages strafkortet op på hånden. Vælger han ingen af delene, kan modspilleren spille et hvilket som helst kort ud, og strafkortet bliver liggende (§ 50D2)."
+    }
+   ],
+   "straf": [
+    {
+     "s": "Ø",
+     "kort": "♥D",
+     "type": "Stort strafkort"
+    }
+   ]
+  },
+  {
+   "id": "straf-50-4",
+   "par": "§ 50D1b",
+   "titel": "Pligten til at bekende går forud",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "N",
+   "zone": "ØV",
+   "mel": [
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "4♥"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Vest har ♦K liggende som stort strafkort. Syd spiller ♠E ud fra hånden, og Vest har stadig to spar på hånden. Skal Vest spille ♦K eller bekende spar?",
+     "valg": [
+      "Vest skal afkaste ♦K på sparudspillet.",
+      "Pligten til at bekende går forud for pligten til at spille et stort strafkort. Vest bekender spar, og ♦K bliver liggende til næste lovlige lejlighed.",
+      "♦K tages op på hånden uden straf."
+     ],
+     "rigtig": 1,
+     "par": "§ 50D1b",
+     "forklaring": "Pligten til at bekende og til at rette sig efter udspils- eller tilspilsbegrænsninger går forud for pligten til at spille et stort strafkort. Strafkortet bliver liggende åbent og spilles ved næste lovlige lejlighed (§ 50D1b).",
+     "midt": [
+      {
+       "kort": "♠E",
+       "fra": "S",
+       "tekst": "Udspil (Syd)"
+      }
+     ]
+    }
+   ],
+   "straf": [
+    {
+     "s": "V",
+     "kort": "♦K",
+     "type": "Stort strafkort"
+    }
+   ]
+  },
+  {
+   "id": "straf-48-1",
+   "par": "§ 48A",
+   "titel": "Spilfører taber et kort",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "4♠"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Under spillet taber spilfører Syd uforsætligt ♥E, så begge modspillere ser kortet. Bliver ♥E et strafkort?",
+     "valg": [
+      "Ja, ♥E bliver et stort strafkort, som skal spilles ved første lejlighed.",
+      "Nej. Intet af spilførers eller bordets kort kan nogensinde blive et strafkort.",
+      "Kun hvis ♥E har rørt bordet."
+     ],
+     "rigtig": 1,
+     "par": "§ 48A",
+     "forklaring": "Intet af spilførers eller bordets kort kan nogensinde blive et strafkort, og spilfører er ikke tvunget til at spille et kort, der er tabt ved et uheld (§ 48A)."
+    }
+   ],
+   "midt": [
+    {
+     "kort": "♥E",
+     "fra": "S",
+     "tekst": "Tabt af spilfører (Syd)"
+    }
+   ]
+  },
+  {
+   "id": "straf-49-1",
+   "par": "§ 49 og § 50B",
+   "titel": "Kort, makker kan have set",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "N",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "3NT"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Vest holder sine kort, så Øst kan se billedsiden af Vests ♠D, før Vest spiller. Er ♠D et strafkort?",
+     "valg": [
+      "Nej, kortet er ikke spillet.",
+      "Ja. Et kort, hvis billedside makkeren muligvis kan have set, bliver et strafkort, her et stort, fordi ♠D er en honnør.",
+      "Kun et lille strafkort."
+     ],
+     "rigtig": 1,
+     "par": "§ 49 og § 50B",
+     "forklaring": "Befinder en modspillers kort sig, så makkeren muligvis kunne se billedsiden, bliver det et strafkort (§ 49). Et honnørkort bliver et stort strafkort (§ 50B).",
+     "midt": [
+      {
+       "kort": "♠D",
+       "fra": "V",
+       "tekst": "Holdes, så Øst kan se den"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "straf-51-1",
+   "par": "§ 51B2",
+   "titel": "Strafkort i to farver",
+   "type": "A",
+   "perspektiv": "S",
+   "giver": "S",
+   "zone": "Alle",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "3NT"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Du sidder Syd som spilfører. Øst har ♥D og ♣K som store strafkort, og Vest skal spille ud. Hvilke muligheder har du?",
+     "valg": [
+      "Kun at lade strafkortene ligge.",
+      "Du kan kræve udspil i en af farverne, forbyde udspil i en eller begge, eller lade strafkortene ligge. I en farve, du kræver eller forbyder, tages kortet op på Østs hånd.",
+      "Du kan vælge, hvilket kort Vest spiller ud, uanset farve."
+     ],
+     "rigtig": 1,
+     "par": "§ 51B2",
+     "forklaring": "Har en modspiller strafkort i mere end én farve, kan spilfører kræve udspil i en af dem, forbyde udspil i en eller flere eller lade dem ligge (§ 51B2)."
+    }
+   ],
+   "straf": [
+    {
+     "s": "Ø",
+     "kort": "♥D",
+     "type": "Stort strafkort"
+    },
+    {
+     "s": "Ø",
+     "kort": "♣K",
+     "type": "Stort strafkort"
+    }
+   ]
+  },
+  {
+   "id": "straf-52-1",
+   "par": "§ 52B",
+   "titel": "Modspiller glemmer sit store strafkort",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "Ø",
+   "zone": "Alle",
+   "mel": [
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "3NT"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Vest har ♣D som stort strafkort. Syd spiller ♣E fra bordet, men Vest lægger i stedet ♣3 til stikket. Hvad gælder?",
+     "valg": [
+      "Spilfører kan acceptere ♣3, så ♣D stadig er strafkort, eller kræve, at ♣3 udskiftes med ♣D. Så bliver ♣3 også et stort strafkort.",
+      "Vest tager ♣3 op og spiller ♣D uden yderligere straf.",
+      "♣D er frigivet og tages op på hånden."
+     ],
+     "rigtig": 0,
+     "par": "§ 52B",
+     "forklaring": "Spilfører kan acceptere det ulovlige tilspil (§ 52B1a), og strafkortet er så stadig et strafkort (§ 52B1c). Accepterer han ikke, skal kortet udskiftes med strafkortet, og det fejlspillede kort bliver et stort strafkort (§ 52B2). Har spilfører spillet til bagefter, skal han acceptere (§ 52B1b)."
+    }
+   ],
+   "straf": [
+    {
+     "s": "V",
+     "kort": "♣D",
+     "type": "Stort strafkort"
+    }
+   ],
+   "midt": [
+    {
+     "kort": "♣E",
+     "fra": "N",
+     "tekst": "Fra bordet (Nord)"
+    },
+    {
+     "kort": "♣3",
+     "fra": "V",
+     "tekst": "Spillet i stedet (Vest)"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,470 @@
+{
+ "emneId": "kuloersvigt",
+ "titel": "Kulørsvigt",
+ "beskrivelse": "Rettet og etableret kulørsvigt (§ 61–64).",
+ "scenarier": [
+  {
+   "id": "kulor-62-1",
+   "par": "§ 62B1",
+   "titel": "Modspiller opdager sin kulørsvigt før næste stik",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "4♠"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Syd spiller ♠E ud, og Vest lægger ♣5 til stikket. Før nogen har spillet til næste stik, opdager Vest, at han har et spar på hånden. Hvad sker der?",
+     "valg": [
+      "Vest tager ♣5 op uden straf og bekender spar.",
+      "Vest retter til et spar, og ♣5 bliver et stort strafkort.",
+      "Kulørsvigten er etableret, så ♣5 bliver liggende i stikket."
+     ],
+     "rigtig": 1,
+     "par": "§ 62B1",
+     "forklaring": "Ingen på den fejlende side har spillet til næste stik, så kulørsvigten er ikke etableret (§ 63) og skal rettes (§ 62A). Et kort, der tages tilbage, bliver et stort strafkort, når det blev spillet fra en modspillers fordækte hånd (§ 62B1)."
+    }
+   ],
+   "midt": [
+    {
+     "kort": "♠E",
+     "fra": "S",
+     "tekst": "Udspil (Syd)"
+    },
+    {
+     "kort": "♣5",
+     "fra": "V",
+     "tekst": "Svigtet (Vest)"
+    }
+   ]
+  },
+  {
+   "id": "kulor-62-2",
+   "par": "§ 62B2",
+   "titel": "Spilfører svigter fra bordet og retter i tide",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "NS",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "3NT"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Vest spiller ♥K ud, og Syd kalder ♦3 fra bordet, selv om bordet har ♥7. Øst gør opmærksom på fejlen, før næste stik. Bliver ♦3 et strafkort?",
+     "valg": [
+      "Ja, ♦3 bliver et stort strafkort for bordet.",
+      "Nej. ♦3 tages tilbage uden yderligere berigtigelse og erstattes af ♥7.",
+      "Ja, hvis Øst kræver det."
+     ],
+     "rigtig": 1,
+     "par": "§ 62B2",
+     "forklaring": "Et kort, der tages tilbage efter en kulørsvigt, kan erstattes uden yderligere berigtigelse, når det blev spillet fra spilførers hånd eller fra bordet (§ 62B2). Spilførers side kan aldrig få strafkort (§ 48A).",
+     "midt": [
+      {
+       "kort": "♥K",
+       "fra": "V",
+       "tekst": "Udspil (Vest)"
+      },
+      {
+       "kort": "♦3",
+       "fra": "N",
+       "tekst": "Kaldt fra bordet"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kulor-62c-1",
+   "par": "§ 62C",
+   "titel": "Kort spillet efter kulørsvigten",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "NS",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "4♠"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Syd spiller ♠E ud, Vest lægger ♣5 (kulørsvigt), Nord lægger ♠3 fra bordet, og Øst lægger ♠8. Før næste stik opdager Vest sit svigt. Hvad gælder?",
+     "valg": [
+      "Kun ♣5 skal rettes. De øvrige kort står, og ♣5 bliver et lille strafkort.",
+      "Vest retter til et spar, og ♣5 bliver et stort strafkort. Nord må tage ♠3 tilbage, og gør han det, må Øst tage ♠8 tilbage, men det bliver et strafkort.",
+      "Hele stikket spilles om uden straf."
+     ],
+     "rigtig": 1,
+     "par": "§ 62C",
+     "forklaring": "Hver spiller på den ikke-fejlende side må tage et kort tilbage, som er spillet efter kulørsvigten (§ 62C1). Tager han det tilbage, må den fejlende side, som er i tur, tage sit kort tilbage, men det bliver et strafkort, hvis han er modspiller (§ 62C2)."
+    }
+   ],
+   "midt": [
+    {
+     "kort": "♠E",
+     "fra": "S",
+     "tekst": "Udspil (Syd)"
+    },
+    {
+     "kort": "♣5",
+     "fra": "V",
+     "tekst": "Svigtet (Vest)"
+    },
+    {
+     "kort": "♠3",
+     "fra": "N",
+     "tekst": "Fra bordet"
+    },
+    {
+     "kort": "♠8",
+     "fra": "Ø",
+     "tekst": "Øst"
+    }
+   ]
+  },
+  {
+   "id": "kulor-63-1",
+   "par": "§ 63A1",
+   "titel": "Hvornår er en kulørsvigt etableret?",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "Alle",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "4♥"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Øst svigter kulør i stik 6. Vest, Østs makker, spiller ud til stik 7, og først da gør Syd opmærksom på svigtet. Kan Øst stadig rette?",
+     "valg": [
+      "Ja, fordi Øst ikke selv har spillet til næste stik.",
+      "Nej. Kulørsvigten er etableret, fordi den fejlende eller hans makker har spillet ud til næste stik.",
+      "Ja, men kun hvis Syd giver lov."
+     ],
+     "rigtig": 1,
+     "par": "§ 63A1",
+     "forklaring": "En kulørsvigt etableres, når den fejlende eller hans makker spiller ud eller til i det næste stik, og et sådant spil etablerer svigtet, hvad enten det er lovligt eller ulovligt (§ 63A1). Så må den ikke rettes (§ 63B)."
+    }
+   ]
+  },
+  {
+   "id": "kulor-64-1",
+   "par": "§ 64A1",
+   "titel": "Etableret kulørsvigt med trumf",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "Alle",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "4♥"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Syd spiller ♦E ud i 4♥. Øst trumfer med ♥4, selv om han har ♦9, og vinder stikket. Øst spiller derefter ud til næste stik, så svigtet er etableret. Øst-Vest vinder senere i spillet to stik mere. Hvor mange stik overføres til Nord-Syd?",
+     "valg": [
+      "1 stik, nemlig stikket med kulørsvigten.",
+      "2 stik: stikket med kulørsvigten og ét senere stik, som Øst-Vest vandt.",
+      "0 stik. Der gives kun justeret score."
+     ],
+     "rigtig": 1,
+     "par": "§ 64A1",
+     "forklaring": "Vandt den fejlende spiller stikket, hvor kulørsvigten skete, overføres det stik og ét af de efterfølgende stik, som den fejlende side vandt (§ 64A1). Selv om Øst-Vest vandt flere senere stik, overføres kun ét af dem. Turneringslederen justerer scoren, hvis det ikke er nok til at holde Nord-Syd skadesløse (§ 64C1).",
+     "midt": [
+      {
+       "kort": "♦E",
+       "fra": "S",
+       "tekst": "Udspil (Syd)"
+      },
+      {
+       "kort": "♥4",
+       "fra": "Ø",
+       "tekst": "Trumfet (Øst)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kulor-64-2",
+   "par": "§ 64B1 og § 64C1",
+   "titel": "Etableret kulørsvigt uden at den fejlende side vinder noget",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "N",
+   "zone": "ØV",
+   "mel": [
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "3NT"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Vest svigter kulør i stik 8 og afkaster ♦2 på ♣E, selv om han har ♣8. Fejlen etableres i stik 9. Nord-Syd vinder stik 8 og alle resterende stik. Hvor mange stik overføres automatisk?",
+     "valg": [
+      "1 stik fra Øst-Vests tidligere stik.",
+      "0 stik, fordi den fejlende side hverken vandt stikket med kulørsvigten eller noget senere stik, men du tjekker, om Nord-Syd er skadet.",
+      "2 stik."
+     ],
+     "rigtig": 1,
+     "par": "§ 64B1 og § 64C1",
+     "forklaring": "Der overføres intet stik automatisk, når den fejlende side hverken vandt stikket med kulørsvigten eller noget efterfølgende stik (§ 64B1). Turneringslederen justerer dog scoren, hvis den ikke-fejlende side alligevel ikke holdes skadesløs (§ 64C1)."
+    }
+   ],
+   "midt": [
+    {
+     "kort": "♣E",
+     "fra": "S",
+     "tekst": "Udspil (Syd)"
+    },
+    {
+     "kort": "♦2",
+     "fra": "V",
+     "tekst": "Svigtet (Vest)"
+    }
+   ]
+  },
+  {
+   "id": "kulor-64-3",
+   "par": "§ 64A2",
+   "titel": "Etableret kulørsvigt, hvor den fejlende ikke vandt stikket",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "4♠"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Vest svigter kulør i stik 8, og Syd vinder stikket. Fejlen etableres, og Øst-Vest vinder derefter stik 10 og 11. Hvor mange stik overføres automatisk?",
+     "valg": [
+      "0 stik.",
+      "1 stik, fordi den fejlende side vandt et efterfølgende stik.",
+      "2 stik."
+     ],
+     "rigtig": 1,
+     "par": "§ 64A2",
+     "forklaring": "Vandt den fejlende spiller ikke stikket med kulørsvigten, overføres ét stik, når den fejlende side vandt et eller flere efterfølgende stik (§ 64A2)."
+    }
+   ]
+  },
+  {
+   "id": "kulor-62d-1",
+   "par": "§ 62D1",
+   "titel": "Kulørsvigt i stik 12",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "4♠"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Øst svigter kulør i stik 12, og Syd spiller ud til stik 13. Før alle fire hænder er lagt tilbage i mappen, opdages svigtet. Hvad gælder?",
+     "valg": [
+      "Kulørsvigten er etableret og kan ikke rettes.",
+      "En kulørsvigt i stik 12 skal rettes, selv om den er etableret, når den opdages, før alle fire hænder er lagt tilbage i mappen.",
+      "Stik 12 og 13 annulleres."
+     ],
+     "rigtig": 1,
+     "par": "§ 62D1",
+     "forklaring": "Stik 12 er en særlig undtagelse: kulørsvigten skal rettes, selv om den er etableret, hvis den opdages, før alle fire hænder er lagt tilbage i mappen (§ 62D1)."
+    }
+   ]
+  },
+  {
+   "id": "kulor-61b-1",
+   "par": "§ 61B2",
+   "titel": "Bordet opdager en mulig kulørsvigt",
+   "type": "A",
+   "perspektiv": "N",
+   "giver": "S",
+   "zone": "Alle",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "4♠"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Du sidder Nord som bordet. Syd spiller ♦E ud, og Øst afkaster en hjerter. Må du spørge Øst: ingen ruder, Øst?",
+     "valg": [
+      "Ja, alle ved bordet må spørge om en mulig kulørsvigt.",
+      "Nej. Bordet må spørge spilfører, men aldrig en modspiller, og det kan give ubeføjede oplysninger.",
+      "Kun hvis Syd giver lov."
+     ],
+     "rigtig": 1,
+     "par": "§ 61B2",
+     "forklaring": "Bordet må spørge spilfører, men ikke en modspiller (§ 61B2b), og § 16B kan komme på tale.",
+     "midt": [
+      {
+       "kort": "♦E",
+       "fra": "S",
+       "tekst": "Udspil (Syd)"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

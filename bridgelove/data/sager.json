@@ -1,0 +1,263 @@
+{
+ "emneId": "sager",
+ "titel": "Sager med flere fejl",
+ "beskrivelse": "Kombinerede sager, hvor flere uregelmæssigheder hænger sammen, og hvor hvert trin rammer en ny paragraf.",
+ "scenarier": [
+  {
+   "id": "sag-1",
+   "par": "§ 27, § 30B og § 12C1",
+   "titel": "Utilstrækkeligt bud og pas uden for tur",
+   "type": "D",
+   "perspektiv": "TL",
+   "giver": "N",
+   "zone": "Alle",
+   "mel": [
+    {
+     "s": "N",
+     "bud": "1♠"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "2♣"
+    },
+    {
+     "s": "V",
+     "bud": "1♥",
+     "fejl": "Utilstrækkeligt bud"
+    }
+   ],
+   "iTur": "N",
+   "trin": [
+    {
+     "navn": "Trin 1 · det utilstrækkelige bud",
+     "sp": "Nord åbner 1♠, og Syd melder 2♣. Vest melder 1♥, som er utilstrækkeligt. Nord, der er Vests MTV, accepterer ikke, og Vest retter til 2♥, som viser den samme benævnelse. Hvad gælder for Øst?",
+     "valg": [
+      "Øst skal passe resten af meldeforløbet.",
+      "Øst må melde frit, og der er ingen yderligere berigtigelse.",
+      "Øst skal passe næste gang."
+     ],
+     "rigtig": 1,
+     "par": "§ 27B1a",
+     "forklaring": "2♥ er det laveste tilstrækkelige bud, der viser samme benævnelse som 1♥, så der er ingen yderligere berigtigelse, og § 16C er ikke i kraft (§ 27B1a)."
+    },
+    {
+     "navn": "Trin 2 · pas uden for tur",
+     "sp": "Vest har rettet til 2♥. Det er nu Nords tur, men Syd passer uden for tur. Vest, der er Syds MTV, accepterer ikke passen, og du er tilkaldt. Hvad gælder?",
+     "valg": [
+      "Passen annulleres, og Nord må melde frit, men Nord og Syd må ikke bruge oplysningen fra den annullerede pas.",
+      "Passen annulleres, og Nord skal passe resten af meldeforløbet.",
+      "Passen står ved magt som Syds melding."
+     ],
+     "rigtig": 0,
+     "par": "§ 30B1 og § 16C2",
+     "forklaring": "Har den fejlende passet i makkerens tur, må makkeren afgive enhver lovlig melding, men § 16C2 gælder for oplysningerne (§ 30B1a).",
+     "tilfoej": [
+      {
+       "s": "V",
+       "bud": "2♥",
+       "info": "Rettet fra 1♥"
+      },
+      {
+       "s": "S",
+       "bud": "Pas",
+       "fejl": "Pas uden for tur"
+      }
+     ],
+     "iTur": "N"
+    },
+    {
+     "navn": "Trin 3 · efter spillet",
+     "sp": "Efter spillet mener Nord-Syd, at de ville have fået et bedre resultat uden det utilstrækkelige bud. Hvad gør du?",
+     "valg": [
+      "Intet. § 27B1a udelukker enhver justering.",
+      "Du justerer scoren til det sandsynlige resultat uden det utilstrækkelige bud, hvis du skønner, at Nord-Syd er skadet.",
+      "Du tildeler straks middel til begge sider."
+     ],
+     "rigtig": 1,
+     "par": "§ 27D og § 12C1",
+     "forklaring": "Har turneringslederen anvendt § 27B1, og skønner han efter spillet, at et andet resultat kunne være kommet uden hjælp fra lovbruddet, og at den ikke-fejlende side er skadet, justerer han scoren (§ 27D og § 12C1).",
+     "iTur": "N"
+    }
+   ]
+  },
+  {
+   "id": "sag-2",
+   "par": "§ 54, § 50 og § 50E",
+   "titel": "Udspil uden for tur og strafkort",
+   "type": "D",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "1♠"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "4♠"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "Pas"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Trin 1 · åbningsudspillet",
+     "sp": "Øst lægger ♠K åbent som åbningsudspil, men det var Vests tur. Syd har ikke set bordet og afviser udspillet. Hvad bliver ♠K, og hvad kan Syd vælge, når Vest skal spille ud?",
+     "valg": [
+      "♠K bliver et lille strafkort, og Syd kan ikke bestemme noget.",
+      "♠K bliver et stort strafkort. Syd kan kræve spar, forbyde spar eller lade kortet ligge.",
+      "♠K tages op uden straf."
+     ],
+     "rigtig": 1,
+     "par": "§ 54D og § 50D2",
+     "forklaring": "Afviser spilfører et åbningsudspil uden for tur, bliver kortet et stort strafkort (§ 54D). Når makkeren skal spille ud, kan spilfører kræve eller forbyde udspil i farven eller lade kortet ligge (§ 50D2).",
+     "midt": [
+      {
+       "kort": "♠K",
+       "fra": "Ø",
+       "tekst": "Udspil uden for tur (Øst)"
+      }
+     ]
+    },
+    {
+     "navn": "Trin 2 · pligten til at bekende",
+     "sp": "Syd kræver og forbyder intet. Vest spiller ♥7 ud, og Øst har hjerter. Må Øst spille ♠K til stikket?",
+     "valg": [
+      "Ja, et stort strafkort skal altid spilles først.",
+      "Nej. Øst skal bekende hjerter, og ♠K bliver liggende og spilles ved næste lovlige lejlighed.",
+      "Ja, men kun hvis Syd tillader det."
+     ],
+     "rigtig": 1,
+     "par": "§ 50D1b",
+     "forklaring": "Pligten til at bekende går forud for pligten til at spille et stort strafkort, og strafkortet bliver liggende åbent (§ 50D1b).",
+     "straf": [
+      {
+       "s": "Ø",
+       "kort": "♠K",
+       "type": "Stort strafkort"
+      }
+     ],
+     "midt": [
+      {
+       "kort": "♥7",
+       "fra": "V",
+       "tekst": "Udspil (Vest)"
+      }
+     ]
+    },
+    {
+     "navn": "Trin 3 · oplysningerne",
+     "sp": "Senere spilles ♠K. Hvem må bruge de oplysninger, som omstændighederne omkring strafkortet gav?",
+     "valg": [
+      "Alle fire spillere.",
+      "Spilfører må, men Vest, som er Østs makker, må ikke.",
+      "Ingen af spillerne."
+     ],
+     "rigtig": 1,
+     "par": "§ 50E3",
+     "forklaring": "Når strafkortet er spillet, er oplysninger fra omstændighederne omkring det ubeføjede for makkeren til den spiller, der havde strafkortet, men beføjede for spilfører (§ 50E3).",
+     "midt": []
+    }
+   ]
+  },
+  {
+   "id": "sag-3",
+   "par": "§ 63, § 64 og § 70C",
+   "titel": "Kulørsvigt og krav",
+   "type": "D",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "Alle",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "4♥"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Trin 1 · er svigtet etableret?",
+     "sp": "Øst trumfer Syds ♦E med ♥4 og vinder stikket, selv om han har ♦9. Vest spiller ud til næste stik, og først da gør Syd opmærksom på svigtet. Kan Øst rette?",
+     "valg": [
+      "Ja, fordi Øst ikke selv har spillet til næste stik.",
+      "Nej. Svigtet er etableret, fordi den fejlendes makker har spillet ud til næste stik.",
+      "Ja, men kun hvis Syd giver lov."
+     ],
+     "rigtig": 1,
+     "par": "§ 63A1",
+     "forklaring": "En kulørsvigt etableres, når den fejlende eller hans makker spiller ud eller til i det næste stik (§ 63A1), og så må den ikke rettes (§ 63B).",
+     "midt": [
+      {
+       "kort": "♦E",
+       "fra": "S",
+       "tekst": "Udspil (Syd)"
+      },
+      {
+       "kort": "♥4",
+       "fra": "Ø",
+       "tekst": "Trumfet (Øst)"
+      }
+     ]
+    },
+    {
+     "navn": "Trin 2 · overførsel af stik",
+     "sp": "Øst-Vest vinder senere i spillet to stik mere. Hvor mange stik overføres til Nord-Syd?",
+     "valg": [
+      "1 stik.",
+      "2 stik: stikket med kulørsvigten og ét senere stik.",
+      "0 stik."
+     ],
+     "rigtig": 1,
+     "par": "§ 64A1",
+     "forklaring": "Vandt den fejlende spiller stikket med kulørsvigten, overføres det og ét af de efterfølgende stik, som den fejlende side vandt (§ 64A1)."
+    },
+    {
+     "navn": "Trin 3 · krav",
+     "sp": "Senere gør Syd krav på de sidste tre stik uden at nævne, at Vest har en lav trumf, og Syds eget trumfkort er lavere. Hvad dømmer du?",
+     "valg": [
+      "Kravet godkendes.",
+      "Du tildeler Øst-Vest ét stik, for Syds trumf kunne tabes ved normalt spil, og trumfen blev ikke nævnt.",
+      "Du tildeler Øst-Vest alle tre stik."
+     ],
+     "rigtig": 1,
+     "par": "§ 70C",
+     "forklaring": "Turneringslederen tildeler modstanderne stik, når den udestående trumf ikke blev nævnt, når spilleren muligvis ikke var opmærksom på den, og når et stik kunne afgives til den ved noget som helst normalt spil (§ 70C).",
+     "midt": []
+    }
+   ]
+  }
+ ]
+}

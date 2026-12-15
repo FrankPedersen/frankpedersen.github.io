@@ -1,0 +1,186 @@
+{
+ "kilde": "Love for Turneringsbridge 2017 (DBf). Sidetallene er lovbogens egne.",
+ "paragraffer": {
+  "12": {
+   "titel": "Turneringslederens bemyndigelse til at skønne",
+   "side": 30
+  },
+  "16": {
+   "titel": "Beføjede og ubeføjede oplysninger",
+   "side": 37
+  },
+  "20": {
+   "titel": "Gentagelse og forklaring af meldinger",
+   "side": 43
+  },
+  "21": {
+   "titel": "Misinformation",
+   "side": 47
+  },
+  "23": {
+   "titel": "Tilsvarende melding",
+   "side": 48
+  },
+  "25": {
+   "titel": "Lovlige og ulovlige ændringer af melding",
+   "side": 50
+  },
+  "26": {
+   "titel": "Udspilsbegrænsninger efter tilbagetaget melding",
+   "side": 51
+  },
+  "27": {
+   "titel": "Utilstrækkeligt bud",
+   "side": 52
+  },
+  "30": {
+   "titel": "Pas uden for tur",
+   "side": 55
+  },
+  "31": {
+   "titel": "Bud uden for tur",
+   "side": 56
+  },
+  "32": {
+   "titel": "Dobling eller redobling uden for tur",
+   "side": 58
+  },
+  "40": {
+   "titel": "Makkeraftaler",
+   "side": 62
+  },
+  "41": {
+   "titel": "Spillets begyndelse",
+   "side": 66
+  },
+  "42": {
+   "titel": "Bordets rettigheder",
+   "side": 68
+  },
+  "43": {
+   "titel": "Begrænsninger af bordets rettigheder",
+   "side": 69
+  },
+  "45": {
+   "titel": "Et spillet kort",
+   "side": 72
+  },
+  "48": {
+   "titel": "Vist kort af spilfører",
+   "side": 77
+  },
+  "49": {
+   "titel": "Vist kort af en modspiller",
+   "side": 78
+  },
+  "50": {
+   "titel": "Generelle bestemmelser om strafkort",
+   "side": 78
+  },
+  "51": {
+   "titel": "To eller flere strafkort",
+   "side": 81
+  },
+  "52": {
+   "titel": "Undladelse af udspil eller tilspil af et strafkort",
+   "side": 83
+  },
+  "53": {
+   "titel": "Accepteret udspil uden for tur",
+   "side": 84
+  },
+  "54": {
+   "titel": "Åbningsudspil uden for tur med åbent kort",
+   "side": 85
+  },
+  "55": {
+   "titel": "Spilførers udspil uden for tur",
+   "side": 86
+  },
+  "56": {
+   "titel": "En modspillers udspil uden for tur",
+   "side": 87
+  },
+  "57": {
+   "titel": "For tidlige udspil eller tilspil",
+   "side": 87
+  },
+  "61": {
+   "titel": "Undladelse af at bekende – forespørgsler om kulørsvigt",
+   "side": 91
+  },
+  "62": {
+   "titel": "Rettelse af en kulørsvigt",
+   "side": 92
+  },
+  "63": {
+   "titel": "Etablering af en kulørsvigt",
+   "side": 93
+  },
+  "64": {
+   "titel": "Fremgangsmåden efter en etableret kulørsvigt",
+   "side": 94
+  },
+  "66": {
+   "titel": "Undersøgelse af stik",
+   "side": 97
+  },
+  "68": {
+   "titel": "Krav eller afkald på stik",
+   "side": 100
+  },
+  "69": {
+   "titel": "Accept af krav eller afkald",
+   "side": 102
+  },
+  "70": {
+   "titel": "Krav eller afkald, der bestrides",
+   "side": 103
+  },
+  "71": {
+   "titel": "Annullering af afkald",
+   "side": 105
+  },
+  "73": {
+   "titel": "Kommunikation, tempo og vildledning",
+   "side": 107
+  },
+  "75": {
+   "titel": "Forkert forklaring eller forkert melding",
+   "side": 111
+  },
+  "79": {
+   "titel": "Vundne stik",
+   "side": 118
+  }
+ },
+ "dbf": {
+  "kilde": "DBf's spillerhåndbog 2026 (turneringsbestemmelser). Sidetallene er håndbogens egne.",
+  "paragraffer": {
+   "111": {
+    "titel": "Brug af systemkort",
+    "side": 5
+   },
+   "122": {
+    "titel": "Obligatoriske pauser",
+    "side": 9
+   },
+   "123": {
+    "titel": "Stop-proceduren",
+    "side": 10
+   },
+   "124": {
+    "titel": "Procedure for meldinger og spil ved brug af skærme",
+    "side": 11
+   },
+   "132": {
+    "titel": "Proceduren ved alert",
+    "side": 16
+   },
+   "134": {
+    "titel": "Spørgsmål om makkeraftaler",
+    "side": 17
+   }
+  }
+ }
+}

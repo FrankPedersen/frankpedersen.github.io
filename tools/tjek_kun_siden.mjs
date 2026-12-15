@@ -32,8 +32,8 @@ if (!browser) {
 
 // Det, der udgives (SPEC-kun-siden.md): filerne og alt under mapperne, der slutter med /. En ny fil, som en side skal
 // bruge, kommer på listen her.
-const UDGIVET = ['CNAME', 'assets/topbjaelke.css', 'assets/topbjaelke.js', 'favicon.svg', 'fonts/', 'index.html', 'om-mig/',
-  'ordbog/index.html', 'robots.txt', 'scoring/beregn.js', 'scoring/index.html', 'sitemap.xml'];
+const UDGIVET = ['CNAME', 'assets/topbjaelke.css', 'assets/topbjaelke.js', 'favicon.svg', 'fonts/', 'index.html', 'llms.txt', 'om-mig/',
+  'ordbog/index.html', 'robots.txt', 'scoring/beregn.js', 'scoring/index.html', 'sitemap.xml', '.well-known/security.txt'];
 const påListen = (fil) => UDGIVET.some((u) => (u.endsWith('/') ? fil.startsWith(u) : fil === u));
 // Franks liste over det, _config.yml skal udelukke
 const UDELUKKET = ['CLAUDE.md', 'tools', 'docs', 'SPEC-*.md', '.claude', 'ordbog/*.md', 'scoring/*.md'];
@@ -58,7 +58,7 @@ function exclude() {
   return blok ? blok[1].split('\n').map((l) => l.replace(/^\s*-\s*/, '').replace(/\s+#.*$/, '').trim().replace(/^(["'])(.*)\1$/, '$2')).filter(Boolean) : [];
 }
 const mønster = (m) => new RegExp(`^${m.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.')}$`);
-const jekyllUdgiver = (fil, ud) => !fil.split('/').some((d) => /^[_.#~]/.test(d) || d.endsWith('~'))
+const jekyllUdgiver = (fil, ud) => !fil.split('/').some((d) => (/^[_.#~]/.test(d) && d !== '.well-known') || d.endsWith('~'))
   && !ud.some((m) => fil.startsWith(m) || mønster(m).test(fil));
 
 const ud = existsSync(join(ROD, '_config.yml')) ? exclude() : [];

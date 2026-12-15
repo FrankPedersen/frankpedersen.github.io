@@ -9,3 +9,6 @@ exclude:
   - .claude
   - ordbog/*.md
   - scoring/*.md
+# security.txt (RFC 9116) skal ligge under /.well-known/; Jekyll udelader ellers mapper med punktum
+include:
+  - .well-known

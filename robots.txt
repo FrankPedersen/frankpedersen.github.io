@@ -1,4 +1,15 @@
+# Søgemaskiner er velkomne
 User-agent: *
 Allow: /
+
+# Bed AI-træningsbots om ikke at hente siden
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
 
 Sitemap: https://www.kontraktbridge.dk/sitemap.xml

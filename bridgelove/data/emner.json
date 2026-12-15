@@ -10,8 +10,8 @@
   {
    "id": "taenkepauser-ui",
    "titel": "Tænkepauser og ubeføjede oplysninger",
-   "beskrivelse": "Tøven og andre ubeføjede oplysninger (§ 16), tempo og vildledning (§ 73) og forkert forklaring (§ 75B).",
-   "antal": 9,
+   "beskrivelse": "Tøven og andre ubeføjede oplysninger (§ 16), tempo og vildledning (§ 73), misinformation (§ 21) og forkert forklaring (§ 75).",
+   "antal": 18,
    "fil": "taenkepauser-ui.json"
   },
   {
@@ -32,14 +32,14 @@
    "id": "kuloersvigt",
    "titel": "Kulørsvigt",
    "beskrivelse": "Rettet og etableret kulørsvigt (§ 61–64).",
-   "antal": 9,
+   "antal": 10,
    "fil": "kuloersvigt.json"
   },
   {
    "id": "krav-og-etik",
    "titel": "Krav på stik og bordets rettigheder",
-   "beskrivelse": "Krav og afkald (§ 68–71), bordets rettigheder (§ 42–45F, § 66) og systemkort (§ 20G, § 40B).",
-   "antal": 12,
+   "beskrivelse": "Krav og afkald (§ 68–71), bordets rettigheder (§ 42–45F, § 66), spilførers anvisning af kort (§ 46B), en ufuldstændig hånd (§ 14B) og systemkort (§ 20G, § 40B).",
+   "antal": 17,
    "fil": "krav-og-etik.json"
   },
   {

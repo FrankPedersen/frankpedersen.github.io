@@ -465,6 +465,48 @@
      ]
     }
    ]
+  },
+  {
+   "id": "kulor-64-4",
+   "par": "§ 64B2 og § 64C2a",
+   "titel": "Kulørsvigt for anden gang i samme kulør",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "N",
+   "zone": "Alle",
+   "mel": [
+    {
+     "s": "N",
+     "bud": "4♠"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "Pas"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Vest svigter hjerter i stik 5. Fejlen etableres, og der overføres ét stik. I stik 9 svigter han igen i hjerter og har stadig kortet. Den anden svigt etableres også. Skal du overføre endnu et stik automatisk?",
+     "valg": [
+      "Ja, ét stik mere, fordi hver kulørsvigt tæller.",
+      "Nej, ingen automatisk overførsel for en gentaget svigt i samme kulør. Du tjekker i stedet, om Nord-Syd er skadet, og justerer scoren.",
+      "Ja, to stik mere, fordi Vest gjorde det med vilje."
+     ],
+     "rigtig": 1,
+     "par": "§ 64B2 og § 64C2a",
+     "forklaring": "Der overføres ikke automatisk et stik, når spilleren svigter i samme kulør for anden gang efter en etableret kulørsvigt (§ 64B2). Er den ikke-fejlende side alligevel ikke holdt skadesløs, justerer turneringslederen scoren (§ 64C2a)."
+    }
+   ]
   }
  ]
 }

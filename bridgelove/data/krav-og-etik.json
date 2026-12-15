@@ -625,6 +625,289 @@
      ]
     }
    ]
+  },
+  {
+   "id": "krav-70c-2",
+   "par": "§ 70C",
+   "titel": "Krav med en udestående trumf, der er nævnt",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "NS",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "4♠"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Syd viser sine sidste fire kort og siger: først trækker jeg Vests sidste trumf, derefter er resten mine. Vest har ♠6, som er den sidste trumf, og Syds eget trumfkort er ♠2. Vest bestrider kravet og siger, at han kan få et trumfstik. Hvad dømmer du?",
+     "valg": [
+      "Du tildeler Øst-Vest ét stik, fordi en trumf var udestående.",
+      "Du tildeler Øst-Vest alle fire stik.",
+      "Kravet godkendes. Syd nævnte trumfen, så § 70C giver ikke modstanderne et stik."
+     ],
+     "rigtig": 2,
+     "par": "§ 70C",
+     "forklaring": "Turneringslederen tildeler kun modstanderne et stik på en udestående trumf, når spilleren ikke har nævnt den, når han muligvis ikke var opmærksom på den, og når et stik kunne tabes ved normalt spil (§ 70C). Her nævnte Syd selv trumfen og planen om at trække den, så det første led er ikke opfyldt, og kravet godkendes."
+    }
+   ],
+   "midt": [
+    {
+     "kort": "♠6",
+     "fra": "V",
+     "tekst": "Vests sidste trumf"
+    },
+    {
+     "kort": "♠2",
+     "fra": "S",
+     "tekst": "Syds trumf"
+    }
+   ],
+   "hander": {
+    "S": {
+     "S": "2",
+     "H": "E",
+     "R": "EK",
+     "K": "",
+     "rest": true
+    },
+    "N": {
+     "S": "",
+     "H": "KD",
+     "R": "DB",
+     "K": "",
+     "rest": true
+    }
+   }
+  },
+  {
+   "id": "krav-70d-1",
+   "par": "§ 70D2 og § 70A",
+   "titel": "Modspillerens krav, der afhænger af makkers valg",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "N",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "1NT"
+    },
+    {
+     "s": "S",
+     "bud": "Pas"
+    },
+    {
+     "s": "V",
+     "bud": "3NT"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Nord (modspiller) viser sine sidste kort efter stik 10 og siger: resten er vores, hvis Syd overtager ruder med esset og spiller klør tilbage. Spilfører bestrider kravet. Syd havde ved bordet flere normale muligheder. Hvad dømmer du?",
+     "valg": [
+      "Du godkender kravet. Nord har sagt, hvordan Syd skal spille.",
+      "Du accepterer ikke den del af kravet, der afhænger af, at Syd vælger netop den rigtige mulighed blandt flere normale. Tvivl afgøres imod Nord.",
+      "Du tildeler spilfører alle de resterende stik uanset forløbet."
+     ],
+     "rigtig": 1,
+     "par": "§ 70D2 og § 70A",
+     "forklaring": "Turneringslederen accepterer ikke nogen del af en modspillers krav, der afhænger af, at makker vælger et bestemt spil blandt flere normale muligheder (§ 70D2). Et tvivlsomt punkt afgøres imod den, der kræver (§ 70A). Stik, som kan vindes uden Syds rigtige valg, tildeles stadig modspillerne."
+    }
+   ]
+  },
+  {
+   "id": "etik-45c4b-1",
+   "par": "§ 45C4b",
+   "titel": "Spilfører retter sit kort fra bordet, efter at modspilleren har vist sig renonce",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "Alle",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "4♠"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Syd (spilfører) siger tydeligt lille klør fra bordet, og Nord lægger ♣2. Øst afkaster en ruder, fordi han ingen klør har. Syd siger straks: jeg mente en lille spar, så jeg kan trumfe. Hvad dømmer du?",
+     "valg": [
+      "Syd må rette, fordi han ikke har spillet noget fra sin egen hånd endnu.",
+      "Syd må rette, hvis Nord ikke har sluppet kortet.",
+      "Retten gælder kun et ubevidst fortalt kort. Ændringen kom efter, at Øst viste sig renonce, så ♣2 er spillet og bliver liggende."
+     ],
+     "rigtig": 2,
+     "par": "§ 45C4b",
+     "forklaring": "En spilfører må rette en utilsigtet anvisning af et kort fra bordet, indtil han spiller det næste kort fra sin hånd eller fra bordet. Retten gælder kun et fortalt kort, ikke en ændring, der skyldes manglende koncentration eller ny plan (§ 45C4b). Her har Syd først skiftet mening, efter at han har set modstanderens kort."
+    }
+   ],
+   "midt": [
+    {
+     "kort": "♣2",
+     "fra": "N",
+     "tekst": "Kortet fra bordet"
+    }
+   ]
+  },
+  {
+   "id": "etik-46b2-1",
+   "par": "§ 46B2",
+   "titel": "Spilfører siger kun ruder fra bordet",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "3NT"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Syd vinder stikket i sin egen hånd og siger blot: ruder. Nord har ♦E, ♦7 og ♦3 på bordet og tøver. Hvilket kort skal Nord lægge?",
+     "valg": [
+      "Det højeste, ♦E, fordi det er mest sikkert.",
+      "Det laveste, ♦3. Når en spilfører kun nævner en kulør, mener han det laveste kort.",
+      "Nord bestemmer selv, så længe han lægger en ruder."
+     ],
+     "rigtig": 1,
+     "par": "§ 46B2",
+     "forklaring": "Nævner spilfører kun en kulør og ikke en rang, menes det laveste kort i farven (§ 46B2). Bordet har ingen fri vilje: han gør, hvad spilfører siger."
+    }
+   ],
+   "hander": {
+    "N": {
+     "S": "",
+     "H": "",
+     "R": "E73",
+     "K": "",
+     "rest": true
+    }
+   }
+  },
+  {
+   "id": "etik-14b4-1",
+   "par": "§ 14B4",
+   "titel": "Et kort, der var væk, dukker op under spillet",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "1NT"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "3NT"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "Pas"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Efter fem stik har Vest kun syv kort tilbage, og en ♣7 ligger på gulvet ved hans stol. I stik 3 afkastede Vest en ruder, da der blev spillet klør. Hvordan behandler du det?",
+     "valg": [
+      "Kortet bliver lagt tilbage i Vests hånd og anses for hele tiden at have siddet der. Afkastet i stik 3 behandles som en kulørsvigt efter § 61-64.",
+      "Kortet lægges væk, og Vests afkast står uden følger, fordi han ikke kunne se kortet.",
+      "Alle fire hænder spilles om med nye kort."
+     ],
+     "rigtig": 0,
+     "par": "§ 14B4",
+     "forklaring": "Et kort, der gives tilbage til en ufuldstændig hånd, anses for hele tiden at have siddet på denne hånd. Spilles det ikke, hvor det skulle, kan det være en kulørsvigt, og kortet kan blive strafkort (§ 14B4)."
+    }
+   ],
+   "hander": {
+    "V": {
+     "S": "D",
+     "H": "K",
+     "R": "D",
+     "K": "7",
+     "rest": true
+    }
+   }
   }
  ]
 }

@@ -1,0 +1,543 @@
+{
+ "emneId": "meldeforloeb",
+ "titel": "Fejl i meldeforløbet",
+ "beskrivelse": "Ændring af melding (§ 25), utilstrækkeligt bud (§ 27) og meldinger uden for tur (§ 29–32).",
+ "scenarier": [
+  {
+   "id": "meld-27-1",
+   "par": "§ 27B1a",
+   "titel": "Utilstrækkeligt bud rettet til samme benævnelse",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "N",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "1♠"
+    },
+    {
+     "s": "V",
+     "bud": "1♥",
+     "fejl": "Utilstrækkeligt bud"
+    }
+   ],
+   "iTur": "N",
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Vest melder 1♥ over Syds 1♠. Nord, der er Vests MTV, accepterer ikke buddet, og du er tilkaldt. Vest retter til 2♥, som viser den samme benævnelse. Hvad gælder for Øst?",
+     "valg": [
+      "Øst skal passe resten af meldeforløbet.",
+      "Øst må melde frit, og der er ingen yderligere berigtigelse.",
+      "Øst skal passe næste gang, men må melde derefter."
+     ],
+     "rigtig": 1,
+     "par": "§ 27B1a",
+     "forklaring": "2♥ er det laveste tilstrækkelige bud, der viser samme benævnelse som 1♥. Så fortsætter meldeforløbet uden yderligere berigtigelse, og § 16C er ikke i kraft. Efter spillet kan turneringslederen dog justere scoren, hvis Nord-Syd er blevet skadet (§ 27D)."
+    }
+   ]
+  },
+  {
+   "id": "meld-27-2",
+   "par": "§ 27B2",
+   "titel": "Utilstrækkeligt bud rettet til en anden melding",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "Ø",
+   "zone": "NS",
+   "mel": [
+    {
+     "s": "Ø",
+     "bud": "1NT"
+    },
+    {
+     "s": "S",
+     "bud": "2♠"
+    },
+    {
+     "s": "V",
+     "bud": "2♦",
+     "fejl": "Utilstrækkeligt bud"
+    }
+   ],
+   "iTur": "N",
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Vest troede, at Syd havde meldt 2♣, og melder 2♦ som overførsel til hjerter. Nord, der er Vests MTV, accepterer ikke, og Vest retter til 3♣, som er naturligt og ikke viser det samme som overførslen. Hvad gælder for Øst?",
+     "valg": [
+      "Øst må melde frit, fordi 3♣ er et lovligt bud.",
+      "Øst skal passe resten af meldeforløbet, og § 26B om udspilsbegrænsning kan komme på tale.",
+      "Øst skal passe én gang."
+     ],
+     "rigtig": 1,
+     "par": "§ 27B2",
+     "forklaring": "Rettelsen opfylder ikke § 27B1, for 3♣ viser noget andet end overførslen. Rettes et utilstrækkeligt bud til et andet tilstrækkeligt bud, skal makkeren passe resten af meldeforløbet (§ 27B2). Bliver Syd og Nord spilfører, kan de desuden vælge en farve, som Øst ikke må spille ud i (§ 26B)."
+    }
+   ]
+  },
+  {
+   "id": "meld-27-3",
+   "par": "§ 27A",
+   "titel": "Modstanderen melder efter et utilstrækkeligt bud",
+   "type": "A",
+   "perspektiv": "S",
+   "giver": "S",
+   "zone": "Alle",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "1♥"
+    },
+    {
+     "s": "V",
+     "bud": "1♦",
+     "fejl": "Utilstrækkeligt bud"
+    },
+    {
+     "s": "N",
+     "bud": "1♠"
+    }
+   ],
+   "iTur": "Ø",
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Du sidder Syd og har åbnet 1♥. Vest melder 1♦, som er utilstrækkeligt. Din makker Nord, der er Vests MTV, melder straks 1♠ uden at tilkalde turneringslederen. Hvad gælder?",
+     "valg": [
+      "1♠ annulleres, og Vest skal rette 1♦ til 2♦.",
+      "Vests 1♦ er accepteret, fordi Nord meldte, og meldeforløbet fortsætter uden berigtigelse.",
+      "Turneringslederen kan stadig kræve, at Vest retter buddet."
+     ],
+     "rigtig": 1,
+     "par": "§ 27A1",
+     "forklaring": "Et utilstrækkeligt bud kan accepteres af den fejlendes MTV, og det er accepteret, når MTV melder (§ 27A1). Så behandles buddet som lovligt."
+    }
+   ]
+  },
+  {
+   "id": "meld-27-4",
+   "par": "§ 27B3",
+   "titel": "Utilstrækkeligt bud rettes til dobling",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "N",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "N",
+     "bud": "1♠"
+    },
+    {
+     "s": "Ø",
+     "bud": "1♦",
+     "fejl": "Utilstrækkeligt bud"
+    }
+   ],
+   "iTur": "S",
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Nord åbner 1♠, og Øst melder 1♦, som er utilstrækkeligt. Syd, der er Østs MTV, accepterer ikke buddet. Øst vil rette til dobling, som ikke svarer til 1♦. Hvad gælder?",
+     "valg": [
+      "Doblingen står, og Vest skal passe resten af meldeforløbet.",
+      "Doblingen annulleres. Øst skal rette til et tilstrækkeligt bud eller pas, og Vest skal passe resten af meldeforløbet.",
+      "Doblingen står, men Vest skal kun passe én gang."
+     ],
+     "rigtig": 1,
+     "par": "§ 27B3",
+     "forklaring": "En rettelse til dobling er kun lovlig, når den er en tilsvarende melding (§ 27B1b). Ellers annulleres den, den fejlende retter i stedet til et tilstrækkeligt bud eller pas, og makkeren skal passe resten af meldeforløbet (§ 27B3)."
+    }
+   ]
+  },
+  {
+   "id": "meld-25-1",
+   "par": "§ 25A",
+   "titel": "Hov, jeg fik fat i det forkerte meldekort",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "N",
+   "zone": "ØV",
+   "mel": [
+    {
+     "s": "N",
+     "bud": "1♣"
+    },
+    {
+     "s": "Ø",
+     "bud": "1♥"
+    },
+    {
+     "s": "S",
+     "bud": "1NT",
+     "info": "Vil rette til 1♠"
+    }
+   ],
+   "iTur": "V",
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Syd lægger 1NT på bordet og opdager med det samme, at meldekortet sad fast bag 1♠. Han vil rette til 1♠. Nord har ikke meldt efter Syd. Må Syd rette?",
+     "valg": [
+      "Nej, et bud, der er lagt på bordet, kan ikke rettes.",
+      "Ja. Det er en uagtsomt afgivet melding, og Syds makker har endnu ikke meldt efter den.",
+      "Kun hvis Vest giver lov."
+     ],
+     "rigtig": 1,
+     "par": "§ 25A",
+     "forklaring": "Opdager en spiller, at han ikke har afgivet den melding, han havde i sinde, må han rette den, så længe makkeren endnu ikke har meldt. Det gælder, når årsagen er en mekanisk fejl eller en fortalelse, men ikke manglende koncentration om meldingen (§ 25A2). 1♠ står så ved magt uden udspilsbegrænsning (§ 25A1)."
+    }
+   ]
+  },
+  {
+   "id": "meld-25-2",
+   "par": "§ 25B",
+   "titel": "Jeg fik en bedre idé",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "N",
+   "zone": "Alle",
+   "mel": [
+    {
+     "s": "N",
+     "bud": "1♥"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "2♣",
+     "info": "Siger: jeg mente 2♦"
+    }
+   ],
+   "iTur": "V",
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Syd melder 2♣ og siger straks: undskyld, jeg mente 2♦. Han havde bevidst valgt 2♣, men fik en bedre idé. Vest, der er Syds MTV, accepterer ikke ændringen. Hvad gælder?",
+     "valg": [
+      "2♦ står ved magt, fordi Syds makker endnu ikke har meldt.",
+      "2♦ annulleres, 2♣ står ved magt, og § 16C anvendes på oplysningen fra 2♦.",
+      "Både 2♣ og 2♦ annulleres, og Syd skal passe."
+     ],
+     "rigtig": 1,
+     "par": "§ 25B",
+     "forklaring": "Syds hensigt var at afgive 2♣, så ændringen er ikke en uagtsom fejl (§ 25A2). Uden Vests accept annulleres den anden melding, og den første står ved magt (§ 25B2). § 16C anvendes på oplysningerne (§ 25B3)."
+    }
+   ]
+  },
+  {
+   "id": "meld-30-1",
+   "par": "§ 30A",
+   "titel": "Pas uden for tur, når MTH var i tur",
+   "type": "B",
+   "perspektiv": "TL",
+   "giver": "N",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "N",
+     "bud": "1♦"
+    },
+    {
+     "s": "S",
+     "bud": "Pas",
+     "fejl": "Pas uden for tur"
+    }
+   ],
+   "iTur": "Ø",
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Nord har åbnet 1♦. Syd passer, før Øst, der er Syds MTH, har meldt. Vest, der er Syds MTV, melder ikke og tilkalder dig. Hvad gælder for Syd og Nord?",
+     "valg": [
+      "Passen annulleres. Syd skal passe, næste gang det er Syds tur. Nord har ingen begrænsninger.",
+      "Passen annulleres. Både Nord og Syd skal passe næste gang.",
+      "Passen står ved magt, fordi pas ikke er en egentlig melding."
+     ],
+     "rigtig": 0,
+     "par": "§ 30A",
+     "forklaring": "Når MTV ikke accepterer en pas uden for tur, og det var MTH’s tur, skal den fejlende passe, næste gang det er hans tur (§ 30A). Makkeren pålægges ingen begrænsning."
+    },
+    {
+     "navn": "Senere i meldeforløbet",
+     "sp": "Passen er annulleret, og Øst melder nu 1♠. Det er Syds tur, og Syd har en hånd med fem ruder og et klart fit med Nord. Hvad må Syd melde?",
+     "valg": [
+      "2♦, fordi Syd har fit med makker.",
+      "Kun pas. Forbuddet gælder netop denne tur.",
+      "Dobling, fordi en dobling ikke er et bud."
+     ],
+     "rigtig": 1,
+     "par": "§ 30A",
+     "forklaring": "Forpligtelsen til at passe gælder, første gang det er Syds tur, og den omfatter alle meldinger, også dobling og redobling.",
+     "tilfoej": [
+      {
+       "s": "Ø",
+       "bud": "1♠"
+      }
+     ],
+     "iTur": "S"
+    }
+   ]
+  },
+  {
+   "id": "meld-31-1",
+   "par": "§ 31A1",
+   "titel": "Bud uden for tur, og MTH passer",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "N",
+   "zone": "Alle",
+   "mel": [
+    {
+     "s": "N",
+     "bud": "1♣"
+    },
+    {
+     "s": "S",
+     "bud": "1♠",
+     "fejl": "Bud uden for tur"
+    }
+   ],
+   "iTur": "Ø",
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Nord åbner 1♣, og Syd melder 1♠, før Øst har meldt. Vest, der er Syds MTV, accepterer ikke 1♠, og du er tilkaldt. Du forklarer valgmulighederne, og Øst melder pas. Hvad skal Syd gøre?",
+     "valg": [
+      "Syd skal gentage 1♠, og der er ingen yderligere berigtigelse.",
+      "Syd skal passe resten af meldeforløbet.",
+      "Syd må vælge en hvilken som helst lovlig melding."
+     ],
+     "rigtig": 0,
+     "par": "§ 31A1",
+     "forklaring": "Melder MTH pas efter et bud uden for tur, skal den fejlende gentage sin melding, og er den lovlig, er der ingen yderligere berigtigelse (§ 31A1)."
+    }
+   ]
+  },
+  {
+   "id": "meld-31-2",
+   "par": "§ 31A2b",
+   "titel": "Bud uden for tur, og MTH melder",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "N",
+   "zone": "Alle",
+   "mel": [
+    {
+     "s": "N",
+     "bud": "1♣"
+    },
+    {
+     "s": "S",
+     "bud": "1♠",
+     "fejl": "Bud uden for tur"
+    },
+    {
+     "s": "Ø",
+     "bud": "1♥"
+    }
+   ],
+   "iTur": "S",
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Nord åbner 1♣, og Syd melder 1♠, før Øst har meldt. Vest accepterer ikke 1♠. Øst melder 1♥, og Syd melder nu 2♣, som ikke er en tilsvarende melding til 1♠. Hvad gælder for Nord?",
+     "valg": [
+      "Nord skal passe, næste gang det er Nords tur, og § 16C, § 26B og § 72C kan komme på tale.",
+      "Nord har ingen begrænsninger.",
+      "Nord skal passe resten af meldeforløbet."
+     ],
+     "rigtig": 0,
+     "par": "§ 31A2b",
+     "forklaring": "Når MTH melder lovligt, kan den fejlende melde frit. Er meldingen ikke tilsvarende (§ 23A), skal makkeren passe, næste gang det er hans tur (§ 31A2b)."
+    }
+   ]
+  },
+  {
+   "id": "meld-32-1",
+   "par": "§ 32A1",
+   "titel": "Dobling uden for tur, og MTH passer",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "N",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "N",
+     "bud": "1♥"
+    },
+    {
+     "s": "S",
+     "bud": "X",
+     "fejl": "Dobling uden for tur"
+    }
+   ],
+   "iTur": "Ø",
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Nord åbner 1♥, og Syd melder dobling, før Øst har meldt. Vest, der er Syds MTV, accepterer ikke doblingen. Øst melder pas. Hvad skal Syd gøre?",
+     "valg": [
+      "Syd skal gentage doblingen, og der sker ingen yderligere berigtigelse.",
+      "Syd skal passe resten af meldeforløbet.",
+      "Doblingen annulleres, og Syd må vælge en hvilken som helst melding."
+     ],
+     "rigtig": 0,
+     "par": "§ 32A1",
+     "forklaring": "Melder MTH pas efter en dobling uden for tur, skal den fejlende gentage doblingen, og der sker ingen berigtigelse, medmindre doblingen er utilladelig (§ 32A1)."
+    }
+   ]
+  },
+  {
+   "id": "meld-32-2",
+   "par": "§ 32A2b",
+   "titel": "Dobling uden for tur, og MTH melder",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "N",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "N",
+     "bud": "1♥"
+    },
+    {
+     "s": "S",
+     "bud": "X",
+     "fejl": "Dobling uden for tur"
+    },
+    {
+     "s": "Ø",
+     "bud": "1♠"
+    }
+   ],
+   "iTur": "S",
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Nord åbner 1♥, og Syd doblede uden for tur. Vest accepterer ikke doblingen. Øst melder 1♠, og Syd melder nu 2♣, som ikke er en tilsvarende melding til doblingen. Hvad gælder for Nord?",
+     "valg": [
+      "Nord skal passe, næste gang det er Nords tur.",
+      "Nord har ingen begrænsninger.",
+      "Nord skal passe resten af meldeforløbet."
+     ],
+     "rigtig": 0,
+     "par": "§ 32A2b",
+     "forklaring": "Melder MTH lovligt efter en dobling uden for tur, kan den fejlende melde frit. Er meldingen ikke tilsvarende, skal makkeren passe, næste gang det er hans tur (§ 32A2b)."
+    }
+   ]
+  },
+  {
+   "id": "meld-41c-1",
+   "par": "§ 41C",
+   "titel": "Hvad er kontrakten?",
+   "type": "A",
+   "perspektiv": "V",
+   "giver": "S",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "1♠"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "4♠"
+    },
+    {
+     "s": "Ø",
+     "bud": "X"
+    },
+    {
+     "s": "S",
+     "bud": "Pas"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Du sidder Vest og har spillet et kort til første stik. I stik 3 er du i tur, men har glemt, om kontrakten blev doblet. Det er for sent at få meldeforløbet gentaget. Hvad har du ret til at få oplyst?",
+     "valg": [
+      "Hele meldeforløbet, som en modstander gentager.",
+      "Kontrakten og om den er doblet eller redoblet, men ikke af hvem.",
+      "Ingenting. Du må ikke spørge efter første stik."
+     ],
+     "rigtig": 1,
+     "par": "§ 41C",
+     "forklaring": "Retten til at få meldeforløbet gentaget ophører, når spilleren spiller et kort (§ 41B). Er det for sent, har spilfører og begge modspillere, når de selv er i tur, ret til at få oplyst, hvad kontrakten er, og om, men ikke af hvem, den er doblet eller redoblet (§ 41C)."
+    }
+   ]
+  },
+  {
+   "id": "meld-20b-1",
+   "par": "§ 20B og § 20D",
+   "titel": "Må jeg få gentaget meldeforløbet?",
+   "type": "B",
+   "perspektiv": "S",
+   "giver": "N",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "N",
+     "bud": "1♦"
+    },
+    {
+     "s": "Ø",
+     "bud": "1♠"
+    }
+   ],
+   "iTur": "S",
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Du sidder Syd og er i tur. Du er i tvivl om, hvad Øst meldte, og beder om kun at få Østs melding gentaget. Må du det?",
+     "valg": [
+      "Ja, en enkelt melding må gerne gentages.",
+      "Nej. Du har ret til at få alle tidligere meldinger gentaget, men du må ikke bede om en del af dem og ikke standse gentagelsen, før den er færdig.",
+      "Nej. Du har ingen ret til gentagelse under meldeperioden."
+     ],
+     "rigtig": 1,
+     "par": "§ 20B",
+     "forklaring": "Under meldeperioden har en spiller ret til at få alle tidligere meldinger gentaget, når det er spillerens tur. Spilleren må ikke bede om en delvis gentagelse og må ikke standse gentagelsen, før den er færdig (§ 20B)."
+    },
+    {
+     "navn": "Hvem gentager?",
+     "sp": "Nord tilbyder at gentage meldingerne for dig. Må han det?",
+     "valg": [
+      "Ja, det er hurtigst, når makkeren gør det.",
+      "Nej. En anmodning om gentagelse må kun besvares af en modstander.",
+      "Ja, hvis Vest er enig."
+     ],
+     "rigtig": 1,
+     "par": "§ 20D",
+     "forklaring": "En anmodning om gentagelse af meldinger må kun besvares af en modstander (§ 20D)."
+    }
+   ]
+  }
+ ]
+}

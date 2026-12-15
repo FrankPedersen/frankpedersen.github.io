@@ -54,9 +54,24 @@ def dansk_html(html):
     return re.sub(r'\sdata-en(?:-[a-z]+)?="[^"]*"', ' ', html)
 
 
+def alle_strenge(o):
+    """Alle strenge i en JSON-struktur, én pr. linje."""
+    if isinstance(o, dict):
+        return '\n'.join(alle_strenge(v) for k, v in o.items() if k != 'id')
+    if isinstance(o, list):
+        return '\n'.join(alle_strenge(v) for v in o)
+    return o if isinstance(o, str) else ''
+
+
 def dansk_tekst():
     """(navn, tekst) for al dansk tekst på siden."""
     ud = [(sti, dansk_html((ROD / sti).read_text(encoding='utf-8'))) for sti in ('index.html', 'om-mig/index.html', 'scoring/index.html')]
+    # Bridgelove-træneren (flyttet hertil fra Konventionstræneren, SPEC-bridgelove-flyt.md): siden, scriptet og dataene
+    ud.append(('bridgelove/index.html', dansk_html((ROD / 'bridgelove' / 'index.html').read_text(encoding='utf-8'))))
+    ud.append(('bridgelove/app.js', (ROD / 'bridgelove' / 'app.js').read_text(encoding='utf-8')))
+    for fil in sorted((ROD / 'bridgelove' / 'data').glob('*.json')):
+        if fil.name != 'lovregister.json':
+            ud.append((f'bridgelove/data/{fil.name}', alle_strenge(json.loads(fil.read_text(encoding='utf-8')))))
     # Scoring i bridge: kilden er Franks markdown (SPEC-scoring.md); kun den danske fil, ikke Scoring_i_bridge.en.md
     ud.append(('scoring/Scoring_i_bridge.md', (ROD / 'scoring' / 'Scoring_i_bridge.md').read_text(encoding='utf-8')))
     # Opslagene, indekset og den strukturerede data bygges fra markdown, som tjekkes for sig nedenfor.

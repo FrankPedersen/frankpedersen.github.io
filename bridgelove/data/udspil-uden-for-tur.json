@@ -1,0 +1,386 @@
+{
+ "emneId": "udspil-uden-for-tur",
+ "titel": "Udspil uden for tur",
+ "beskrivelse": "Åbningsudspil uden for tur (§ 54), spilførers udspil (§ 55) og modspillerens udspil (§ 56–57).",
+ "scenarier": [
+  {
+   "id": "udspil-54-1",
+   "par": "§ 54A, § 54B og § 54D",
+   "titel": "Åbningsudspil uden for tur: spilførers valg",
+   "type": "A",
+   "perspektiv": "S",
+   "giver": "S",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "1NT"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "3NT"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "Pas"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Du sidder Syd og er spilfører i 3NT, så Vest skal spille ud. Men Øst lægger ♠K åbent på bordet som åbningsudspil, og du har ikke set bordet. Hvilke muligheder har du?",
+     "valg": [
+      "Du skal acceptere ♠K, fordi kortet er lagt på bordet.",
+      "Du kan lægge din egen hånd ned, så Nord bliver spilfører, eller acceptere udspillet, så Nord lægger bordet ned, eller afvise det, så ♠K bliver et stort strafkort.",
+      "Øst tager ♠K op uden straf, og Vest spiller ud som normalt."
+     ],
+     "rigtig": 1,
+     "par": "§ 54A, § 54B og § 54D",
+     "forklaring": "Efter et åbent åbningsudspil uden for tur har spilfører tre muligheder: at lægge sin hånd ned, så makkeren bliver spilfører (§ 54A), at acceptere udspillet, så bordet lægges ned (§ 54B), eller at afvise det, så kortet bliver et stort strafkort (§ 54D og § 50D)."
+    }
+   ],
+   "midt": [
+    {
+     "kort": "♠K",
+     "fra": "Ø",
+     "tekst": "Åbent udspil (Øst)"
+    }
+   ],
+   "noter": {
+    "Ø": "Var ikke i tur"
+   }
+  },
+  {
+   "id": "udspil-54-2",
+   "par": "§ 54C",
+   "titel": "Spilfører har set bordet",
+   "type": "C",
+   "perspektiv": "TL",
+   "giver": "N",
+   "zone": "NS",
+   "mel": [
+    {
+     "s": "N",
+     "bud": "1♥"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "4♥"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Nord har åbnet 1♥, og Syd har hævet til 4♥. Vest lægger ♦4 åbent som åbningsudspil, men det var Østs tur. Syd når at lægge sine kort ned, før nogen reagerer. Hvem bliver spilfører? Svaret gives ved at klikke på spilleren ved bordet.",
+     "klik": "N",
+     "par": "§ 54C",
+     "forklaring": "Nord er spilfører, fordi Nord var den første i makkerskabet, der meldte hjerter. Har spilfører kunnet se et eller flere af bordets kort, skal udspillet accepteres, og den formodede spilfører bliver spilfører (§ 54C). Syd er bordet."
+    }
+   ],
+   "midt": [
+    {
+     "kort": "♦4",
+     "fra": "V",
+     "tekst": "Udspil uden for tur (Vest)"
+    }
+   ],
+   "noter": {
+    "Ø": "Var i tur",
+    "S": "Har lagt sine kort ned"
+   }
+  },
+  {
+   "id": "udspil-54-3",
+   "par": "§ 41A (DBf-fodnote)",
+   "titel": "Fordækt åbningsudspil uden for tur",
+   "type": "A",
+   "perspektiv": "S",
+   "giver": "Ø",
+   "zone": "Alle",
+   "mel": [
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "1♠"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "2♠"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "Pas"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Du sidder Syd som spilfører i 2♠, så Vest skal spille ud. Øst lægger et kort fordækt på bordet og opdager fejlen, inden kortet vendes. Hvad gælder i DBf-turneringer?",
+     "valg": [
+      "Kortet bliver et stort strafkort, så snart det løftes.",
+      "Et fordækt åbningsudspil uden for tur kan tages tilbage uden at tilkalde turneringslederen og uden yderligere berigtigelse.",
+      "Syd bestemmer, om kortet skal vendes."
+     ],
+     "rigtig": 1,
+     "par": "§ 41A (DBf-fodnote)",
+     "forklaring": "Ifølge fodnoten til § 41A kan et fordækt åbningsudspil uden for tur tages tilbage uden tilkaldelse af turneringslederen og uden yderligere berigtigelse efter de gældende DBf-bestemmelser."
+    }
+   ],
+   "midt": [
+    {
+     "kort": "",
+     "ryg": true,
+     "fra": "Ø",
+     "tekst": "Fordækt kort (Øst)"
+    }
+   ]
+  },
+  {
+   "id": "udspil-55-1",
+   "par": "§ 55A og § 55B2",
+   "titel": "Spilfører spiller fra bordet i stedet for hånden",
+   "type": "A",
+   "perspektiv": "V",
+   "giver": "S",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "4♠"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Du sidder Vest. Syd vandt stik 4 på sin egen hånd, men spiller nu ♣E ud fra bordet. Hvilke muligheder har du og Øst?",
+     "valg": [
+      "♣E bliver et stort strafkort for bordet.",
+      "I kan acceptere udspillet eller kræve det taget tilbage. Kræver I det, spiller Syd et hvilket som helst lovligt kort fra sin egen hånd.",
+      "I kan kræve, at Syd spiller klør fra sin egen hånd."
+     ],
+     "rigtig": 1,
+     "par": "§ 55A og § 55B2",
+     "forklaring": "Ved spilførers udspil fra den forkerte hånd kan en modspiller acceptere udspillet eller kræve det taget tilbage (§ 55A). Er de uenige, gælder valget fra modspilleren til venstre for den hånd, der spillede ud. Efter et krav spiller spilfører et hvilket som helst lovligt kort fra den rigtige hånd (§ 55B2). Spilførers kort bliver aldrig strafkort (§ 48A)."
+    }
+   ],
+   "midt": [
+    {
+     "kort": "♣E",
+     "fra": "N",
+     "tekst": "Spillet fra bordet (Nord)"
+    }
+   ]
+  },
+  {
+   "id": "udspil-55-2",
+   "par": "§ 55A",
+   "titel": "Uenighed mellem modspillerne",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "ØV",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "3NT"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Bordet vandt forrige stik, men Syd spiller ♥D ud fra hånden. Vest, som sidder til venstre for Syd, vil gerne acceptere ♥D, mens Øst kræver det taget tilbage. Hvem bestemmer?",
+     "valg": [
+      "Den modspiller, der først sagde sin mening.",
+      "Vest, fordi han sidder til venstre for den hånd, der spillede ud uden for tur.",
+      "Du trækker lod."
+     ],
+     "rigtig": 1,
+     "par": "§ 55A",
+     "forklaring": "Vil den ene modspiller acceptere udspillet og den anden kræve det taget tilbage, gælder det valg, som modspilleren til venstre for det uregelmæssige udspil har truffet (§ 55A)."
+    }
+   ],
+   "midt": [
+    {
+     "kort": "♥D",
+     "fra": "S",
+     "tekst": "Spillet fra hånden (Syd)"
+    }
+   ]
+  },
+  {
+   "id": "udspil-56-1",
+   "par": "§ 56A og § 56B",
+   "titel": "Modspiller spiller ud uden for tur midt i spillet",
+   "type": "A",
+   "perspektiv": "S",
+   "giver": "S",
+   "zone": "Alle",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "4♥"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Du sidder Syd. Du vandt stik 5 på hånden og skal spille ud til stik 6, men Øst lægger ♦K ud. Hvilke muligheder har du?",
+     "valg": [
+      "Du kan acceptere ♦K som udspil til stik 6 eller kræve ♦K taget tilbage som et stort strafkort.",
+      "Du kan kræve, at Øst beholder ♦K på hånden uden straf.",
+      "Du kan spille ud fra bordet i stedet."
+     ],
+     "rigtig": 0,
+     "par": "§ 56A og § 56B",
+     "forklaring": "Spilfører kan acceptere modspillerens udspil uden for tur (§ 53) eller kræve, at modspilleren tager kortet tilbage. Det tilbagetagne kort bliver et stort strafkort (§ 56B og § 50D)."
+    }
+   ],
+   "midt": [
+    {
+     "kort": "♦K",
+     "fra": "Ø",
+     "tekst": "Udspil uden for tur (Øst)"
+    }
+   ]
+  },
+  {
+   "id": "udspil-57-1",
+   "par": "§ 57A",
+   "titel": "Modspiller spiller, før makker har spillet",
+   "type": "A",
+   "perspektiv": "S",
+   "giver": "S",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "4♠"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Du sidder Syd og spiller ♦3 fra din hånd. Øst lægger ♦B, før Vest har spillet til stikket. Hvad kan du gøre?",
+     "valg": [
+      "Intet. ♦B bliver blot i stikket.",
+      "♦B bliver et stort strafkort. Du vælger mellem at kræve, at Vest spiller sit højeste eller laveste kort i farven, og at kræve eller forbyde, at Vest spiller et kort i en anden farve, som du vælger.",
+      "Øst må tage ♦B tilbage uden straf."
+     ],
+     "rigtig": 1,
+     "par": "§ 57A",
+     "forklaring": "Spiller en modspiller til, før makkeren har spillet til stikket, bliver kortet et stort strafkort, og spilfører vælger mellem fire muligheder (§ 57A1–4).",
+     "midt": [
+      {
+       "kort": "♦3",
+       "fra": "S",
+       "tekst": "Spillet (Syd)"
+      },
+      {
+       "kort": "♦B",
+       "fra": "Ø",
+       "tekst": "Spillet før Vest (Øst)"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "emner": [
+  {
+   "id": "meldeforloeb",
+   "titel": "Fejl i meldeforløbet",
+   "beskrivelse": "Ændring af melding (§ 25), utilstrækkeligt bud (§ 27) og meldinger uden for tur (§ 29–32).",
+   "antal": 13,
+   "fil": "meldeforloeb.json"
+  },
+  {
+   "id": "taenkepauser-ui",
+   "titel": "Tænkepauser og ubeføjede oplysninger",
+   "beskrivelse": "Tøven og andre ubeføjede oplysninger (§ 16), tempo og vildledning (§ 73) og forkert forklaring (§ 75B).",
+   "antal": 9,
+   "fil": "taenkepauser-ui.json"
+  },
+  {
+   "id": "udspil-uden-for-tur",
+   "titel": "Udspil uden for tur",
+   "beskrivelse": "Åbningsudspil uden for tur (§ 54), spilførers udspil (§ 55) og modspillerens udspil (§ 56–57).",
+   "antal": 7,
+   "fil": "udspil-uden-for-tur.json"
+  },
+  {
+   "id": "strafkort",
+   "titel": "Strafkort",
+   "beskrivelse": "Stort og lille strafkort (§ 48–52).",
+   "antal": 8,
+   "fil": "strafkort.json"
+  },
+  {
+   "id": "kuloersvigt",
+   "titel": "Kulørsvigt",
+   "beskrivelse": "Rettet og etableret kulørsvigt (§ 61–64).",
+   "antal": 9,
+   "fil": "kuloersvigt.json"
+  },
+  {
+   "id": "krav-og-etik",
+   "titel": "Krav på stik og bordets rettigheder",
+   "beskrivelse": "Krav og afkald (§ 68–71), bordets rettigheder (§ 42–45F, § 66) og systemkort (§ 20G, § 40B).",
+   "antal": 12,
+   "fil": "krav-og-etik.json"
+  },
+  {
+   "id": "dbf-procedurer",
+   "titel": "DBf-procedurer ved bordet",
+   "beskrivelse": "Reglerne om stop, obligatoriske pauser, alert, forklaring af makkeraftaler og systemkort efter DBf's spillerhåndbog.",
+   "antal": 9,
+   "fil": "dbf-procedurer.json"
+  },
+  {
+   "id": "sager",
+   "titel": "Sager med flere fejl",
+   "beskrivelse": "Kombinerede sager, hvor flere uregelmæssigheder hænger sammen, og hvor hvert trin rammer en ny paragraf.",
+   "antal": 3,
+   "fil": "sager.json"
+  }
+ ]
+}

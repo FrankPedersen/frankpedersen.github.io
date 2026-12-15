@@ -1,0 +1,397 @@
+{
+ "emneId": "dbf-procedurer",
+ "titel": "DBf-procedurer ved bordet",
+ "beskrivelse": "Reglerne om stop, obligatoriske pauser, alert, forklaring af makkeraftaler og systemkort efter DBf's spillerhåndbog.",
+ "scenarier": [
+  {
+   "id": "dbf-123-1",
+   "par": "DBf § 123C1b og § 16B",
+   "titel": "Springmelding uden stopskilt",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "1♠"
+    },
+    {
+     "s": "V",
+     "bud": "3♥",
+     "info": "Uden stopskilt"
+    },
+    {
+     "s": "N",
+     "bud": "Pas",
+     "boble": "Pas efter ca. 2 sek."
+    },
+    {
+     "s": "Ø",
+     "bud": "4♥"
+    }
+   ],
+   "iTur": "S",
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Vest meldte springmeldingen 3♥ uden at vise stopskiltet, og Nord passede efter cirka 2 sekunder. Syd doblede senere Østs 4♥. Øst-Vest mener efter spillet, at Syds dobling byggede på Nords hurtige pas. Hvad gælder?",
+     "valg": [
+      "Intet. Den obligatoriske pause gælder kun, når stopskiltet er vist.",
+      "Nords usædvanligt korte pause kan give Syd en ubeføjet oplysning (§ 16B). Justerer turneringslederen scoren, bør han desuden give Vest en straf for den forkerte brug af stop.",
+      "Vests 3♥ annulleres, fordi stopskiltet manglede."
+     ],
+     "rigtig": 1,
+     "par": "DBf § 123C1b og § 16B",
+     "forklaring": "Bruger en spiller ikke stop ved en springmelding, bør modstanderen i tur alligevel holde den obligatoriske pause. Er pausen påfaldende kortere end 10 sekunder, kan § 16B komme på tale for makkeren. Fører det til justeret score, bør turneringslederen desuden idømme en straf for den forkerte brug af stop (DBf § 123C1b)."
+    }
+   ]
+  },
+  {
+   "id": "dbf-123-2",
+   "par": "DBf § 123C2",
+   "titel": "Stopskiltet vises ved en fejltagelse",
+   "type": "A",
+   "perspektiv": "N",
+   "giver": "V",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "V",
+     "bud": "1♦"
+    }
+   ],
+   "iTur": "N",
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Du sidder Nord og har et par ekstra sekunder at tænke på. Du kommer til at vise stopskiltet, men din melding er 1♠, som ikke er en springmelding. Er du nu forpligtet til at springe?",
+     "valg": [
+      "Ja. Når stopskiltet er vist, skal meldingen være en springmelding.",
+      "Nej. Du er ikke forpligtet til at springe, men § 16B kan komme på tale.",
+      "Nej, og stopskiltet har ingen følger overhovedet."
+     ],
+     "rigtig": 1,
+     "par": "DBf § 123C2",
+     "forklaring": "En spiller, der bruger stop ved en fejltagelse, er ikke forpligtet til at afgive en springmelding, men anvendelse af § 16B kan komme på tale (DBf § 123C2)."
+    }
+   ],
+   "noter": {
+    "N": "Har vist stopskiltet"
+   }
+  },
+  {
+   "id": "dbf-123-3",
+   "par": "DBf § 123C3",
+   "titel": "Stopskilt vist uden for tur",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "N",
+   "zone": "NS",
+   "mel": [
+    {
+     "s": "N",
+     "bud": "1♣"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": "S",
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Det er Syds tur, men Vest viser stopskiltet. Er det en melding uden for tur?",
+     "valg": [
+      "Ja, det behandles som en pas uden for tur.",
+      "Ja, Vest skal passe resten af meldeforløbet.",
+      "Nej. Vest tager stopskiltet tilbage uden yderligere berigtigelse, men § 16B kan komme på tale."
+     ],
+     "rigtig": 2,
+     "par": "DBf § 123C3",
+     "forklaring": "Hvis en spiller, der ikke er i tur, bruger stop, regnes det ikke som melding uden for tur. Spilleren tager stopskiltet tilbage uden yderligere berigtigelse, men § 16B kan komme på tale (DBf § 123C3)."
+    }
+   ],
+   "noter": {
+    "V": "Viser stopskilt uden for tur"
+   }
+  },
+  {
+   "id": "dbf-122-1",
+   "par": "DBf § 122B",
+   "titel": "Den obligatoriske pause efter en åbning på 2-trinnet",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "2♥",
+     "info": "Med stopskilt"
+    },
+    {
+     "s": "V",
+     "bud": "Pas",
+     "boble": "Pause ca. 10 sek."
+    }
+   ],
+   "iTur": "N",
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Syd åbner 2♥ med stopskilt, og Vest passer efter cirka 10 sekunder. Nord-Syd mener, at Vest har givet Øst en ubeføjet oplysning. Hvad gælder?",
+     "valg": [
+      "Pausen er en ubeføjet oplysning, fordi Vest har tøvet.",
+      "Pausen på cirka 10 sekunder er obligatorisk efter en åbning på 2-trinnet og giver ingen ubeføjet oplysning. § 16B kommer først på tale ved en ekstra tænkepause eller en påfaldende kortere pause.",
+      "Vest skulle have meldt med det samme."
+     ],
+     "rigtig": 1,
+     "par": "DBf § 122B",
+     "forklaring": "Efter en åbning på 2-trinnet eller en springmelding må modstanderen i tur ikke melde, før der er gået cirka 10 sekunder (DBf § 122B1). Først hvis modstanderen melder før tid eller tager en ekstra tænkepause, kan § 16B komme på tale (DBf § 122B2)."
+    }
+   ]
+  },
+  {
+   "id": "dbf-132-1",
+   "par": "DBf § 132A4 og DBf § 132C1",
+   "titel": "En alert, som en modstander ikke har opfattet",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "ØV",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "1♣",
+     "alert": true
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "1♥"
+    },
+    {
+     "s": "Ø",
+     "bud": "1♠"
+    }
+   ],
+   "iTur": "S",
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Efter Syds 1♣-åbning banker Nord let i bordet, men Vest hører det ikke og passer. Efter spillet siger Vest, at han ikke vidste, at 1♣ var kunstig. Hvad gælder?",
+     "valg": [
+      "Vest har selv ansvaret for at lytte efter alerter, så scoren står.",
+      "Alerten blev givet, så der er ingen overtrædelse.",
+      "En alert, som en modstander ikke har opfattet, svarer til en forkert forklaring. Nord har ansvaret for, at begge modstandere opfatter alerten, og turneringslederen justerer scoren, hvis Vest er skadet."
+     ],
+     "rigtig": 2,
+     "par": "DBf § 132A4 og DBf § 132C1",
+     "forklaring": "Den spiller, der alerter, har ansvaret for, at begge modstandere faktisk opfatter alerten (DBf § 132A4). En alert, som en modstander ikke har opfattet, svarer til en forkert forklaring og behandles efter blandt andet § 21 og § 40 (DBf § 132C1)."
+    }
+   ]
+  },
+  {
+   "id": "dbf-132-2",
+   "par": "DBf § 132C3",
+   "titel": "Modstanderen melder, før alerten kan nå frem",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "2♦"
+    },
+    {
+     "s": "V",
+     "bud": "3♣",
+     "boble": "Melder med det samme"
+    }
+   ],
+   "iTur": "N",
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Syds 2♦ er alertpligtig. Vest melder 3♣ straks, så Nord ikke når at alerte. Efter spillet mener Vest at være misinformeret, fordi 2♦ ikke blev alertet. Hvad gør turneringslederen?",
+     "valg": [
+      "Han justerer scoren, fordi en manglende alert altid er en forkert forklaring.",
+      "Han vurderer, om Vest meldte så hurtigt, at Nord ikke med rimelighed kunne nå at alerte. Er det tilfældet, er der ikke begået noget lovbrud, og § 21B1a kommer ikke på tale.",
+      "Han annullerer Vests 3♣."
+     ],
+     "rigtig": 1,
+     "par": "DBf § 132C3",
+     "forklaring": "Afgør turneringslederen, at en spiller har meldt så hurtigt, at modstanderen ikke med rimelighed kunne nå at alerte den foregående melding (DBf § 132A2), har modstanderen ikke begået et lovbrud, og § 21B1a kommer ikke på tale (DBf § 132C3)."
+    }
+   ]
+  },
+  {
+   "id": "dbf-134a-1",
+   "par": "DBf § 134A",
+   "titel": "Åbenlyst forkert forklaring",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "N",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "N",
+     "bud": "1NT"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "3NT"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Syd forklarede Nords 1NT som 8–10 hp. Det er åbenlyst forkert for en rutineret spiller. Vest, der er rutineret, spurgte ikke videre og forsvarede ud fra forklaringen. Han beder om justering. Hvad gælder?",
+     "valg": [
+      "Vest får altid justeret scoren, når forklaringen var forkert.",
+      "Vest har ikke ret til berigtigelse, men Nord-Syd kan alligevel straffes for den forkerte forklaring.",
+      "Hverken berigtigelse eller straf kan komme på tale."
+     ],
+     "rigtig": 1,
+     "par": "DBf § 134A",
+     "forklaring": "En rutineret spiller har ikke ret til berigtigelse, hvis spilleren drager slutninger på basis af en forklaring, som spilleren bør indse er forkert, og ikke har søgt yderligere oplysninger. Den fejlende side kan dog straffes, selv om modstanderen har mistet retten til berigtigelse (DBf § 134A)."
+    }
+   ]
+  },
+  {
+   "id": "dbf-134b-1",
+   "par": "DBf § 134B",
+   "titel": "Spilleren har glemt aftalen",
+   "type": "B",
+   "perspektiv": "Ø",
+   "giver": "N",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "N",
+     "bud": "1♠"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "2NT",
+     "alert": true
+    },
+    {
+     "s": "V",
+     "bud": "3♦"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": "Ø",
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Du sidder Øst. Syd har meldt 2NT med alert, og du spørger Nord om betydningen. Nord svarer: »Det har jeg faktisk glemt.« Hvad gør du?",
+     "valg": [
+      "Du beder Nord se i parrets systemkort.",
+      "Du kalder turneringslederen. Med dennes tilladelse kan Nord forlade bordet, hvorefter Syd redegør for aftalen.",
+      "Du spørger Syd direkte uden at kalde turneringslederen."
+     ],
+     "rigtig": 1,
+     "par": "DBf § 134B1",
+     "forklaring": "Giver en spiller udtryk for at have glemt parrets aftale, bør turneringslederen tillade, at spilleren forlader bordet, hvorefter makkeren redegør for aftalen. Spillerne må ikke benytte fremgangsmåden uden først at kalde turneringslederen og få tilladelse (DBf § 134B1). Den bruges ikke ved skærme (DBf § 124F)."
+    },
+    {
+     "navn": "Hvis svaret var et andet",
+     "sp": "Antag i stedet, at Nord havde svaret: »Det har vi ingen aftale om.« Må du eller turneringslederen få Syd til at forklare meldingen?",
+     "valg": [
+      "Ja, Syd forklarer, hvad han mente.",
+      "Ja, hvis turneringslederen tillader det.",
+      "Nej. Har en spiller givet en forklaring, herunder at der ikke er nogen aftale, eller at aftalen er uklar, må modstanderne ikke søge afklaring hos makkeren, og turneringslederen må heller ikke tillade det."
+     ],
+     "rigtig": 2,
+     "par": "DBf § 134B2",
+     "forklaring": "Når en spiller har forklaret, at der ikke er nogen aftale, eller at aftalen er uklar, må modstanderne ikke søge afklaring hos makkeren, og turneringslederen må ikke tillade det (DBf § 134B2)."
+    }
+   ]
+  },
+  {
+   "id": "dbf-111-1",
+   "par": "DBf § 111A3",
+   "titel": "Uvedkommende systemkort på bordet",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "N",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "N",
+     "bud": "1NT"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "2♣"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "2♦"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": "S",
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Ved rundens start lå et systemkort fra det forrige par stadig på bordet. Vest læste kortet, tog det for Nord-Syds kort og passede ud fra det. Det viser sig, at Nord-Syd spiller en anden aftale. Hvem regnes normalt som ansvarlig for fejlen?",
+     "valg": [
+      "Vest, fordi han selv skulle have spurgt.",
+      "Ingen, fordi systemkortet ikke var parrets eget.",
+      "Modstanderne, her Nord-Syd. Ved rundens start bør alle fire sikre sig, at der ikke ligger uvedkommende systemkort ved bordet."
+     ],
+     "rigtig": 2,
+     "par": "DBf § 111A3",
+     "forklaring": "Ved rundens start bør alle fire spillere sikre sig, at der ikke ligger uvedkommende systemkort ved bordet. Ligger der alligevel et, og en spiller bliver misinformeret, regnes modstanderne normalt som ansvarlige for fejlen (DBf § 111A3)."
+    }
+   ],
+   "noter": {
+    "V": "Læste et fremmed systemkort"
+   }
+  }
+ ]
+}

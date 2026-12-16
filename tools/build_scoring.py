@@ -27,6 +27,13 @@ KILDE_EN = ROD / 'scoring' / 'Scoring_i_bridge.en.md'
 SIDE = ROD / 'scoring' / 'index.html'
 
 
+def med_csp(side, sti):
+    """Content-Security-Policy og referrer som meta-tags (docs/specs/SPEC-sikkerhed-csp.md), samme regler som tools/csp.mjs."""
+    import subprocess
+    r = subprocess.run(['node', str(ROD / 'tools' / 'csp.mjs'), '--stdin', sti], input=side, check=True, capture_output=True, text=True, encoding='utf-8')
+    return r.stdout
+
+
 class ScoringFejl(Exception):
     pass
 
@@ -318,6 +325,7 @@ def main(args):
     except ScoringFejl as fejl:
         print(f'Fejl i kilden: {fejl}', file=sys.stderr)
         return 1
+    side = med_csp(side, 'scoring/index.html')
     if ud == '-':
         sys.stdout.buffer.write(side.encode('utf-8'))
     else:

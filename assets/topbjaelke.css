@@ -11,7 +11,7 @@
 #topbjaelke *, #topbjaelke *::before, #topbjaelke *::after, #tb-menu *, #tb-menu *::before, #tb-menu *::after, #tb-menu{ box-sizing:border-box; }
 #topbjaelke [hidden], #tb-menu[hidden], .tb-bag[hidden]{ display:none !important; }
 
-#topbjaelke .tb-bar{ display:flex; align-items:center; justify-content:space-between; gap:8px 20px; width:100%; margin:0; padding:8px 20px; }
+#topbjaelke .tb-bar{ display:flex; align-items:center; justify-content:space-between; gap:8px 20px; width:100%; margin:0; padding:8px max(20px, env(safe-area-inset-right)) 8px max(20px, env(safe-area-inset-left)); }
 /* Brødkrummen: <nav class="tb-venstre"><ol class="tb-krumme">. Logoet, forælderen og den aktuelle side er hver et led. */
 #topbjaelke .tb-venstre{ display:flex; align-items:center; flex:1 1 auto; min-width:0; }
 #topbjaelke .tb-krumme{ display:flex; align-items:center; flex:1 1 auto; min-width:0; margin:0; padding:0; list-style:none; }

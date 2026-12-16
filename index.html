@@ -65,6 +65,10 @@ h2,h3,p,ul,figure{ margin:0; }
 .hero #topbjaelke .tb-bar{ padding:0; }
 .hero #topbjaelke .tb-brand{ gap:12px; }
 .hero #topbjaelke .tb-logo{ width:40px; height:40px; border-radius:10px; font-size:14px; }
+/* Logo-animation (opgave T, Franks valg 16. dec. 2026): logoet vendes ind som et kort, én gang ved indlæsning, 1 s, kun her på
+   forsiden. Ren CSS (transform og opacity, ingen layoutforskydning); uden animation står logoet fuldt synligt. */
+@keyframes logo-vend{ 0%{ transform:perspective(200px) rotateY(90deg); opacity:0; } 60%{ transform:perspective(200px) rotateY(-12deg); opacity:1; } 100%{ transform:none; opacity:1; } }
+.hero #topbjaelke .tb-logo{ animation:logo-vend 1s cubic-bezier(.2,.8,.2,1) 1; }
 .hero #topbjaelke .tb-navn{ font-size:20px; }
 .brand{ display:inline-flex; align-items:center; gap:12px; color:#fff; text-decoration:none; font:800 20px/1 var(--display); letter-spacing:-.01em; }
 .logo{ display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:10px; background:var(--primary); color:var(--ink); font:800 14px/1 var(--display); letter-spacing:-.02em; }
@@ -267,7 +271,7 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
 @media (max-width:599px){
   .hero #topbjaelke .tb-navn{ position:static; width:auto; height:auto; margin:0; overflow:visible; clip:auto; clip-path:none; }
 }
-@media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } .card, .tal > a{ transition:none; } .card:hover, .tal > a:hover{ transform:none; } }
+@media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } .hero #topbjaelke .tb-logo{ animation:none; } .card, .tal > a{ transition:none; } .card:hover, .tal > a:hover{ transform:none; } }
 </style>
 </head>
 <body>

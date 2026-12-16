@@ -3814,12 +3814,14 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 ### Psykisk melding
 **ID:** `psykisk-melding`
 **Engelsk:** Psychic call
-**Alternative termer:** Psych
+**Alternative termer:** Psych, Bluff, Bluffmelding
 **Niveau:** øvet
 **Kategori:** Love, etik og procedure
 **Kort definition:** En lovlig, bevidst og væsentligt afvigende melding i forhold til håndens honnørstyrke eller farvelængde.
 
-**Forklaring:** En lovlig, bevidst og væsentligt afvigende melding i forhold til håndens honnørstyrke eller farvelængde. Gentagne eller aftalte psykiske meldinger kan være reguleret.
+**Forklaring:** Dansk Bridgeforbund bruger ordet bluffmelding om en bevidst, markant vildledende melding af honnørstyrke eller farvelængde. Meldingen er lovlig, når makker ikke ved mere om den end modstanderne (§ 40A3 og § 40C1). Kommer den igen og igen i samme slags situation, bliver den en underforstået makkeraftale, som skal oplyses og alerteres. Selve bluffen alerteres ikke. På systemkortet markerer hver spiller i rubrikken Bluff, om vedkommende bluffer aldrig, sjældent eller ofte. Siden Bluff: regler og god kutyme under Viden i Konventionstræneren gennemgår reglerne.
+
+**Relaterede begreber:** makkeraftale, systemkort
 
 ### Rettelsesfrist
 **ID:** `rettelsesfrist`

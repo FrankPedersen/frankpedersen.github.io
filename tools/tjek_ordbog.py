@@ -863,20 +863,20 @@ class Bygningen(unittest.TestCase):
 class Sidefoden(unittest.TestCase):
     def kolonne(self, sti):
         html = (ROD / sti).read_text(encoding='utf-8')
-        # Sidefoden står sidst; forsiden har også et afsnit, der hedder Opslag.
-        trænere = html.rfind('>Trænere</h2>')
-        opslag = html.rfind('>Opslag</h2>')
-        self.assertGreater(trænere, 0, sti)
-        self.assertGreater(opslag, trænere, f'{sti}: Opslag skal stå efter Trænere')
-        rest = html[opslag:html.find('</nav>', opslag)]
+        # Sidefoden har kolonner efter emne (SPEC-sidefod.md); kolonnen med Bridgeordbog hedder "Opslag og analyse"
+        # (id footer-opslag, på Om mig foot-opslag) og står sidst på siden.
+        opslag = max(html.rfind('id="footer-opslag"'), html.rfind('id="foot-opslag"'))
+        self.assertGreater(opslag, 0, sti)
+        slut = html.find('</nav>', opslag)
+        rest = html[opslag:slut]
         self.assertRegex(rest, r'<a href="/ordbog/"[^>]*>Bridgeordbog</a>', sti)
         self.assertRegex(rest, r'<a href="/fordelingstraeneren/#analyse"[^>]*>Analyse</a>', sti)
-        return html[html.rfind('<h2', 0, opslag):html.find('</nav>', opslag)]
+        return html[html.rfind('<h2', 0, opslag):slut]
 
     def test_forsiden_og_ordbogen_paa_dansk_og_engelsk(self):
         for sti in ('index.html', 'ordbog/index.html'):
             kolonne = self.kolonne(sti)
-            self.assertIn('data-en="Reference"', kolonne, sti)
+            self.assertIn('data-en="Reference and analysis"', kolonne, sti)
             self.assertIn('data-en="Bridge dictionary"', kolonne, sti)
 
     def test_om_mig(self):
@@ -885,7 +885,8 @@ class Sidefoden(unittest.TestCase):
 
 class Sitemap(unittest.TestCase):
     def test_ordbogen_staar_i_sitemap(self):
-        self.assertIn('<loc>https://www.kontraktbridge.dk/ordbog/</loc>', (ROD / 'sitemap.xml').read_text(encoding='utf-8'))
+        # sitemap.xml er en indeks; siderne står i sitemap-sider.xml (tools/byg_sitemap.py).
+        self.assertIn('<loc>https://www.kontraktbridge.dk/ordbog/</loc>', (ROD / 'sitemap-sider.xml').read_text(encoding='utf-8'))
 
 
 class Lovhenvisninger(unittest.TestCase):

@@ -35,7 +35,7 @@ if (!browser) {
 const UDGIVET = ['404.html', 'CNAME', 'apple-touch-icon.png', 'assets/icon-192.png', 'assets/icon-512.png', 'assets/icon-maskable-512.png',
   'assets/og-kontraktbridge.png', 'favicon-32.png', 'favicon.ico', 'site.webmanifest', 'assets/footer.js', 'assets/site.css', 'assets/subtle-gradient.css', 'assets/topbjaelke.css',
   'assets/topbjaelke.js', 'bridgelove/', 'favicon.svg', 'fonts/', 'index.html', 'llms.txt', 'om-mig/',
-  'ordbog/index.html', 'robots.txt', 'scoring/beregn.js', 'scoring/index.html', 'sitemap.xml', '.well-known/security.txt'];
+  'ordbog/index.html', 'robots.txt', 'scoring/beregn.js', 'scoring/index.html', 'sitemap.xml', 'sitemap-sider.xml', '.well-known/security.txt'];
 const påListen = (fil) => UDGIVET.some((u) => (u.endsWith('/') ? fil.startsWith(u) : fil === u));
 // Franks liste over det, _config.yml skal udelukke
 const UDELUKKET = ['CLAUDE.md', 'tools', 'docs', 'SPEC-*.md', '.claude', 'ordbog/*.md', 'scoring/*.md'];

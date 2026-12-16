@@ -19,6 +19,13 @@ import unicodedata
 ROD = pathlib.Path(__file__).resolve().parent.parent
 KILDE = ROD / 'ordbog' / 'Dansk_bridgeordbog.md'
 SIDE = ROD / 'ordbog' / 'index.html'
+
+
+def med_csp(side, sti):
+    """Content-Security-Policy og referrer som meta-tags (docs/specs/SPEC-sikkerhed-csp.md), samme regler som tools/csp.mjs."""
+    import subprocess
+    r = subprocess.run(['node', str(ROD / 'tools' / 'csp.mjs'), '--stdin', sti], input=side, check=True, capture_output=True, text=True, encoding='utf-8')
+    return r.stdout
 SCORING_TABEL = ROD / 'tools' / 'data' / 'ordbog-scoring.json'
 SCORING_SIDE = ROD / 'scoring' / 'index.html'
 
@@ -290,7 +297,7 @@ def byg(tekst, scoringslinks=None, scoringsside=None):
     if scoringsside is None:
         scoringsside = SCORING_SIDE.read_text(encoding='utf-8')
     scoring = scoring_for_opslag(scoringslinks, {o['id'] for o in ordbog['opslag']}, scoringsside)
-    return render(ordbog, scoring)
+    return med_csp(render(ordbog, scoring), 'ordbog/index.html')
 
 
 def main():

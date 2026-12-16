@@ -96,6 +96,11 @@ try {
   tjek(bred.tekst && bred.eksempel && bred.tekst.right <= bred.eksempel.left, 'Ved 1280 px: teksten og eksemplet står side om side', JSON.stringify(bred));
   tjek(bred.h1 === 'Bedre bridge på 5 minutter om dagen', 'Overskriften er den nye', bred.h1);
   tjek(bred.links && !bred.burger, 'Ved 1280 px: menuen står i båndet, uden ☰', JSON.stringify({ links: bred.links, burger: bred.burger }));
+  // Logo-animationen (opgave T): ingen animation ved reduceret bevægelse (emuleret ovenfor), og logoet er fuldt synligt.
+  const logo = await kør(`(() => { const e = document.querySelector('.hero #topbjaelke .tb-logo'); const s = getComputedStyle(e); return { anim: s.animationName, op: s.opacity, tekst: e.textContent.trim() }; })()`);
+  tjek(logo.anim === 'none' && logo.op === '1' && logo.tekst === '7NT', 'Logoet står stille og synligt ved reduceret bevægelse', JSON.stringify(logo));
+  const kilde = readFileSync(join(ROD, 'index.html'), 'utf8');
+  tjek(/@keyframes logo-vend/.test(kilde) && /prefers-reduced-motion:reduce\)\{[^\n]*\.hero #topbjaelke \.tb-logo\{ animation:none/.test(kilde), 'Logo-animationen og dens reduced-motion-regel står i index.html');
   await gem('1280-forside.png', true);
   for (const b of [999, 390]) {
     await åbn('index.html', b);
@@ -103,7 +108,7 @@ try {
     tjek(!r.eksempel && r.tekst && r.burger && r.ud <= 0, `Ved ${b} px: kun teksten og ☰`, JSON.stringify(r));
   }
 
-  tjek(readFileSync(join(ROD, 'sitemap.xml'), 'utf8').includes('<loc>https://www.kontraktbridge.dk/postmortem/</loc>'), 'Post Mortem står i sitemap.xml');
+  tjek(readFileSync(join(ROD, 'sitemap-sider.xml'), 'utf8').includes('<loc>https://www.kontraktbridge.dk/postmortem/</loc>'), 'Post Mortem står i sitemap-sider.xml');
 
   // Talkortene er links, og hele kortet kan trykkes (SPEC-talkort-links.md).
   for (const bredde of [1280, 390]) {

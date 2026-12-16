@@ -323,6 +323,11 @@ SKABELON = '''<!doctype html>
 <meta property="og:title" content="Bridgeordbog – Kontraktbridge">
 <meta property="og:description" content="{{ANTAL}} bridgeord på dansk med engelsk oversættelse.">
 <meta property="og:url" content="https://www.kontraktbridge.dk/ordbog/">
+<meta property="og:image" content="https://www.kontraktbridge.dk/assets/og-kontraktbridge.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="7NT-logoet og teksten Kontraktbridge: gratis bridgetræning">
+<meta name="twitter:card" content="summary_large_image">
 {{STRUKTUR}}
 <link rel="stylesheet" href="../fonts/tekst.css">
 <link rel="stylesheet" href="../fonts/symboler.css">

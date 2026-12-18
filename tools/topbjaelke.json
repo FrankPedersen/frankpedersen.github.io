@@ -14,6 +14,7 @@
     { "id": "meldebord", "navn": { "da": "Meldebordet", "en": "The bidding table" }, "omraade": "meldinger", "href": "/konventionstraener/meldebord/" },
     { "id": "systembygger", "navn": { "da": "Systembygger", "en": "System builder" }, "omraade": "meldinger", "href": "/konventionstraener/systembygger/" },
     { "id": "haandevaluering", "navn": { "da": "Håndevaluering", "en": "Hand evaluation" }, "omraade": "meldinger", "href": "/fordelingstraeneren/#haandevaluering" },
+    { "id": "grundsystemer", "navn": { "da": "Grundsystemer", "en": "Basic systems" }, "omraade": "meldinger", "href": "/konventionstraener/grundsystemer/" },
     { "id": "farvebehandling", "navn": { "da": "Farvebehandling", "en": "Suit combinations" }, "omraade": "spil", "href": "/fordelingstraeneren/#farvebehandling" },
     { "id": "spilplan", "navn": { "da": "Spilplan", "en": "Game plan" }, "omraade": "spil", "href": "/fordelingstraeneren/#spilplan" },
     { "id": "modspil", "navn": { "da": "Modspil", "en": "Defence" }, "omraade": "spil", "href": "/fordelingstraeneren/#modspil" },
@@ -46,6 +47,7 @@
     "postmortem": { "navn": { "da": "Post Mortem", "en": "Post Mortem" }, "href": "/postmortem/", "gruppe": "opslag", "punkt": "postmortem" },
     "meldebord": { "navn": { "da": "Meldebordet", "en": "The bidding table" }, "href": "/konventionstraener/meldebord/", "foraelder": "konventionstraener", "gruppe": "traenere", "punkt": "meldebord" },
     "systembygger": { "navn": { "da": "Systembygger", "en": "System builder" }, "href": "/konventionstraener/systembygger/", "foraelder": "konventionstraener", "gruppe": "traenere", "punkt": "systembygger" },
+    "grundsystemer": { "navn": { "da": "Grundsystemer", "en": "Basic systems" }, "href": "/konventionstraener/grundsystemer/", "foraelder": "konventionstraener", "gruppe": "traenere", "punkt": "grundsystemer" },
     "bridgelove": { "navn": { "da": "Bridgelove", "en": "Laws of bridge" }, "href": "/bridgelove/", "gruppe": "traenere", "punkt": "bridgelove" }
   },
   "tekster": {

@@ -507,6 +507,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
             <li><a href="/konventionstraener/meldebord/" data-en="The bidding table">Meldebordet</a></li>
             <li><a href="/konventionstraener/systembygger/" data-en="System builder">Systembygger</a></li>
             <li><a href="/fordelingstraeneren/#haandevaluering" data-en="Hand evaluation">Håndevaluering</a></li>
+            <li><a href="/konventionstraener/grundsystemer/" data-en="Basic systems">Grundsystemer</a></li>
           </ul>
         </nav>
         <nav class="footer-col" aria-labelledby="footer-spil">

@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wAXhQ0nci3OGB7OOzSAq2lRdu0nSje7yvMyT1YnD2ME=' 'sha256-GDBJbOGU0U00l3ogqvL8ZNk3pAcitLtkWljA719henE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wAXhQ0nci3OGB7OOzSAq2lRdu0nSje7yvMyT1YnD2ME=' 'sha256-IVrdMAvmimx+OJQcw3ZSIaF83S6rzFXJmUOZ3uPUv/U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kontraktbridge – gratis bridgetræning</title>
@@ -89,21 +89,21 @@ h2,h3,p,ul,figure{ margin:0; }
 
 /* eksemplet fra Farvebehandling */
 .demo{ display:flex; flex-direction:column; gap:14px; padding:22px; background:var(--canvas); border-radius:20px; color:var(--ink); box-shadow:0 24px 48px -24px rgba(0,0,0,.6); }
-.demo-top{ display:flex; justify-content:space-between; align-items:center; font-size:13px; line-height:20px; color:var(--body); }
+.demo-top{ display:flex; justify-content:space-between; align-items:center; font-size:14px; line-height:20px; color:var(--body); }
 .demo-top b{ font-weight:600; color:var(--ink); }
 .bord{ display:grid; grid-template-columns:auto auto auto; justify-content:space-between; align-items:center; justify-items:center; row-gap:8px; padding:14px 18px; background:var(--canvas-soft); border-radius:var(--r-lg); }
 .bord-n{ grid-column:2; grid-row:1; } .bord-s{ grid-column:2; grid-row:3; }
 .bord-n, .bord-s{ display:flex; flex-direction:column; align-items:center; gap:2px; }
 .bord-v{ grid-column:1; grid-row:2; } .bord-o{ grid-column:3; grid-row:2; }
-.bord-side{ font-size:11px; font-weight:600; letter-spacing:.08em; line-height:16px; color:var(--body); }
+.bord-side{ font-size:14px; font-weight:600; letter-spacing:.02em; line-height:16px; color:var(--body); }
 .bord-hand{ font-size:22px; font-weight:600; line-height:28px; }
-.bord-midt{ grid-column:2; grid-row:2; display:flex; align-items:center; justify-content:center; width:120px; height:84px; padding:0 8px; border-radius:10px; background:var(--table); color:var(--table-text); font-size:12px; font-weight:600; line-height:1.25; text-align:center; }
+.bord-midt{ grid-column:2; grid-row:2; display:flex; align-items:center; justify-content:center; width:132px; height:84px; padding:0 8px; border-radius:10px; background:var(--table); color:var(--table-text); font-size:14px; font-weight:600; line-height:1.25; text-align:center; }
 .demo-mål{ font:800 22px/1.1 var(--display); }
 .demo-linjer{ display:flex; flex-direction:column; gap:8px; font-size:14px; line-height:20px; }
 .demo-linje{ padding:10px 12px; border:1px solid var(--hairline); border-radius:var(--r-md); }
 .demo-linje.valgt{ padding:9px 11px; border:2px solid var(--ink); background:var(--primary-pale); }
 .demo-linje b{ font-weight:600; }
-.demo-valg{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:13px; line-height:20px; font-weight:600; }
+.demo-valg{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:14px; line-height:20px; font-weight:600; }
 .demo-valg > :first-child{ color:var(--body); font-weight:400; }
 .demo-valg > :not(:first-child){ padding:6px 10px; border:1px solid var(--hairline); border-radius:10px; }
 
@@ -127,8 +127,8 @@ button.demo-linje.rigtig{ border-color:var(--positive-deep); background:#e6f3ec;
 .filt button{ min-height:44px; padding:0 18px; border:1px solid var(--hairline); border-radius:var(--r-pill); background:var(--canvas); color:var(--ink); font:inherit; font-weight:600; cursor:pointer; }
 .filt button[aria-pressed=true]{ background:var(--ink); border-color:var(--ink); color:var(--primary); }
 .gruppe{ display:flex; flex-direction:column; gap:12px; }
-.gruppe-titel{ font:600 13px/20px var(--sans); letter-spacing:.08em; text-transform:uppercase; color:var(--body); }
-.prog{ font-size:13px; line-height:18px; font-weight:600; color:var(--positive-deep); }
+.gruppe-titel{ font:600 14px/20px var(--sans); letter-spacing:.06em; text-transform:uppercase; color:var(--body); }
+.prog{ font-size:14px; line-height:20px; font-weight:600; color:var(--positive-deep); }
 
 /* de fire tal */
 .tal{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
@@ -146,12 +146,7 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
 .tre{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
 .tre.stor{ gap:24px; }
 
-/* Hvor starter jeg? */
-.path{ display:flex; flex-direction:column; gap:10px; padding:24px; background:var(--canvas); border-radius:var(--r-xl); color:var(--ink); text-decoration:none; }
-.path:hover, .opslag:hover{ box-shadow:inset 0 0 0 1px var(--ink); }
-.tag{ align-self:flex-start; padding:4px 10px; border-radius:var(--r-pill); background:var(--primary-pale); font-size:13px; font-weight:600; line-height:20px; }
-.path h3{ font-size:22px; line-height:29px; font-weight:600; letter-spacing:-.3px; }
-.path p{ color:var(--body); }
+/* Åbn-linjen på kortene */
 .videre{ margin-top:auto; font-size:14px; line-height:20px; font-weight:600; }
 
 /* trænerkort */
@@ -159,8 +154,8 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
 .card:hover{ transform:translateY(-3px); box-shadow:0 12px 28px -16px rgba(26,26,26,.45), inset 0 3px 0 0 var(--primary); }
 .card-tekst{ display:flex; flex:1; flex-direction:column; gap:14px; }
 .card-top{ display:flex; justify-content:space-between; align-items:center; min-height:24px; }
-.kicker{ font-size:12px; line-height:16px; color:var(--body); }
-.badge{ padding:3px 9px; border-radius:var(--r-pill); font-size:12px; line-height:18px; font-weight:600; white-space:nowrap; }
+.kicker{ font-size:14px; line-height:20px; color:var(--body); }
+.badge{ padding:3px 10px; border-radius:var(--r-pill); font-size:14px; line-height:20px; font-weight:600; white-space:nowrap; }
 .badge.mork{ background:var(--ink); color:var(--primary); }
 .badge.orange{ background:var(--primary); color:var(--on-primary); }
 .card h3{ margin-top:-6px; font-size:24px; line-height:31px; font-weight:600; letter-spacing:-.48px; }
@@ -171,13 +166,13 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
 .bc{ display:inline-flex; align-items:center; justify-content:center; min-width:52px; height:60px; padding:0 12px; border:1px solid var(--hairline); border-radius:var(--r-md); background:var(--canvas); font-size:22px; font-weight:600; line-height:1; }
 .bc.pas{ background:var(--positive-deep); color:#fff; border-color:transparent; }
 .sky{ display:flex; align-items:flex-end; gap:6px; }
-.sky span{ display:flex; flex-direction:column; align-items:center; gap:4px; font-size:13px; line-height:16px; font-weight:600; }
+.sky span{ display:flex; flex-direction:column; align-items:center; gap:4px; font-size:14px; line-height:16px; font-weight:600; }
 .sky i{ display:block; width:22px; border-radius:3px 3px 0 0; background:var(--ink); }
 .chip{ display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:50%; background:var(--canvas); font-size:17px; font-weight:600; }
 .chip.on{ background:var(--primary-pale); box-shadow:inset 0 0 0 2px var(--ink); }
 .big{ font:800 26px/1 var(--display); }
 .diagram{ flex-direction:column; gap:6px; font-size:20px; font-weight:600; line-height:1.1; }
-.compass{ display:inline-flex; align-items:center; justify-content:center; padding:3px 8px; border-radius:6px; background:var(--table); color:var(--table-text); font-size:11px; line-height:16px; }
+.compass{ display:inline-flex; align-items:center; justify-content:center; padding:3px 8px; border-radius:6px; background:var(--table); color:var(--table-text); font-size:14px; line-height:20px; }
 .pill-dark{ padding:6px 12px; border-radius:var(--r-pill); background:var(--ink); color:var(--primary); font-size:14px; font-weight:600; line-height:20px; }
 .art-lille{ flex:0 0 72px; width:72px; height:72px; display:flex; align-items:center; justify-content:center; border-radius:14px; background:var(--canvas-soft); font-weight:600; font-size:16px; }
 
@@ -217,7 +212,10 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
   .hero #topbjaelke .tb-logo{ width:36px; height:36px; border-radius:9px; font-size:13px; }
   .hero #topbjaelke .tb-navn{ font-size:18px; }
   .hero-grid{ display:block; }
-  .demo{ display:none; }
+  .demo{ margin-top:22px; padding:16px; gap:12px; border-radius:18px; }
+  .bord{ padding:10px 12px; }
+  .bord-hand{ font-size:18px; line-height:24px; }
+  .bord-midt{ width:96px; height:70px; font-size:14px; line-height:1.2; }
   .hero-body{ gap:16px; }
   .eyebrow{ padding:5px 11px; font-size:14px; }
   .hero h1{ font-size:40px; line-height:.98; }
@@ -235,10 +233,6 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
   .afsnit{ gap:14px; }
   h2.section{ font-size:30px; }
   .tre, .tre.stor{ grid-template-columns:minmax(0,1fr); gap:14px; }
-  .path{ gap:6px; padding:18px; border-radius:20px; }
-  .tag{ padding:3px 9px; font-size:12px; line-height:18px; }
-  .path h3{ font-size:19px; line-height:25px; letter-spacing:0; }
-  .path p{ font-size:15px; line-height:22px; }
   .videre{ margin-top:4px; }
   .card{ flex-direction:row; align-items:center; gap:14px; padding:14px; border-radius:20px; }
   .card:hover{ transform:none; box-shadow:inset 0 0 0 1px var(--ink); }
@@ -272,6 +266,32 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
   .hero #topbjaelke .tb-navn{ position:static; width:auto; height:auto; margin:0; overflow:visible; clip:auto; clip-path:none; }
 }
 @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } .hero #topbjaelke .tb-logo{ animation:none; } .card, .tal > a{ transition:none; } .card:hover, .tal > a:hover{ transform:none; } }
+
+/* ---- NYT i mock-up'en ---- */
+.badge.niveau{ background:transparent; box-shadow:inset 0 0 0 1px var(--ink); color:var(--ink); }
+.filt button{ padding:0 20px; }
+.start{ display:flex; flex-direction:column; gap:20px; }
+.anbefal{ display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:28px; padding:28px; background:var(--canvas); border-radius:var(--r-xl); box-shadow:inset 6px 0 0 0 var(--primary); }
+.anbefal-tekst{ display:flex; flex-direction:column; gap:10px; align-items:flex-start; }
+.anbefal h3{ font:800 30px/1.05 var(--display); letter-spacing:-.015em; }
+.anbefal p{ color:var(--body); max-width:520px; }
+.anbefal .btn{ margin-top:6px; }
+.derefter{ display:flex; flex-direction:column; gap:6px; padding-left:28px; border-left:1px solid var(--hairline); font-size:16px; }
+.derefter b{ font-size:14px; letter-spacing:.06em; text-transform:uppercase; color:var(--body); font-weight:600; }
+.derefter a{ display:inline-flex; align-items:center; min-height:44px; font-weight:600; }
+.antal:empty{ display:none; }
+.antal{ font-size:14px; line-height:20px; color:var(--body); }
+.tre.to{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media (max-width:999px){
+  .start{ gap:14px; }
+  .filt{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .filt button{ padding:0 10px; }
+  .anbefal{ grid-template-columns:minmax(0,1fr); gap:14px; padding:20px; border-radius:20px; }
+  .anbefal h3{ font-size:26px; }
+  .anbefal .btn{ align-self:stretch; width:100%; }
+  .derefter{ padding:12px 0 0; border-left:0; border-top:1px solid var(--hairline); }
+  .tre.to{ grid-template-columns:minmax(0,1fr); }
+}
 </style>
 </head>
 <body>
@@ -289,11 +309,12 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
         <ul class="points">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#ff9f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-en="A session takes about 5 minutes">En session tager omkring 5 minutter</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#ff9f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-en="Answer and explanation straight away">Svar og forklaring med det samme</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="#ff9f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span class="kun-bred" data-en="Free, no account, and your data stays with you">Gratis, uden konto, og dine data bliver hos dig</span><span class="kun-mobil" data-en="Free, no account">Gratis, uden konto</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#ff9f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-en="Free, no account, and your data stays with you">Gratis, uden konto, og dine data bliver hos dig</span></li>
         </ul>
         <div class="hero-btns">
           <a class="btn" id="fortsaet-knap" href="/fordelingstraeneren/" hidden data-en="Your latest trainer">Din seneste træner</a>
-          <a class="btn" id="start-knap" href="#traenere" data-en="Start training">Start træningen</a>
+          <a class="btn" id="start-knap" href="/fordelingstraeneren/#haandevaluering" data-en="Start with Hand evaluation">Start med Håndevaluering</a>
+          <a class="btn ghost" id="alle-knap" href="#traenere" data-en="See all trainers">Se alle trænere</a>
         </div>
       </div>
 
@@ -308,9 +329,9 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
         </div>
         <div class="demo-mål" data-en="Goal: 2 tricks">Mål: 2 stik</div>
         <div class="demo-spoerg" data-en="Which line gives the best chance?">Hvilken linje giver størst chance?</div>
-        <div class="demo-linjer">
-          <button type="button" class="demo-linje" data-svar="rigtig" data-en="&lt;b&gt;Line A&lt;/b&gt; · The ace first, then low from both hands and low from dummy towards the queen (finesse)"><b>Linje A</b> · Esset først, derefter lille fra begge hænder og lille fra bordet mod damen (kipning)</button>
-          <button type="button" class="demo-linje" data-svar="forkert" data-en="&lt;b&gt;Line B&lt;/b&gt; · The queen from hand; if West covers, low is played"><b>Linje B</b> · Damen fra hånden; dækker Vest, lægges der lille</button>
+        <div class="demo-linjer" id="linjer">
+          <button type="button" class="demo-linje" data-svar="rigtig"><b class="lbl"></b> · <span data-en="The ace first, then low from both hands and low from dummy towards the queen (finesse)">Esset først, derefter lille fra begge hænder og lille fra bordet mod damen (kipning)</span></button>
+          <button type="button" class="demo-linje" data-svar="forkert"><b class="lbl"></b> · <span data-en="The queen from hand; if West covers, low is played">Damen fra hånden; dækker Vest, lægges der lille</span></button>
         </div>
         <div class="demo-svar" id="oevelse-svar" role="status" hidden>
           <b id="oevelse-svar-titel"></b>
@@ -327,31 +348,48 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
     <a class="bruger-link" id="bruger-link" href="/fordelingstraeneren/"></a>
   </aside>
 
-  <section class="afsnit" id="traenere" aria-labelledby="h-traenere">
+  <section class="start" id="start" aria-labelledby="h-start">
     <div>
-      <h2 class="section" id="h-traenere" data-en="Find your trainer">Find din træner</h2>
-      <p class="lead kun-bred" data-en="Trainers, analyses and the system builder, grouped as at the table. The whole card is a link.">Trænere, analyser og systembygger, samlet som ved bordet. Hele kortet er et link.</p>
+      <h2 class="section" id="h-start" data-en="Where do you stand?">Hvor står du?</h2>
+      <p class="lead" data-en="Your level decides which trainer the page points to. The choice is remembered on this device.">Niveauet afgør, hvilken træner siden peger på. Valget huskes på denne enhed.</p>
     </div>
     <div class="filt" id="filt" role="group" aria-label="Niveau" data-en-aria="Level" hidden>
-      <button type="button" aria-pressed="true" data-niveau="alle" data-en="All">Alle</button>
       <button type="button" aria-pressed="false" data-niveau="ny" data-en="New to bridge">Ny i bridge</button>
       <button type="button" aria-pressed="false" data-niveau="klub" data-en="Club player">Klubspiller</button>
       <button type="button" aria-pressed="false" data-niveau="turn" data-en="Tournament player">Turneringsspiller</button>
+      <button type="button" aria-pressed="false" data-niveau="alle" data-en="Show all">Vis alle</button>
+    </div>
+    <div class="anbefal" id="anbefal" hidden>
+      <div class="anbefal-tekst">
+        <span class="eyebrow" style="background:var(--primary-pale);color:var(--ink)" data-en="Start here">Start her</span>
+        <h3 id="an-navn"></h3>
+        <p id="an-tekst"></p>
+        <a class="btn" id="an-knap" href="#"></a>
+      </div>
+      <div class="derefter"><b data-en="Then">Derefter</b><span id="an-derefter"></span></div>
+    </div>
+    <p class="antal" id="antal" role="status"></p>
+  </section>
+
+  <section class="afsnit" id="traenere" aria-labelledby="h-traenere">
+    <div>
+      <h2 class="section" id="h-traenere" data-en="All trainers">Alle trænere</h2>
+      <p class="lead kun-bred" data-en="Trainers, analyses and the system builder, grouped as at the table.">Trænere, analyser og systembygger, samlet som ved bordet.</p>
     </div>
     <div class="gruppe" data-gruppe>
       <h3 class="gruppe-titel" id="g-meldinger" data-en="Bidding">Meldinger</h3>
-      <div class="tre stor" aria-labelledby="g-meldinger">
+      <div class="tre stor to" aria-labelledby="g-meldinger">
       <a class="card" href="/konventionstraener/" data-niveau="klub turn">
         <div class="art kun-bred" aria-hidden="true"><span class="bc">1NT</span><span class="bc">2<span class="su su-s">♣</span></span><span class="bc pas" data-en="pass">pas</span></div>
         <div class="art-lille kun-mobil" aria-hidden="true">2<span class="su su-s">♣</span></div>
         <div class="card-tekst">
-          <div class="card-top kun-bred"><span class="kicker" data-en="Bidding">Meldinger</span><span class="badge mork" data-en="76 conventions">76 konventioner</span></div>
-          <span class="kicker kun-mobil" data-en="Bidding · 76 conventions">Meldinger · 76 konventioner</span>
+          <div class="card-top kun-bred"><span class="badge niveau" data-en="76 conventions">76 konventioner</span></div>
+          <span class="kicker kun-mobil" data-en="76 conventions">76 konventioner</span>
           <h3 data-en="Convention trainer">Konventionstræner</h3>
           <p class="kun-bred" data-en="Eight random auctions at a time – as opener, responder or overcaller.">Otte tilfældige meldeforløb ad gangen – som åbner, svarer eller indmelder.</p>
           <p class="kun-mobil" data-en="Eight random auctions at a time.">Otte tilfældige meldeforløb ad gangen.</p>
           <span class="prog" hidden></span>
-          <span class="videre kun-bred" data-en="Open the trainer →">Åbn træneren →</span>
+          <span class="videre kun-bred" aria-hidden="true" data-en="Open the trainer →">Åbn træneren →</span>
         </div>
       </a>
 
@@ -359,12 +397,12 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
         <div class="art kun-bred" aria-hidden="true"><span class="bc">1<span class="su su-h">♥</span></span><span class="compass" data-en="partner">makker</span><span class="bc pas" data-en="pass">pas</span></div>
         <div class="art-lille kun-mobil" aria-hidden="true">1<span class="su su-h">♥</span></div>
         <div class="card-tekst">
-          <div class="card-top kun-bred"><span class="kicker" data-en="Bidding">Meldinger</span><span class="badge orange" data-en="New">Ny</span></div>
-          <span class="kicker kun-mobil" data-en="Bidding · New">Meldinger · Ny</span>
+          <div class="card-top kun-bred"><span class="badge orange" data-en="New">Ny</span></div>
+          <span class="kicker kun-mobil"><span class="badge orange" data-en="New">Ny</span></span>
           <h3 data-en="The bidding table">Meldebordet</h3>
           <p class="kun-bred" data-en="Auctions with a partner at a table where you know the goal but not the hands.">Meldeforløb med makker ved et bord, hvor du kender målet, men ikke hænderne.</p>
           <p class="kun-mobil" data-en="Auctions with a partner at a table.">Meldeforløb med makker ved et bord.</p>
-          <span class="videre kun-bred" data-en="Open the bidding table →">Åbn meldebordet →</span>
+          <span class="videre kun-bred" aria-hidden="true" data-en="Open the bidding table →">Åbn meldebordet →</span>
         </div>
       </a>
 
@@ -372,13 +410,13 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
         <div class="art kun-bred" aria-hidden="true" style="gap:14px"><span class="big" style="font-size:42px">P 26</span><span class="pill-dark" data-en="Game">Udgang</span></div>
         <div class="art-lille kun-mobil big" aria-hidden="true" style="font-size:20px">P 26</div>
         <div class="card-tekst">
-          <div class="card-top kun-bred"><span class="kicker" data-en="Hand evaluation">Vurdering</span><span class="badge orange" data-en="Good for beginners">God til begyndere</span></div>
-          <span class="kicker kun-mobil" data-en="Hand evaluation · Good for beginners">Vurdering · God til begyndere</span>
+          <div class="card-top kun-bred"><span class="badge niveau" data-en="Good for beginners">God til begyndere</span></div>
+          <span class="kicker kun-mobil"><span class="badge niveau" data-en="Good for beginners">God til begyndere</span></span>
           <h3 data-en="Hand evaluation">Håndevaluering</h3>
           <p class="kun-bred" data-en="The P-model: your own and partner&#x27;s hand and the choice between part-score, game and slam.">P-modellen: din og makkers hånd og valget mellem delkontrakt, udgang og slem.</p>
           <p class="kun-mobil" data-en="Part-score, game or slam with the P-model.">Delkontrakt, udgang eller slem med P-modellen.</p>
           <span class="prog" hidden></span>
-          <span class="videre kun-bred" data-en="Open the trainer →">Åbn træneren →</span>
+          <span class="videre kun-bred" aria-hidden="true" data-en="Open the trainer →">Åbn træneren →</span>
         </div>
       </a>
 
@@ -386,12 +424,12 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
         <div class="art kun-bred" aria-hidden="true"><span class="bc">1<span class="su su-h">♥</span></span><span class="compass">2/1</span><span class="bc">2<span class="su su-s">♣</span></span></div>
         <div class="art-lille kun-mobil" aria-hidden="true">2/1</div>
         <div class="card-tekst">
-          <div class="card-top kun-bred"><span class="kicker" data-en="Bidding">Meldinger</span><span class="badge orange" data-en="New">Ny</span></div>
-          <span class="kicker kun-mobil" data-en="Bidding · New">Meldinger · Ny</span>
+          <div class="card-top kun-bred"><span class="badge orange" data-en="New">Ny</span></div>
+          <span class="kicker kun-mobil"><span class="badge orange" data-en="New">Ny</span></span>
           <h3 data-en="Basic systems">Grundsystemer</h3>
           <p class="kun-bred" data-en="One whole bidding system at a time, starting with 2/1 game force. Responses to 1♥ and 1♠ and opener&#x27;s rebid after 1NT.">Et helt meldesystem ad gangen, begyndende med 2/1. Svarers melding over 1♥ og 1♠ og åbners genmelding efter 1NT.</p>
           <p class="kun-mobil" data-en="A whole system at a time, starting with 2/1.">Et helt system ad gangen, begyndende med 2/1.</p>
-          <span class="videre kun-bred" data-en="Open the page →">Åbn siden →</span>
+          <span class="videre kun-bred" aria-hidden="true" data-en="Open the page →">Åbn siden →</span>
         </div>
       </a>
 
@@ -408,13 +446,13 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
         </div>
         <div class="art-lille kun-mobil" aria-hidden="true" style="background:var(--table);color:var(--table-text);font-size:12px">N · S</div>
         <div class="card-tekst">
-          <div class="card-top kun-bred"><span class="kicker" data-en="Declarer play">Spilføring</span><span class="badge mork" data-en="657 combinations">657 kombinationer</span></div>
+          <div class="card-top kun-bred"><span class="kicker" data-en="Declarer play">Spilføring</span><span class="badge niveau" data-en="657 combinations">657 kombinationer</span></div>
           <span class="kicker kun-mobil" data-en="Declarer play · 657 combinations">Spilføring · 657 kombinationer</span>
           <h3 data-en="Suit combinations">Farvebehandling</h3>
           <p class="kun-bred" data-en="The line in one suit that gives the best chance of the tricks you need.">Den linje i én farve, der giver størst chance for de stik, du skal bruge.</p>
           <p class="kun-mobil" data-en="The line with the best chance of your tricks.">Linjen med størst chance for dine stik.</p>
           <span class="prog" hidden></span>
-          <span class="videre kun-bred" data-en="Open the trainer →">Åbn træneren →</span>
+          <span class="videre kun-bred" aria-hidden="true" data-en="Open the trainer →">Åbn træneren →</span>
         </div>
       </a>
 
@@ -428,7 +466,7 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
           <p class="kun-bred" data-en="The count before the first trick: sure tricks, losers and the source of the missing trick.">Regnskabet før første stik: sikre stik, tabere og kilden til det manglende stik.</p>
           <p class="kun-mobil" data-en="Sure tricks, losers and the missing trick.">Sikre stik, tabere og det manglende stik.</p>
           <span class="prog" hidden></span>
-          <span class="videre kun-bred" data-en="Open the trainer →">Åbn træneren →</span>
+          <span class="videre kun-bred" aria-hidden="true" data-en="Open the trainer →">Åbn træneren →</span>
         </div>
       </a>
 
@@ -442,7 +480,7 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
           <p class="kun-bred" data-en="Partner&#x27;s points, the rule of 11 and 12, the length from the lead and signals by the methods you choose.">Makkers point, regel 11 og 12, udspillets længde og markeringerne efter de metoder, du vælger.</p>
           <p class="kun-mobil" data-en="Reading the cards and signalling as a defender.">Aflæsning og markeringer som modspiller.</p>
           <span class="prog" hidden></span>
-          <span class="videre kun-bred" data-en="Open the trainer →">Åbn træneren →</span>
+          <span class="videre kun-bred" aria-hidden="true" data-en="Open the trainer →">Åbn træneren →</span>
         </div>
       </a>
 
@@ -455,13 +493,13 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
         <div class="art kun-bred" aria-hidden="true"><span class="sky"><span>4<i style="height:52px"></i></span><span>4<i style="height:52px"></i></span><span>3<i style="height:39px"></i></span><span>2<i style="height:26px"></i></span></span></div>
         <div class="art-lille kun-mobil" aria-hidden="true"><span class="sky" style="gap:3px"><span><i style="width:10px;height:30px"></i></span><span><i style="width:10px;height:30px"></i></span><span><i style="width:10px;height:22px"></i></span><span><i style="width:10px;height:15px"></i></span></span></div>
         <div class="card-tekst">
-          <div class="card-top kun-bred"><span class="kicker" data-en="Counting">Optælling</span><span class="badge orange" data-en="5 min a day">5 min om dagen</span></div>
+          <div class="card-top kun-bred"><span class="kicker" data-en="Counting">Optælling</span><span class="badge niveau" data-en="5 min a day">5 min om dagen</span></div>
           <span class="kicker kun-mobil" data-en="Counting · 5 min a day">Optælling · 5 min om dagen</span>
           <h3 data-en="Distribution">Fordeling</h3>
           <p class="kun-bred" data-en="The 39 patterns and how often they occur, so hands are counted out faster.">De 39 mønstre og deres hyppighed, så hænderne tælles hurtigere ud.</p>
           <p class="kun-mobil" data-en="The 39 patterns and how often they occur.">De 39 mønstre og deres hyppighed.</p>
           <span class="prog" hidden></span>
-          <span class="videre kun-bred" data-en="Open the trainer →">Åbn træneren →</span>
+          <span class="videre kun-bred" aria-hidden="true" data-en="Open the trainer →">Åbn træneren →</span>
         </div>
       </a>
 
@@ -475,7 +513,7 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
           <p class="kun-bred" data-en="High-card points during play: who has shown what, and where are the missing honours?">Honnørpoint under spillet: hvem har vist hvad, og hvor sidder de manglende honnører?</p>
           <p class="kun-mobil" data-en="Who has shown what, and where is the rest?">Hvem har vist hvad, og hvor sidder resten?</p>
           <span class="prog" hidden></span>
-          <span class="videre kun-bred" data-en="Open the trainer →">Åbn træneren →</span>
+          <span class="videre kun-bred" aria-hidden="true" data-en="Open the trainer →">Åbn træneren →</span>
         </div>
       </a>
 
@@ -489,7 +527,7 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
           <p class="kun-bred" data-en="Six tasks per round at a bidding table: irregularities in the auction, hesitations, leads out of turn, penalty cards and revokes, each with the paragraph of the law.">Seks opgaver pr. runde ved et meldebord: fejl i meldeforløbet, tænkepauser, udspil uden for tur, strafkort og kulørsvigt, hver med lovens paragraf.</p>
           <p class="kun-mobil" data-en="Irregularities at the table, with the law.">Uregelmæssigheder ved bordet med lovens paragraf.</p>
           <span class="prog" hidden></span>
-          <span class="videre kun-bred" data-en="Open the trainer →">Åbn træneren →</span>
+          <span class="videre kun-bred" aria-hidden="true" data-en="Open the trainer →">Åbn træneren →</span>
         </div>
       </a>
 
@@ -508,7 +546,7 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
           <p class="kun-bred" data-en="With the link to your club evening from bridge.dk, the analysis shows where the points went.">Med linket til jeres klubaften fra bridge.dk viser analysen, hvor pointene gik tabt.</p>
           <p class="kun-mobil" data-en="Your club evening from bridge.dk, board by board.">Klubaftenen fra bridge.dk, spil for spil.</p>
           <span class="prog" hidden></span>
-          <span class="videre kun-bred" data-en="Open the analysis →">Åbn analysen →</span>
+          <span class="videre kun-bred" aria-hidden="true" data-en="Open the analysis →">Åbn analysen →</span>
         </div>
       </a>
 
@@ -516,13 +554,13 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
         <div class="art kun-bred" aria-hidden="true" style="gap:14px"><span class="big" style="font-size:42px">62 %</span><span class="pill-dark" data-en="chance">chance</span></div>
         <div class="art-lille kun-mobil big" aria-hidden="true" style="font-size:20px">62 %</div>
         <div class="card-tekst">
-          <div class="card-top kun-bred"><span class="kicker" data-en="Analysis">Analyse</span><span class="badge mork" data-en="657 combinations">657 kombinationer</span></div>
+          <div class="card-top kun-bred"><span class="kicker" data-en="Analysis">Analyse</span><span class="badge niveau" data-en="657 combinations">657 kombinationer</span></div>
           <span class="kicker kun-mobil" data-en="Analysis · 657 combinations">Analyse · 657 kombinationer</span>
           <h3 data-en="Analysis">Analyse</h3>
           <p class="kun-bred" data-en="Lines, chances and layouts for any suit combination.">Linjer, chancer og sidninger for enhver farvekombination.</p>
           <p class="kun-mobil" data-en="Lines, chances and layouts.">Linjer, chancer og sidninger.</p>
           <span class="prog" hidden></span>
-          <span class="videre kun-bred" data-en="Open the analysis →">Åbn analysen →</span>
+          <span class="videre kun-bred" aria-hidden="true" data-en="Open the analysis →">Åbn analysen →</span>
         </div>
       </a>
 
@@ -535,7 +573,7 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
           <h3 data-en="System builder">Systembygger</h3>
           <p class="kun-bred" data-en="Your own bidding system and its system card.">Dit eget meldesystem og dets systemkort.</p>
           <p class="kun-mobil" data-en="Your own system.">Dit eget system.</p>
-          <span class="videre kun-bred" data-en="Open the system builder →">Åbn systembyggeren →</span>
+          <span class="videre kun-bred" aria-hidden="true" data-en="Open the system builder →">Åbn systembyggeren →</span>
         </div>
       </a>
 
@@ -544,11 +582,11 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
   </section>
 
   <section class="afsnit" id="opslag" aria-labelledby="h-opslag">
-    <h2 class="section" id="h-opslag" data-en="Reference and tools">Opslag og værktøjer</h2>
+    <h2 class="section" id="h-opslag" data-en="Look up and calculate">Slå op og regn</h2>
     <div class="tre stor lille">
-      <a class="opslag" href="/konventionstraener/viden/konventionskort.html"><span class="opslag-ikon" aria-hidden="true">1NT</span><span class="opslag-tekst"><h3 data-en="Convention card">Konventionskortet</h3><p class="kun-bred" data-en="What each convention means, with examples.">Hvad hver konvention betyder, med eksempler.</p><p class="kun-mobil" data-en="What each convention means">Hvad hver konvention betyder</p></span></a>
-      <a class="opslag" href="/ordbog/"><span class="opslag-ikon" aria-hidden="true" style="font-size:18px">Aa</span><span class="opslag-tekst"><h3 data-en="Bridge dictionary">Bridgeordbog</h3><p class="kun-bred" data-en="438 words with explanation, category and level.">438 ord med forklaring, kategori og niveau.</p><p class="kun-mobil" data-en="438 words with explanation">438 ord med forklaring</p></span></a>
-      <a class="opslag" href="/scoring/"><span class="opslag-ikon" aria-hidden="true">+620</span><span class="opslag-tekst"><h3 data-en="Scoring in bridge">Scoring i bridge</h3><p class="kun-bred" data-en="Points, imps, matchpoints and handicap – with calculators.">Point, imp, matchpoint og handicap – med beregnere.</p><p class="kun-mobil" data-en="Points, imps and matchpoints">Point, imp og matchpoint</p></span></a>
+      <a class="opslag" href="/konventionstraener/viden/konventionskort.html"><span class="opslag-ikon" aria-hidden="true">1NT</span><div class="opslag-tekst"><h3 data-en="Convention card">Konventionskortet</h3><p class="kun-bred" data-en="What each convention means, with examples.">Hvad hver konvention betyder, med eksempler.</p><p class="kun-mobil" data-en="What each convention means">Hvad hver konvention betyder</p></div></a>
+      <a class="opslag" href="/ordbog/"><span class="opslag-ikon" aria-hidden="true" style="font-size:18px">Aa</span><div class="opslag-tekst"><h3 data-en="Bridge dictionary">Bridgeordbog</h3><p class="kun-bred" data-en="438 words with explanation, category and level.">438 ord med forklaring, kategori og niveau.</p><p class="kun-mobil" data-en="438 words with explanation">438 ord med forklaring</p></div></a>
+      <a class="opslag" href="/scoring/"><span class="opslag-ikon" aria-hidden="true">+620</span><div class="opslag-tekst"><h3 data-en="Scoring in bridge">Scoring i bridge</h3><p class="kun-bred" data-en="Points, imps, matchpoints and handicap – with calculators.">Point, imp, matchpoint og handicap – med beregnere.</p><p class="kun-mobil" data-en="Points, imps and matchpoints">Point, imp og matchpoint</p></div></a>
     </div>
   </section>
 
@@ -635,28 +673,67 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
   var EN = document.documentElement.lang === 'en';
   var T = function (da, en) { return EN ? en : da; };
 
-  /* niveaupiller */
+  /* niveau: valget huskes under 'niveau:v1'; startene er Franks valg 22. december 2026 (som den godkendte niveauliste: først i hver) */
+  var TALK = document.querySelector('.tal-tal') ? document.querySelector('.tal-tal').textContent : '';
+  var START = {
+    ny: { da: 'Håndevaluering', en: 'Hand evaluation', href: '/fordelingstraeneren/#haandevaluering',
+      tda: 'Hånden tælles, makkers regnes med, og valget står mellem delkontrakt, udgang og slem. Fem minutter ad gangen, og svaret kommer med det samme.',
+      ten: 'Count your hand, add partner\'s, and choose between part-score, game and slam. Five minutes at a time, with the answer straight away.',
+      efter: [['Pointregnskab', 'Point count', '/fordelingstraeneren/#pointregnskab'], ['Fordeling', 'Distribution', '/fordelingstraeneren/#fordeling']] },
+    klub: { da: 'Konventionstræner', en: 'Convention trainer', href: '/konventionstraener/',
+      tda: 'Otte tilfældige meldeforløb ad gangen, som åbner, svarer eller indmelder, med ' + TALK + ' konventioner at vælge imellem.',
+      ten: 'Eight random auctions at a time, as opener, responder or overcaller, with ' + TALK + ' conventions to choose from.',
+      efter: [['Meldebordet', 'The bidding table', '/konventionstraener/meldebord/'], ['Farvebehandling', 'Suit combinations', '/fordelingstraeneren/#farvebehandling']] },
+    turn: { da: 'Bridgelove', en: 'Laws of bridge', href: '/bridgelove/',
+      tda: 'Opgaver ved et meldebord: fejl i meldeforløbet, tænkepauser, udspil uden for tur, strafkort og kulørsvigt, hver med lovens paragraf.',
+      ten: 'Tasks at a bidding table: irregularities in the auction, hesitations, leads out of turn, penalty cards and revokes, each with the paragraph of the law.',
+      efter: [['Konventionstræner', 'Convention trainer', '/konventionstraener/'], ['Post Mortem', 'Post Mortem', '/postmortem/']] }
+  };
   var filt = document.getElementById('filt');
   if (filt) {
     filt.hidden = false;
     var knapper = filt.querySelectorAll('button');
+    var an = document.getElementById('anbefal');
+    var vis = function (n) {
+      var s = START[n];
+      knapper.forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-niveau') === n ? 'true' : 'false'); });
+      var kort = document.querySelectorAll('#traenere .card'), ant = 0;
+      kort.forEach(function (k) {
+        var ok = n === 'alle' || (k.getAttribute('data-niveau') || '').split(' ').indexOf(n) >= 0;
+        k.hidden = !ok; if (ok) ant++;
+      });
+      document.querySelectorAll('#traenere [data-gruppe]').forEach(function (g) { g.hidden = !g.querySelector('.card:not([hidden])'); });
+      an.hidden = !s;
+      if (s) {
+        document.getElementById('an-navn').textContent = EN ? s.en : s.da;
+        document.getElementById('an-tekst').textContent = EN ? s.ten : s.tda;
+        var kn = document.getElementById('an-knap');
+        kn.textContent = T('Start med ', 'Start with ') + (EN ? s.en : s.da) + ' →'; kn.href = s.href;
+        var d = document.getElementById('an-derefter'); d.textContent = '';
+        s.efter.forEach(function (e) { var a = document.createElement('a'); a.href = e[2]; a.textContent = EN ? e[1] : e[0]; d.appendChild(a); });
+        var hk = document.getElementById('start-knap');
+        hk.textContent = T('Start med ', 'Start with ') + (EN ? s.en : s.da); hk.href = s.href;
+      }
+      var navn = { ny: T('Ny i bridge', 'New to bridge'), klub: T('Klubspiller', 'Club player'), turn: T('Turneringsspiller', 'Tournament player') };
+      document.getElementById('antal').textContent = n === 'alle' ? T('Viser alle ' + kort.length + ' trænere.', 'Showing all ' + kort.length + ' trainers.') : T('Viser ' + ant + ' af ' + kort.length + ' trænere for niveauet ' + navn[n] + '.', 'Showing ' + ant + ' of ' + kort.length + ' trainers for the level ' + navn[n] + '.');
+    };
+    var gemt = ''; try { gemt = localStorage.getItem('niveau:v1') || ''; } catch (e) {}
     knapper.forEach(function (b) {
       b.addEventListener('click', function () {
         var n = b.getAttribute('data-niveau');
-        knapper.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-        document.querySelectorAll('#traenere .card').forEach(function (k) {
-          k.hidden = n !== 'alle' && (k.getAttribute('data-niveau') || '').split(' ').indexOf(n) < 0;
-        });
-        document.querySelectorAll('#traenere [data-gruppe]').forEach(function (g) {
-          g.hidden = !g.querySelector('.card:not([hidden])');
-        });
+        try { localStorage.setItem('niveau:v1', n); } catch (e) {}
+        vis(n);
       });
     });
+    if (START[gemt] || gemt === 'alle') vis(gemt);
   }
 
-  /* mini-øvelsen */
+  /* mini-øvelsen: rækkefølgen blandes ved hver indlæsning, og bogstaverne følger pladsen */
   var ov = document.getElementById('oevelse');
   if (ov) {
+    var ll = document.getElementById('linjer');
+    if (Math.random() < 0.5) ll.appendChild(ll.children[0]);
+    [].forEach.call(ll.children, function (b, i) { b.querySelector('.lbl').textContent = T('Linje ', 'Line ') + 'AB'.charAt(i); });
     var linjer = ov.querySelectorAll('button.demo-linje');
     linjer.forEach(function (b) {
       b.addEventListener('click', function () {

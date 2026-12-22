@@ -660,7 +660,7 @@ try {
       const kort = [...DATA.traenere, ...DATA.opslag.filter((p) => p.id === 'postmortem' || p.id === 'analyse')].map((p) => [t(p.navn, lang), p.href]);
       tjek(JSON.stringify([...k.kort].sort()) === JSON.stringify([...kort].sort()), `${hvor}: Find din træner har tretten kort: trænerne, Post Mortem og Analyse`, JSON.stringify(k.kort));
       tjek(k.billeder.length === 13 && k.billeder.every(Boolean), `${hvor}: hvert kort har et billede`, JSON.stringify(k.billeder));
-      const lead = lang === 'da' ? 'Trænere, analyser og systembygger, samlet som ved bordet. Hele kortet er et link.' : 'Trainers, analyses and the system builder, grouped as at the table. The whole card is a link.';
+      const lead = lang === 'da' ? 'Trænere, analyser og systembygger, samlet som ved bordet.' : 'Trainers, analyses and the system builder, grouped as at the table.';
       tjek(k.lead.length === 1 && k.lead[0] === lead, `${hvor}: teksten passer til tallet (trænere, analyser og systembygger)`, JSON.stringify(k.lead));
       const sæt = k.sætning.join(' ');
       if (lang === 'da') tjek(/modspil/.test(sæt) && /håndevaluering/.test(sæt) && !/håndvurdering/.test(sæt), `${hvor}: topbåndets sætning nævner modspil og håndevaluering`, sæt);

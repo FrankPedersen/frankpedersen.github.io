@@ -34,6 +34,11 @@ kontrollér vær bliv gør glem sørg gennemgå lån sælg udskriv
 UNDTAGELSER = [
     # Knapper og links
     'Start træningen',
+    'Start med Håndevaluering',
+    'Start med',
+    'Vis alle',
+    'Start her',
+    'Slå op og regn',
     'Se alle trænere',
     re.compile(r'^Start med .+ →$'),
     'Åbn menuen',

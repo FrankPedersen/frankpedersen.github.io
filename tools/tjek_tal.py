@@ -68,7 +68,6 @@ nu = json.load(open(TAL, encoding='utf-8'))
 # Hvert sted i index.html, hvor et tal står: (nøgle, mønster med gruppe 1 = tallet)
 STEDER = [
     ('konventioner', r'data-en="(\d+) conventions">\d+ konventioner'),
-    ('konventioner', r'data-en="Bidding · (\d+) conventions">Meldinger · \d+ konventioner'),
     ('farvekombinationer', r'data-en="(\d+) combinations">\d+ kombinationer'),
     ('farvekombinationer', r'data-en="Declarer play · (\d+) combinations">Spilføring · \d+ kombinationer'),
     ('farvekombinationer', r'data-en="Analysis · (\d+) combinations">Analyse · \d+ kombinationer'),
@@ -84,7 +83,6 @@ STEDER = [
 # De danske tal ved siden af de engelske tjekkes med den samme sætning: se DANSK nedenfor
 DANSK = [
     ('konventioner', r'>(\d+) konventioner</span>'),
-    ('konventioner', r'Meldinger · (\d+) konventioner'),
     ('farvekombinationer', r'>(\d+) kombinationer</span>'),
     ('farvekombinationer', r'Spilføring · (\d+) kombinationer'),
     ('farvekombinationer', r'Analyse · (\d+) kombinationer'),

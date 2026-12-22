@@ -162,7 +162,7 @@ try {
   })()`);
   tjek(JSON.stringify(ind.tal) === JSON.stringify(TALLENE), `Fire tal: ${TALLENE.join(', ')}`, ind.tal.join());
   // Find din træner (SPEC-forside-aktiv-top.md): ti kort i menuens grupper, med niveauer efter Franks valg 15. december 2026.
-  tjek(JSON.stringify(ind.trænere) === JSON.stringify(['Konventionstræner', 'Meldebordet', 'Håndevaluering', 'Grundsystemer', 'Farvebehandling', 'Spilplan', 'Modspil', 'Fordeling', 'Pointregnskab', 'Bridgelove', 'Post Mortem', 'Kombinationsanalyse', 'Systembygger']), 'Tretten kort i menuens rækkefølge: ti trænere, to analyser og Systembygger', ind.trænere.join());
+  tjek(JSON.stringify(ind.trænere) === JSON.stringify(['Konventionstræner', 'Meldebordet', 'Håndevaluering', 'Grundsystemer', 'Farvebehandling', 'Spilplan', 'Modspil', 'Fordeling', 'Pointregnskab', 'Bridgelove', 'Post Mortem', 'Farvebehandling – Analyse', 'Systembygger']), 'Tretten kort i menuens rækkefølge: ti trænere, to analyser og Systembygger', ind.trænere.join());
   tjek(ind.trænerHref.at(-3) === '/postmortem/' && ind.trænerHref.at(-2) === '/fordelingstraeneren/#analyse' && ind.trænerHref.at(-1) === '/konventionstraener/systembygger/' && ind.trænerHref.at(-4) === '/bridgelove/' && ind.trænerHref[1] === '/konventionstraener/meldebord/', 'Post Mortem-kortet fører til /postmortem/, Bridgelove til sin træner og Meldebordet til meldebordet', ind.trænerHref.join());
   tjek(JSON.stringify(ind.grupper) === JSON.stringify(['Meldinger', 'Spilføring og modspil', 'Optælling og regler', 'Analyse og system']), 'De fire grupper på siden; sidefoden har Analyse og opslag', ind.grupper.join());
   tjek(JSON.stringify(ind.niveauer) === JSON.stringify(['Ny i bridge', 'Klubspiller', 'Turneringsspiller', 'Vis alle']), 'Fire niveaupiller, med Vis alle sidst', ind.niveauer.join());
@@ -187,7 +187,7 @@ try {
   tjek(JSON.stringify(await synligeKort()) === JSON.stringify(['Håndevaluering', 'Fordeling', 'Pointregnskab']), 'Pillen Ny i bridge viser Håndevaluering, Fordeling og Pointregnskab', JSON.stringify(await synligeKort()));
   tjek(await kør(`[...document.querySelectorAll('#traenere .gruppe-titel')].filter((e) => e.getClientRects().length).length`) === 2, 'Tomme grupper skjules ved filtret');
   await kør(`document.querySelector('#filt button[data-niveau="turn"]').click(); true`);
-  tjek(JSON.stringify(await synligeKort()) === JSON.stringify(['Konventionstræner', 'Farvebehandling', 'Bridgelove', 'Post Mortem', 'Kombinationsanalyse', 'Systembygger']), 'Pillen Turneringsspiller viser de aftalte kort, Analyse og Systembygger', JSON.stringify(await synligeKort()));
+  tjek(JSON.stringify(await synligeKort()) === JSON.stringify(['Konventionstræner', 'Farvebehandling', 'Bridgelove', 'Post Mortem', 'Farvebehandling – Analyse', 'Systembygger']), 'Pillen Turneringsspiller viser de aftalte kort, Analyse og Systembygger', JSON.stringify(await synligeKort()));
   await kør(`document.querySelector('#filt button[data-niveau="alle"]').click(); true`);
   tjek((await synligeKort()).length === 13, 'Pillen Alle viser alle tretten kort');
   // Anbefalet start pr. niveau (Franks valg 22. december 2026, som niveaulisten: først i hver) og husket valg.
@@ -274,7 +274,7 @@ try {
   tjek(inMenu.trænerHref.includes('/fordelingstraeneren/#modspil') && inMenu.trænerHref.includes('/konventionstraener/meldebord/'), 'Modspil og Meldebordet i menuen fører til deres sider', inMenu.trænerHref.join());
   tjek(inMenu.opslag[0][1] === '/postmortem/' && !inMenu.trænerHref.includes('/postmortem/'), 'Post Mortem står under Opslag og fører til /postmortem/', JSON.stringify(inMenu.opslag));
   tjek(inMenu.trænerHref.at(-1) === '/fordelingstraeneren/', 'Oversigt med dagens status fører til /fordelingstraeneren/', inMenu.trænerHref.join());
-  tjek(inMenu.opslag[1][0] === 'Kombinationsanalyse' && inMenu.opslag[1][1] === '/fordelingstraeneren/#analyse' && inMenu.opslag.length === 4 && !inMenu.opslag.some(([, h]) => h.includes('bridgelove')), 'Analyse står under Opslag, og Bridgelove står der ikke', JSON.stringify(inMenu.opslag));
+  tjek(inMenu.opslag[1][0] === 'Farvebehandling – Analyse' && inMenu.opslag[1][1] === '/fordelingstraeneren/#analyse' && inMenu.opslag.length === 4 && !inMenu.opslag.some(([, h]) => h.includes('bridgelove')), 'Analyse står under Opslag, og Bridgelove står der ikke', JSON.stringify(inMenu.opslag));
   tjek(JSON.stringify(inMenu.bund) === JSON.stringify(['Om mig og kontakt']), 'Kun Om mig og kontakt nederst i menuen', inMenu.bund.join());
   tjek(JSON.stringify(inMenu.top) === JSON.stringify(['English', 'Luk menuen']), 'English øverst i menuen lige før ✕', inMenu.top.join());
   await gem('390-forside-menu-aaben.png', false);
@@ -313,7 +313,7 @@ try {
     { titel: 'Meldinger', links: [['Konventionstræner', '/konventionstraener/'], ['Meldebordet', '/konventionstraener/meldebord/'], ['Systembygger', '/konventionstraener/systembygger/'], ['Håndevaluering', '/fordelingstraeneren/#haandevaluering'], ['Grundsystemer', '/konventionstraener/grundsystemer/']] },
     { titel: 'Spilføring og modspil', links: [['Farvebehandling', '/fordelingstraeneren/#farvebehandling'], ['Spilplan', '/fordelingstraeneren/#spilplan'], ['Modspil', '/fordelingstraeneren/#modspil']] },
     { titel: 'Optælling og regler', links: [['Fordeling', '/fordelingstraeneren/#fordeling'], ['Pointregnskab', '/fordelingstraeneren/#pointregnskab'], ['Bridgelove', '/bridgelove/']] },
-    { titel: 'Analyse og opslag', links: [['Post Mortem', '/postmortem/'], ['Kombinationsanalyse', '/fordelingstraeneren/#analyse'], ['Bridgeordbog', '/ordbog/'], ['Scoring i bridge', '/scoring/']] },
+    { titel: 'Analyse og opslag', links: [['Post Mortem', '/postmortem/'], ['Farvebehandling – Analyse', '/fordelingstraeneren/#analyse'], ['Bridgeordbog', '/ordbog/'], ['Scoring i bridge', '/scoring/']] },
   ]);
   const ens = {};
   for (const side of SIDER) {
@@ -324,7 +324,8 @@ try {
         const hvor = `Sidefoden på ${side} ved ${bredde} px på ${lang === 'da' ? 'dansk' : 'engelsk'}`;
         const links = f.kolonner.flatMap((k) => k.links);
         tjek(links.length === 15 && new Set(links.map(([, h]) => h)).size === 15, `${hvor}: 15 links og ingen gentagelser`, JSON.stringify(links));
-        const højst = FØR_MODSPIL[lang][bredde] + NYE_LINJER * LINJE(bredde);
+        // Ved 320 px brækker linket "Farvebehandling – Analyse" over to linjer på dansk (Franks navn, 22. december 2026).
+        const højst = FØR_MODSPIL[lang][bredde] + NYE_LINJER * LINJE(bredde) + (bredde === 320 && lang === 'da' ? 20 : 0);
         tjek(f.højde <= højst, `${hvor}: højst fem linjer (Modspil, Spilplan, Bridgelove, Systembygger og Grundsystemer) højere end før Modspil (${højst} px)`, `${f.højde} px`);
         tjek(f.ud <= 0, `${hvor}: intet stikker ud`, `${f.ud} px`);
         (ens[`${bredde} ${lang}`] ??= new Set()).add(JSON.stringify([f.højde, f.kolonner, f.polstring, f.logo, f.rækker, f.legal]));

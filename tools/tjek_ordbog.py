@@ -870,7 +870,7 @@ class Sidefoden(unittest.TestCase):
         slut = html.find('</nav>', opslag)
         rest = html[opslag:slut]
         self.assertRegex(rest, r'<a href="/ordbog/"[^>]*>Bridgeordbog</a>', sti)
-        self.assertRegex(rest, r'<a href="/fordelingstraeneren/#analyse"[^>]*>Kombinationsanalyse</a>', sti)
+        self.assertRegex(rest, r'<a href="/fordelingstraeneren/#analyse"[^>]*>Farvebehandling – Analyse</a>', sti)
         return html[html.rfind('<h2', 0, opslag):slut]
 
     def test_forsiden_og_ordbogen_paa_dansk_og_engelsk(self):

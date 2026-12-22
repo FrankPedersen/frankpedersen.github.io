@@ -90,7 +90,7 @@
         + link('/bridgelove/', 'Bridgelove', 'Laws of bridge'))
     +   kolonne('opslag', 'Analyse og opslag', 'Analysis and reference',
           link('/postmortem/', 'Post Mortem', 'Post Mortem')
-        + link('/fordelingstraeneren/#analyse', 'Kombinationsanalyse', 'Suit analysis')
+        + link('/fordelingstraeneren/#analyse', 'Farvebehandling – Analyse', 'Suit analysis')
         + link('/ordbog/', 'Bridgeordbog', 'Bridge dictionary')
         + link('/scoring/', 'Scoring i bridge', 'Scoring in bridge'))
     + '</div></div>'

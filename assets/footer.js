@@ -88,9 +88,9 @@
           link('/fordelingstraeneren/#fordeling', 'Fordeling', 'Distribution')
         + link('/fordelingstraeneren/#pointregnskab', 'Pointregnskab', 'Point count')
         + link('/bridgelove/', 'Bridgelove', 'Laws of bridge'))
-    +   kolonne('opslag', 'Opslag og analyse', 'Reference and analysis',
+    +   kolonne('opslag', 'Analyse og opslag', 'Analysis and reference',
           link('/postmortem/', 'Post Mortem', 'Post Mortem')
-        + link('/fordelingstraeneren/#analyse', 'Analyse', 'Analysis')
+        + link('/fordelingstraeneren/#analyse', 'Kombinationsanalyse', 'Suit analysis')
         + link('/ordbog/', 'Bridgeordbog', 'Bridge dictionary')
         + link('/scoring/', 'Scoring i bridge', 'Scoring in bridge'))
     + '</div></div>'

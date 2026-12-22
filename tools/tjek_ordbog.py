@@ -863,20 +863,20 @@ class Bygningen(unittest.TestCase):
 class Sidefoden(unittest.TestCase):
     def kolonne(self, sti):
         html = (ROD / sti).read_text(encoding='utf-8')
-        # Sidefoden har kolonner efter emne (SPEC-sidefod.md); kolonnen med Bridgeordbog hedder "Opslag og analyse"
+        # Sidefoden har kolonner efter emne (SPEC-sidefod.md); kolonnen med Bridgeordbog hedder "Analyse og opslag"
         # (id footer-opslag, på Om mig foot-opslag) og står sidst på siden.
         opslag = max(html.rfind('id="footer-opslag"'), html.rfind('id="foot-opslag"'))
         self.assertGreater(opslag, 0, sti)
         slut = html.find('</nav>', opslag)
         rest = html[opslag:slut]
         self.assertRegex(rest, r'<a href="/ordbog/"[^>]*>Bridgeordbog</a>', sti)
-        self.assertRegex(rest, r'<a href="/fordelingstraeneren/#analyse"[^>]*>Analyse</a>', sti)
+        self.assertRegex(rest, r'<a href="/fordelingstraeneren/#analyse"[^>]*>Kombinationsanalyse</a>', sti)
         return html[html.rfind('<h2', 0, opslag):slut]
 
     def test_forsiden_og_ordbogen_paa_dansk_og_engelsk(self):
         for sti in ('index.html', 'ordbog/index.html'):
             kolonne = self.kolonne(sti)
-            self.assertIn('data-en="Reference and analysis"', kolonne, sti)
+            self.assertIn('data-en="Analysis and reference"', kolonne, sti)
             self.assertIn('data-en="Bridge dictionary"', kolonne, sti)
 
     def test_om_mig(self):

@@ -1,8 +1,7 @@
-/* Subtle Gradient – farver, skrift, afstande og hjørner fra designsystemet i Claude Design
-   (https://claude.ai/artifact/1hqGCpSbRroTLwm79Yr9q3). Kun lyst tema.
-   Skrifterne hentes på hver side: Manrope 800 og Inter 400/600 fra Google Fonts.
-   Kulørfarverne (--suit-red, --suit-black) og bordet (--sg-table, --sg-table-text) er designsystemets egne;
-   de grønne, røde og blå meldekort (--bid-pas, --bid-dbl, --bid-rdbl) er bridgens konvention. */
+/* Farver, skrift, afstande og hjørner for hele www.kontraktbridge.dk (docs/DESIGN.md).
+   Kilden er assets/tokens.css i frankpedersen.github.io. Kopierne står i Konventionstræner/assets/ og i
+   Fordelingstrænerens og Post Mortems src/, og de skal være byte for byte ens med kilden:
+   node tools/tjek_tokens.mjs. Oprindeligt fra designsystemet Subtle Gradient i Claude Design. */
 :root{
   color-scheme: light;
   --sg-primary:#ff9f4a; --sg-on-primary:#1a1a1a; --sg-primary-active:#ffc48f; --sg-primary-neutral:#f7b87a; --sg-primary-pale:#fff1e3;
@@ -22,7 +21,12 @@
   --sg-shadow-float:0 12px 32px -16px rgba(15,15,15,.35);
   --sg-hairline:rgba(26,26,26,.12);
 
+  --sg-eyebrow:#8f4c0a;
+
+  --sg-h1-size:40px; --sg-h1-line:1.1;
+
   --suit-red:#c62828; --suit-black:#1a1a1a;
   --sg-table:#1f5c4a; --sg-table-text:#ffffff;
   --bid-pas:#054d28; --bid-dbl:#a72027; --bid-rdbl:#1f5bb5;
 }
+@media (max-width:599px){ :root{ --sg-h1-size:30px; } }

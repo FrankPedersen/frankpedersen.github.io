@@ -1,0 +1,66 @@
+# Designskabelon for www.kontraktbridge.dk
+
+Gælder alle fire repoer (Forside, Konventionstræner, Fordelingstræneren og Post Mortem). Nye og ændrede sider følger den. Er en afvigelse nødvendig, spørges Frank først. Kilden er `docs/DESIGN.md` i `frankpedersen.github.io`; de andre repoer har en kopi.
+
+## Farver og mål
+
+Alle fælles farver, skrifter, afstande, hjørner og sidehovedets størrelse står i **`assets/tokens.css`** i Forside. Kopierne står i `Konventionstræner/assets/`, `Fordelingstræneren/src/` og `Postmortem/src/`. En ændring laves i kilden og kopieres ud med `node tools/tjek_tokens.mjs --skriv`; uden `--skriv` tjekkes, at kopierne er ens. En side skriver ikke en fælles farve som tal, men bruger variablen.
+
+| Rolle | Variabel | Værdi |
+| --- | --- | --- |
+| Sidens baggrund | `--sg-canvas-soft` | #f2f3f4 |
+| Kort og felter | `--sg-canvas` | #ffffff |
+| Tekst og mørke flader | `--sg-ink` | #1a1a1a |
+| Sekundær tekst | `--sg-body` | #4a4a4a |
+| Skillelinjer | `--sg-hairline` | sort 12 % |
+| Accent (primærknap) | `--sg-primary` | #ff9f4a |
+| Valgt flade | `--sg-primary-pale` | #fff1e3 |
+| Lille overtitel | `--sg-eyebrow` | #8f4c0a |
+| Bridgebordet | `--sg-table` | #1f5c4a |
+| ♥ og ♦ | `--suit-red` | #c62828 |
+
+Fordelingstræneren og Post Mortem har desuden egne variabler i `styles.css`. De fælles peger på `tokens.css`, og værdierne til mørk tilstand står samme sted.
+
+## Skrift
+
+- Manrope 800 til overskrifter, Inter 400 og 600 til tekst. Skrifterne er selvhostede.
+- Brødtekst 16 px; små forklaringer 14 px. Intet under 11 px.
+
+## Sidehovedet
+
+- Sidens titel er en `h1` på **40 px fra 600 px og 30 px under**, linjehøjde 1,1 (`--sg-h1-size`, `--sg-h1-line`).
+- Over titlen kan stå en lille overtitel, under den en eller to linjer i `--sg-body`.
+- En ⓘ står lige efter titlen, og et niveaumærke står til højre.
+- Undtaget: forsidens store velkomstfelt og spørgsmål og resultater inde i en session.
+
+## Topbjælke, menu og sidefod
+
+Ens på alle sider. Kilden er `tools/topbjaelke.json`, `assets/topbjaelke.css` og `assets/topbjaelke.js` i Forside (`node tools/tjek_topbjaelke.mjs`). Listen over menupunkter står kun dér.
+
+## Knapper, kort og felter
+
+- Primærknappen er orange med mørk tekst, og der er højst én pr. kort. Sekundære handlinger er en knap med kant eller et tekstlink.
+- Kort har hjørner på 24 px (`--sg-radius-xl`), felter 12 px (`--sg-radius-md`), chips og piller er helt runde.
+- Et kort har højst én ⓘ, i kortets overskriftslinje og aldrig ved siden af en knap eller inde i et link.
+- Kortoverskrifter skrives med almindelige bogstaver.
+
+## Hænder og bord
+
+- Verdenshjørnernes navne placeres efter samme mønster ved alle hænder.
+- Alle fire farver vises i hver hånd; en tom farve står som en streg.
+- Kun ♥ og ♦ er røde.
+- Opgavetekster begynder med stort bogstav.
+
+## Layout og tilgængelighed
+
+- Siderne måles ved 320, 390 og 1280 px uden vandret rulning.
+- Trykflader er mindst 44 × 44 px ([WCAG 2.5.5](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html); niveau AA kræver 24 × 24).
+- Fokus er tydeligt (`:focus-visible`).
+
+## Endnu ikke besluttet
+
+Faste indholdsbredder, mørk tilstand på alle sider eller ingen, ens knapform overalt og brødkrummen på mobil. Indtil da følges den færdige naboside i samme spor.
+
+## Baggrund
+
+Navigationens opbygning, adresserne og accepttestene står i `SPEC-navigation-og-layout.md` (færdig 8. december 2026). Ved uoverensstemmelse om udseendet gælder denne fil.

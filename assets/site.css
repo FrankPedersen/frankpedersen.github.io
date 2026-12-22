@@ -1,6 +1,6 @@
-/* Konventionstræner — fælles layout i designsystemet Subtle Gradient (assets/subtle-gradient.css).
+/* Konventionstræner — fælles layout i designsystemet Subtle Gradient (assets/tokens.css).
    De gamle variabelnavne (--felt, --gold, --paper …) står tilbage som aliaser, så sidernes egne regler følger med. */
-@import url("subtle-gradient.css");
+@import url("tokens.css");
 :root{
   --paper:var(--sg-canvas); --panel:var(--sg-canvas-soft); --ink:var(--sg-ink); --muted:var(--sg-body);
   --line:var(--sg-hairline); --line-strong:var(--sg-mute);
@@ -42,7 +42,7 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--sg-ink); outline-
 .wrap{ max-width:64rem; margin:0 auto; padding:0 var(--sg-space-xl) var(--sg-space-3xl); }
 @media (max-width:600px){ .wrap, .site-head .in{ padding-left:var(--sg-space-lg); padding-right:var(--sg-space-lg); } }
 .hero{ padding:var(--sg-space-3xl) 0 var(--sg-space-2xl); margin-bottom:var(--sg-space-lg); }
-h1{ font-family:var(--sg-display); font-weight:800; font-size:clamp(2.25rem,6.5vw,4rem); line-height:.95; letter-spacing:-.02em; margin:0 0 var(--sg-space-lg); }
+h1{ font-family:var(--sg-display); font-weight:800; font-size:var(--sg-h1-size); line-height:var(--sg-h1-line); letter-spacing:-.02em; margin:0 0 var(--sg-space-lg); }
 .deck{ font-size:clamp(1.05rem,2vw,1.25rem); line-height:1.5; color:var(--sg-body); margin:0; max-width:42rem; }
 h2{ font-family:var(--sg-display); font-weight:800; font-size:clamp(1.6rem,3.6vw,2.5rem); line-height:1; letter-spacing:-.015em; margin:var(--sg-space-3xl) 0 var(--sg-space-md); }
 h3{ font-weight:600; font-size:1.25rem; line-height:1.3; letter-spacing:-.01em; margin:var(--sg-space-xl) 0 var(--sg-space-sm); }
@@ -76,7 +76,7 @@ a.tile:hover{ box-shadow:inset 0 0 0 1px var(--sg-ink); color:var(--sg-ink); }
 .forside [hidden]{ display:none !important; }
 .forside .hero{ padding:var(--sg-space-2xl) 0 0; margin:0; }
 .forside .hero .eyebrow{ margin-bottom:var(--sg-space-md); }
-.forside .hero h1{ font-size:clamp(2.125rem,4.4vw,3.5rem); line-height:1; margin:0 0 var(--sg-space-md); }
+.forside .hero h1{ font-size:var(--sg-h1-size); line-height:var(--sg-h1-line); margin:0 0 var(--sg-space-md); }
 .forside .hero .deck{ font-size:1.125rem; line-height:1.75rem; max-width:40rem; }
 .find{ display:flex; flex-wrap:wrap; align-items:flex-end; gap:var(--sg-space-lg) var(--sg-space-xl); padding:var(--sg-space-xl);
   background:var(--sg-canvas); border-radius:var(--sg-radius-xl); scroll-margin-top:var(--sg-space-xl); }
@@ -131,7 +131,6 @@ a.kort:hover{ box-shadow:inset 0 0 0 1px var(--sg-ink); color:var(--sg-ink); tex
 @media (max-width:600px){
   .forside{ gap:20px; }
   .forside .hero{ padding-top:var(--sg-space-lg); }
-  .forside .hero h1{ font-size:2.125rem; line-height:1.05; }
   .forside .hero .deck{ font-size:1rem; line-height:1.5rem; }
   .find{ flex-direction:column; align-items:stretch; flex-wrap:nowrap; gap:var(--sg-space-md); padding:var(--sg-space-lg); }
   .find-sog{ flex:none; max-width:none; }

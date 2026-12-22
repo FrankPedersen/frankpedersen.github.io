@@ -25,18 +25,19 @@
 <meta property="og:image:alt" content="7NT-logoet og teksten Kontraktbridge: gratis bridgetræning">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../fonts/tekst.css">
+<link rel="stylesheet" href="../assets/tokens.css">
 <link rel="stylesheet" href="../assets/topbjaelke.css">
 <style>
 /* Samme farver, skrift og logo som forsiden (index.html); opbygningen følger tegnefladen "Ny struktur for trænerne",
    skærmene "Om mig og kontakt (computer)" og "(mobil)". */
 :root{
   color-scheme: light;
-  --primary:#ff9f4a; --on-primary:#1a1a1a; --primary-active:#ffc48f;
-  --ink:#1a1a1a; --body:#4a4a4a; --canvas:#ffffff; --canvas-soft:#f2f3f4;
-  --eyebrow:#8f4c0a; --muted:#6b6f75; --grey:#9aa0a6; --soft-text:#c9cdd2; --line:#e2e4e7;
-  --display:Manrope, Inter, system-ui, sans-serif;
+  --primary:var(--sg-primary); --on-primary:var(--sg-on-primary); --primary-active:var(--sg-primary-active);
+  --ink:var(--sg-ink); --body:var(--sg-body); --canvas:var(--sg-canvas); --canvas-soft:var(--sg-canvas-soft);
+  --eyebrow:var(--sg-eyebrow); --muted:#6b6f75; --grey:#9aa0a6; --soft-text:#c9cdd2; --line:#e2e4e7;
+  --display:var(--sg-display);
   --sans:Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --r-md:12px; --r-xl:24px; --r-pill:9999px;
+  --r-md:var(--sg-radius-md); --r-xl:var(--sg-radius-xl); --r-pill:var(--sg-radius-pill);
 }
 *,*::before,*::after{ box-sizing:border-box; }
 html{ -webkit-text-size-adjust:100%; }
@@ -53,7 +54,7 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--ink); outline-off
 /* indledning og kontakt */
 .om-intro{ display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:32px; align-items:start; }
 .om-eyebrow{ font-size:14px; line-height:20px; font-weight:600; color:var(--eyebrow); }
-.om h1{ margin:10px 0 18px; font:800 clamp(40px,6vw,64px)/.95 var(--display); letter-spacing:-.02em; }
+.om h1{ margin:10px 0 18px; font:800 var(--sg-h1-size)/var(--sg-h1-line) var(--display); letter-spacing:-.02em; }
 .om h2{ margin:0; font:800 clamp(26px,3.4vw,36px)/1.05 var(--display); letter-spacing:-.015em; }
 .om-lead{ margin:0; max-width:620px; font-size:19px; line-height:30px; color:#3a3a3a; }
 .om-kontakt{ display:flex; flex-direction:column; gap:14px; padding:28px; border-radius:var(--r-xl); background:var(--ink); color:var(--canvas-soft); }

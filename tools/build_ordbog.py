@@ -530,7 +530,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
           <h2 class="footer-title" id="footer-opslag" data-en="Analysis and reference">Analyse og opslag</h2>
           <ul>
             <li><a href="/postmortem/" data-en="Post Mortem">Post Mortem</a></li>
-            <li><a href="/fordelingstraeneren/#analyse" data-en="Suit analysis">Kombinationsanalyse</a></li>
+            <li><a href="/fordelingstraeneren/#analyse" data-en="Suit analysis">Farvebehandling – Analyse</a></li>
             <li><a href="/ordbog/" data-en="Bridge dictionary">Bridgeordbog</a></li>
             <li><a href="/scoring/" data-en="Scoring in bridge">Scoring i bridge</a></li>
           </ul>

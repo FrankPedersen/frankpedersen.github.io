@@ -37,7 +37,8 @@ const FØR_MODSPIL = { da: { 1280: 249, 999: 313, 390: 329, 320: 345 }, en: { 12
 const LINJE = (bredde) => (bredde >= 1000 ? 24 : 28);
 // Spilplan kom med i sidefoden med den fælles topbjælke (../SPEC-navigation-og-layout.md, del 2a): én linje mere i Trænere.
 // Bridgelove: én linje mere i Trænere (SPEC-bridgelove-menu.md).
-const NYE_LINJER = 4;
+// Grundsystemer: én linje mere i Meldinger.
+const NYE_LINJER = 5;
 
 const vent = (ms) => new Promise((r) => setTimeout(r, ms));
 let fejl = 0;
@@ -161,7 +162,7 @@ try {
   })()`);
   tjek(JSON.stringify(ind.tal) === JSON.stringify(TALLENE), `Fire tal: ${TALLENE.join(', ')}`, ind.tal.join());
   // Find din træner (SPEC-forside-aktiv-top.md): ti kort i menuens grupper, med niveauer efter Franks valg 15. december 2026.
-  tjek(JSON.stringify(ind.trænere) === JSON.stringify(['Konventionstræner', 'Meldebordet', 'Håndevaluering', 'Farvebehandling', 'Spilplan', 'Modspil', 'Fordeling', 'Pointregnskab', 'Bridgelove', 'Post Mortem', 'Analyse', 'Systembygger']), 'Tolv kort i menuens rækkefølge: ni trænere, to analyser og Systembygger', ind.trænere.join());
+  tjek(JSON.stringify(ind.trænere) === JSON.stringify(['Konventionstræner', 'Meldebordet', 'Håndevaluering', 'Grundsystemer', 'Farvebehandling', 'Spilplan', 'Modspil', 'Fordeling', 'Pointregnskab', 'Bridgelove', 'Post Mortem', 'Analyse', 'Systembygger']), 'Tretten kort i menuens rækkefølge: ti trænere, to analyser og Systembygger', ind.trænere.join());
   tjek(ind.trænerHref.at(-3) === '/postmortem/' && ind.trænerHref.at(-2) === '/fordelingstraeneren/#analyse' && ind.trænerHref.at(-1) === '/konventionstraener/systembygger/' && ind.trænerHref.at(-4) === '/bridgelove/' && ind.trænerHref[1] === '/konventionstraener/meldebord/', 'Post Mortem-kortet fører til /postmortem/, Bridgelove til sin træner og Meldebordet til meldebordet', ind.trænerHref.join());
   tjek(JSON.stringify(ind.grupper) === JSON.stringify(['Meldinger', 'Spilføring og modspil', 'Optælling og regler', 'Opslag og analyse']), 'De fire grupper som i menuen og sidefoden', ind.grupper.join());
   tjek(JSON.stringify(ind.niveauer) === JSON.stringify(['Alle', 'Ny i bridge', 'Klubspiller', 'Turneringsspiller']), 'Fire niveaupiller', ind.niveauer.join());
@@ -175,7 +176,7 @@ try {
   tjek(JSON.stringify(ind.knapper) === JSON.stringify([['Start træningen', '#traenere']]), 'Knappen i båndet', JSON.stringify(ind.knapper));
   tjek(ind.punkter.length === 3 && ind.eyebrow === 'Gratis bridgetræning · ingen login', 'Mærkaten og de tre punkter i båndet', JSON.stringify([ind.eyebrow, ind.punkter]));
   tjek(!ind.saadan, 'Sådan virker det er væk som eget afsnit');
-  tjek(JSON.stringify(ind.mærkater) === JSON.stringify([`${TAL.konventioner} konventioner`, 'Ny', 'God til begyndere', `${TAL.farvekombinationer} kombinationer`, '5 min om dagen', 'Ny', 'Ny', `${TAL.farvekombinationer} kombinationer`]), 'Mærkaterne på trænerkortene', ind.mærkater.join());
+  tjek(JSON.stringify(ind.mærkater) === JSON.stringify([`${TAL.konventioner} konventioner`, 'Ny', 'God til begyndere', 'Ny', `${TAL.farvekombinationer} kombinationer`, '5 min om dagen', 'Ny', 'Ny', `${TAL.farvekombinationer} kombinationer`]), 'Mærkaterne på trænerkortene', ind.mærkater.join());
   const hover = await kør(`(() => { const kilde = [...document.querySelectorAll('style')].map((s) => s.textContent).join(' '); const m = kilde.match(/\\.card:hover\\{([^}]*)\\}/); return m ? m[1] : ''; })()`);
   tjek(/translateY\(-3px\)/.test(hover) && /inset 0 3px 0 0 var\(--primary\)|inset 0 3px 0 0 #ff9f4a/.test(hover), 'Ved hover løftes kortet 3 px, med skygge og en orange streg øverst', hover);
   await kør(`document.fonts.ready.then(() => true)`);
@@ -220,7 +221,7 @@ try {
     return { tal: [tal[0].top === tal[1].top, tal[1].top < tal[2].top], art: art.map((a) => [Math.round(a.width), Math.round(a.height)]), række: kort.every((c) => { const b = c.querySelector('.card-tekst').getBoundingClientRect(); const a = c.querySelector('.art-lille').getBoundingClientRect(); return a.right <= b.left; }), knapper: synlige('.hero-btns a').map((e) => [e.textContent.trim(), Math.round(k(e).width)]), bånd: Math.round(k(document.querySelector('.hero-body')).width), burger: [Math.round(k(document.querySelector('#topbjaelke .tb-burger')).width), Math.round(k(document.querySelector('#topbjaelke .tb-burger')).height)] };
   })()`);
   tjek(mob.tal[0] && mob.tal[1], 'Ved 390 px: tallene står to og to');
-  tjek(mob.art.length === 12 && mob.art.every(([b, h]) => b === 72 && h === 72) && mob.række, 'Ved 390 px: trænerne er rækker med et billede på 72 × 72 px til venstre', JSON.stringify(mob.art));
+  tjek(mob.art.length === 13 && mob.art.every(([b, h]) => b === 72 && h === 72) && mob.række, 'Ved 390 px: trænerne er rækker med et billede på 72 × 72 px til venstre', JSON.stringify(mob.art));
   tjek(mob.knapper.length === 1 && mob.knapper[0][0] === 'Start træningen' && mob.knapper[0][1] === mob.bånd, 'Ved 390 px: kun Start træningen i fuld bredde', JSON.stringify(mob));
   tjek(mob.burger[0] === 44 && mob.burger[1] === 44, 'Ved 390 px: ☰ er 44 × 44 px', mob.burger.join());
   await gem('390-forside-menu-lukket.png', true);
@@ -247,7 +248,7 @@ try {
     return { titler: g.map((x) => t(x.querySelector('.tb-menu-titel'))), trænere: [...g[0].querySelectorAll('a')].map((a) => t(a)), trænerHref: [...g[0].querySelectorAll('a')].map((a) => a.getAttribute('href')), opslag: [...g[1].querySelectorAll('a')].map((a) => [t(a), a.getAttribute('href')]), bund: [...document.querySelectorAll('#tb-menu .tb-menu-bund a, #tb-menu .tb-menu-bund button')].map(t), top: [...document.querySelectorAll('#tb-menu .tb-menu-top button')].map((b) => t(b) || b.getAttribute('aria-label')) };
   })()`);
   tjek(JSON.stringify(inMenu.titler) === JSON.stringify(['Trænere', 'Opslag']), 'Menuen har Trænere og Opslag', inMenu.titler.join());
-  tjek(JSON.stringify(inMenu.trænere) === JSON.stringify(['Konventionstræner', 'Meldebordet', 'Systembygger', 'Håndevaluering', 'Farvebehandling', 'Spilplan', 'Modspil', 'Fordeling', 'Pointregnskab', 'Bridgelove', 'Oversigt med dagens status →']), 'Trænerne i menuen efter emne, og Oversigt til sidst', inMenu.trænere.join());
+  tjek(JSON.stringify(inMenu.trænere) === JSON.stringify(['Konventionstræner', 'Meldebordet', 'Systembygger', 'Håndevaluering', 'Grundsystemer', 'Farvebehandling', 'Spilplan', 'Modspil', 'Fordeling', 'Pointregnskab', 'Bridgelove', 'Oversigt med dagens status →']), 'Trænerne i menuen efter emne, og Oversigt til sidst', inMenu.trænere.join());
   tjek(inMenu.trænerHref.includes('/fordelingstraeneren/#modspil') && inMenu.trænerHref.includes('/konventionstraener/meldebord/'), 'Modspil og Meldebordet i menuen fører til deres sider', inMenu.trænerHref.join());
   tjek(inMenu.opslag[0][1] === '/postmortem/' && !inMenu.trænerHref.includes('/postmortem/'), 'Post Mortem står under Opslag og fører til /postmortem/', JSON.stringify(inMenu.opslag));
   tjek(inMenu.trænerHref.at(-1) === '/fordelingstraeneren/', 'Oversigt med dagens status fører til /fordelingstraeneren/', inMenu.trænerHref.join());
@@ -300,9 +301,9 @@ try {
         const f = await fod();
         const hvor = `Sidefoden på ${side} ved ${bredde} px på ${lang === 'da' ? 'dansk' : 'engelsk'}`;
         const links = f.kolonner.flatMap((k) => k.links);
-        tjek(links.length === 14 && new Set(links.map(([, h]) => h)).size === 14, `${hvor}: 14 links og ingen gentagelser`, JSON.stringify(links));
+        tjek(links.length === 15 && new Set(links.map(([, h]) => h)).size === 15, `${hvor}: 15 links og ingen gentagelser`, JSON.stringify(links));
         const højst = FØR_MODSPIL[lang][bredde] + NYE_LINJER * LINJE(bredde);
-        tjek(f.højde <= højst, `${hvor}: højst fire linjer (Modspil, Spilplan, Bridgelove og Systembygger) højere end før Modspil (${højst} px)`, `${f.højde} px`);
+        tjek(f.højde <= højst, `${hvor}: højst fem linjer (Modspil, Spilplan, Bridgelove, Systembygger og Grundsystemer) højere end før Modspil (${højst} px)`, `${f.højde} px`);
         tjek(f.ud <= 0, `${hvor}: intet stikker ud`, `${f.ud} px`);
         (ens[`${bredde} ${lang}`] ??= new Set()).add(JSON.stringify([f.højde, f.kolonner, f.polstring, f.logo, f.rækker, f.legal]));
       }

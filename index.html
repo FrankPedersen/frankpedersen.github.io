@@ -29,19 +29,20 @@
 </script>
 <link rel="stylesheet" href="fonts/tekst.css">
 <link rel="stylesheet" href="fonts/symboler.css">
+<link rel="stylesheet" href="assets/tokens.css">
 <link rel="stylesheet" href="assets/topbjaelke.css">
 <style>
-/* Subtle Gradient – farver, skrift, afstande og hjørner (samme værdier som konventionstrænerens assets/subtle-gradient.css) */
+/* Subtle Gradient – farver, skrift, afstande og hjørner (samme værdier som konventionstrænerens assets/tokens.css) */
 :root{
   color-scheme: light;
-  --primary:#ff9f4a; --on-primary:#1a1a1a; --primary-active:#ffc48f; --primary-pale:#fff1e3;
-  --ink:#1a1a1a; --body:#4a4a4a; --canvas:#ffffff; --canvas-soft:#f2f3f4;
-  --positive-deep:#054d28; --suit-red:#c62828; --suit-black:#1a1a1a; --table:#1f5c4a; --table-text:#ffffff;
-  --hairline:rgba(26,26,26,.12);
-  --display:Manrope, Inter, system-ui, sans-serif;
+  --primary:var(--sg-primary); --on-primary:var(--sg-on-primary); --primary-active:var(--sg-primary-active); --primary-pale:var(--sg-primary-pale);
+  --ink:var(--sg-ink); --body:var(--sg-body); --canvas:var(--sg-canvas); --canvas-soft:var(--sg-canvas-soft);
+  --positive-deep:var(--sg-positive-deep); --suit-red:#c62828; --suit-black:#1a1a1a; --table:var(--sg-table); --table-text:var(--sg-table-text);
+  --hairline:var(--sg-hairline);
+  --display:var(--sg-display);
   --sans:Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   --sym:"Noto Sans Symbols 2", "Segoe UI Symbol", "Apple Symbols", "DejaVu Sans", sans-serif;
-  --r-md:12px; --r-lg:16px; --r-xl:24px; --r-pill:9999px;
+  --r-md:var(--sg-radius-md); --r-lg:var(--sg-radius-lg); --r-xl:var(--sg-radius-xl); --r-pill:var(--sg-radius-pill);
 }
 *,*::before,*::after{ box-sizing:border-box; }
 [hidden]{ display:none !important; }

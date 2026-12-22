@@ -338,18 +338,19 @@ SKABELON = '''<!doctype html>
 {{STRUKTUR}}
 <link rel="stylesheet" href="../fonts/tekst.css">
 <link rel="stylesheet" href="../fonts/symboler.css">
+<link rel="stylesheet" href="../assets/tokens.css">
 <link rel="stylesheet" href="../assets/topbjaelke.css">
 <style>
 /* Bygget af tools/build_ordbog.py fra ordbog/Dansk_bridgeordbog.md; ret aldrig i hånden.
    Samme farver, skrift, topbjælke og sidefod som forsiden og Om mig (Subtle Gradient). */
 :root{
   color-scheme: light;
-  --primary:#ff9f4a; --on-primary:#1a1a1a; --primary-active:#ffc48f; --primary-pale:#fff1e3;
-  --ink:#1a1a1a; --body:#4a4a4a; --canvas:#ffffff; --canvas-soft:#f2f3f4;
-  --eyebrow:#8f4c0a; --muted:#6b6f75; --grey:#9aa0a6; --soft-text:#c9cdd2; --line:#e2e4e7;
-  --display:Manrope, Inter, system-ui, sans-serif;
+  --primary:var(--sg-primary); --on-primary:var(--sg-on-primary); --primary-active:var(--sg-primary-active); --primary-pale:var(--sg-primary-pale);
+  --ink:var(--sg-ink); --body:var(--sg-body); --canvas:var(--sg-canvas); --canvas-soft:var(--sg-canvas-soft);
+  --eyebrow:var(--sg-eyebrow); --muted:#6b6f75; --grey:#9aa0a6; --soft-text:#c9cdd2; --line:#e2e4e7;
+  --display:var(--sg-display);
   --sans:Inter, system-ui, -apple-system, "Segoe UI", "Noto Sans Symbols 2", "Segoe UI Symbol", sans-serif;
-  --r-md:12px; --r-lg:16px; --r-xl:24px; --r-pill:9999px;
+  --r-md:var(--sg-radius-md); --r-lg:var(--sg-radius-lg); --r-xl:var(--sg-radius-xl); --r-pill:var(--sg-radius-pill);
 }
 *,*::before,*::after{ box-sizing:border-box; }
 html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:16px; }
@@ -364,7 +365,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 
 .ord{ max-width:1200px; margin:0 auto; padding:56px clamp(16px,3vw,40px) 48px; display:flex; flex-direction:column; gap:40px; }
 .ord-eyebrow{ font-size:14px; line-height:20px; font-weight:600; color:var(--eyebrow); }
-.ord h1{ margin:10px 0 18px; font:800 clamp(40px,6vw,64px)/.95 var(--display); letter-spacing:-.02em; }
+.ord h1{ margin:10px 0 18px; font:800 var(--sg-h1-size)/var(--sg-h1-line) var(--display); letter-spacing:-.02em; }
 .ord-lead{ margin:0; max-width:620px; font-size:19px; line-height:30px; color:#3a3a3a; }
 
 /* søgning, filtre og A–Å */

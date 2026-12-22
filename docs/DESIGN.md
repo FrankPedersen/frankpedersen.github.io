@@ -58,6 +58,10 @@ Et bord med flere hænder bygges som Spilplan-mockuppen (Claude Design, "Spilpla
 - Kun ♥ og ♦ er røde.
 - Opgavetekster begynder med stort bogstav.
 
+## Meldeforløb
+
+- Højst fire meldinger pr. linje; den femte står under den første. Skemaer med verdenshjørner har kolonnerne V, N, Ø, S.
+
 ## Layout og tilgængelighed
 
 - Siderne måles ved 320, 390 og 1280 px uden vandret rulning.

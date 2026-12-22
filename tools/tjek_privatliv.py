@@ -131,6 +131,36 @@ PM_ENGELSK = ("Post Mortem. When you paste a link, a function in Microsoft Azure
               '30 days, but not your IP address or the link.')
 
 
+DBF_DANSK = 'DBf-opslag. Når du slår op med dit DBf-nummer, sendes nummeret til en funktion i Microsoft Azure, som henter dine seneste turneringer fra medlemmer.bridge.dk, så bridge.dk modtager nummeret som en del af opslaget. Navnene fra siderne sendes ikke tilbage og gemmes ikke. Nummeret gemmes ikke i Azures log. Funktionen gemmer kun, hvilke sider en turnering består af, uden navne og uden dit nummer. Din IP-adresse gemmes i højst 20 minutter som en kode, der ikke kan føres tilbage til adressen uden en hemmelig nøgle, for at begrænse antallet af opslag. Formålet er at forhindre misbrug, og grundlaget er legitim interesse. Nummeret huskes kun i din egen browser, hvis du selv sætter flueben ved "Nummeret huskes i denne browser", og kan fjernes igen ved at fjerne fluebenet.'
+DBF_ENGELSK = 'DBf lookup. When you look up with your DBf number, the number is sent to a function in Microsoft Azure, which fetches your latest tournaments from medlemmer.bridge.dk, so bridge.dk receives the number as part of the lookup. The names on the pages are not sent back and are not stored. The number is not stored in Azure\'s log. The function only stores which pages a tournament consists of, without names and without your number. Your IP address is stored for up to 20 minutes as a code that cannot be traced back to the address without a secret key, to limit the number of lookups. The purpose is to prevent misuse, and the legal basis is legitimate interest. The number is remembered only in your own browser if you tick "Nummeret huskes i denne browser" yourself, and can be removed again by unticking.'
+
+
+class DbfOpslag(unittest.TestCase):
+    """Afsnittet om DBf-opslaget i Post Mortem: hvad der sendes, hvad der ikke gemmes, og at nummeret kun huskes i
+    browseren med flueben."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.side = SIDE.read_text(encoding='utf-8')
+        cls.m = re.search(r'<p class="om-privat om-privat-dbf"([^>]*)>(.*?)</p>', cls.side, re.S)
+
+    def test_afsnittet_staar_efter_post_mortem(self):
+        self.assertIsNotNone(self.m, 'mangler <p class="om-privat om-privat-dbf">')
+        self.assertLess(self.side.index('om-privat-pm"'), self.side.index('om-privat-dbf"'))
+
+    def test_dansk_og_engelsk(self):
+        self.assertEqual(ren(self.m.group(2)), DBF_DANSK)
+        en = html.unescape(re.search(r'data-en="([^"]*)"', self.m.group(1)).group(1))
+        self.assertEqual(ren(en), DBF_ENGELSK)
+        self.assertTrue(en.startswith('<strong>DBf lookup.</strong>'))
+
+    def test_nummeret_loves_ikke_logget_og_navne_ikke_gemt(self):
+        tekst = ren(self.m.group(2))
+        for del_ in ('medlemmer.bridge.dk', 'Nummeret gemmes ikke i Azures log', 'uden navne og uden dit nummer',
+                     'højst 20 minutter', 'legitim interesse', 'kun i din egen browser'):
+            self.assertIn(del_, tekst)
+
+
 class PostMortem(unittest.TestCase):
     """Afsnittet om Post Mortem i privatlivspolitikken (SPEC-postmortem-ip-graense.md i postmortem-repoet): hvad der
     hentes fra bridge.dk, at navne ikke gemmes, IP-tælleren (formål, grundlag, opbevaring) og Azures log."""

@@ -35,7 +35,7 @@ Fordelingstræneren og Post Mortem har desuden egne variabler i `styles.css`. De
 
 ## Topbjælke, menu og sidefod
 
-Ens på alle sider. Kilden er `tools/topbjaelke.json`, `assets/topbjaelke.css` og `assets/topbjaelke.js` i Forside (`node tools/tjek_topbjaelke.mjs`). Listen over menupunkter står kun dér.
+Ens på alle sider. Under 600 px viser brødkrummen kun sidens eget navn ved logoet; forælderen skjules (menuen og sidens egne tilbagelinks fører videre). Kilden er `tools/topbjaelke.json`, `assets/topbjaelke.css` og `assets/topbjaelke.js` i Forside (`node tools/tjek_topbjaelke.mjs`). Listen over menupunkter står kun dér.
 
 ## Knapper, kort og felter
 
@@ -59,7 +59,7 @@ Ens på alle sider. Kilden er `tools/topbjaelke.json`, `assets/topbjaelke.css` o
 
 ## Endnu ikke besluttet
 
-Faste indholdsbredder, mørk tilstand på alle sider eller ingen, ens knapform overalt og brødkrummen på mobil. Indtil da følges den færdige naboside i samme spor.
+Faste indholdsbredder, mørk tilstand på alle sider eller ingen og ens knapform overalt. Indtil da følges den færdige naboside i samme spor.
 
 ## Baggrund
 

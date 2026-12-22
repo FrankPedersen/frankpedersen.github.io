@@ -397,13 +397,13 @@ try {
         tjek(k.led && k.led.length === 1 + forv.length && k.led.every((l) => l.tag === 'li') && k.led[0].brand, `${hvor}: brødkrummen har logoet og ${forv.length} led`, JSON.stringify(k.led?.map((l) => l.tekst)));
         forv.forEach((f, i) => {
           const l = k.led?.[i + 1];
-          if (f.href) tjek(l && l.synlig && l.tekst === f.navn && l.elTag === 'a' && l.href === f.href && l.current === null && l.skille === true, `${hvor}: forælderen "${f.navn}" er et link til ${f.href}`, JSON.stringify(l));
+          if (f.href && b < 600) tjek(l && !l.synlig, `${hvor}: forælderen "${f.navn}" er skjult på telefoner`, JSON.stringify(l));
+          else if (f.href) tjek(l && l.synlig && l.tekst === f.navn && l.elTag === 'a' && l.href === f.href && l.current === null && l.skille === true, `${hvor}: forælderen "${f.navn}" er et link til ${f.href}`, JSON.stringify(l));
           else tjek(l && l.synlig && l.tekst === f.navn && l.elTag === 'span' && l.current === 'page' && l.skille === true, `${hvor}: den aktuelle side "${f.navn}" står som tekst med aria-current="page"`, JSON.stringify(l));
         });
         tjek(!s.tilbageRække, `${hvor}: ingen ekstra tilbage-række under bjælken`);
-        if (b < 480 && forv.length === 2) {
-          const [fo, nu] = k.led.slice(1);
-          tjek(fo.bredde <= Math.floor(k.bredde * 0.42) + 1, `${hvor}: forælderen fylder højst 42 % af brødkrummen`, `${fo.bredde} af ${k.bredde} px`);
+        if (b < 600 && forv.length === 2) {
+          const nu = k.led[2] ?? {};
           tjek(nu.bredde > 0 && nu.synlig, `${hvor}: den aktuelle side er synlig`, JSON.stringify(nu));
         }
         if (b >= 1000) {

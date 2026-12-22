@@ -101,7 +101,7 @@
 @media (min-width:1000px){
   #tb-menu, .tb-bag{ display:none !important; }
 }
-/* Under 600 px er logoet 30 px, og ordet Kontraktbridge er skjult for øjet, så brødkrummens led får pladsen; linket hedder
+/* Under 600 px er logoet 30 px, og ordet Kontraktbridge er skjult for øjet, så sidens navn får pladsen; linket hedder
    stadig Kontraktbridge. Forsiden, der intet sektionsnavn har, viser ordet selv (index.html). */
 @media (max-width:599px){
   #topbjaelke .tb-bar{ padding:8px 12px; gap:8px; }
@@ -109,12 +109,10 @@
   #topbjaelke .tb-navn, #tb-menu .tb-navn{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden;
     clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0; }
   #topbjaelke .tb-skille{ margin:0 5px 0 7px; }
+  /* Kun sidens eget navn: forælderen i brødkrummen står der ikke på telefoner (docs/DESIGN.md). */
+  #topbjaelke .tb-led-foraelder{ display:none; }
   #topbjaelke a.tb-sektion{ padding:0 6px; margin-left:-6px; }
   #tb-menu{ padding:12px 14px 18px; }
-}
-/* Under 480 px fylder forælderen højst 42 % og afkortes med …; den aktuelle side tager resten og afkortes sidst. */
-@media (max-width:479px){
-  #topbjaelke .tb-led-foraelder{ max-width:42%; }
 }
 /* Fælles tilgængelighed for hele www.kontraktbridge.dk (WCAG 2.1 AA; denne fil er kopieret byte for byte til alle repoer og
    hentes af alle sider og apps). Reduceret bevægelse: ingen animationer, overgange eller glidende rulning, når besøgende har bedt

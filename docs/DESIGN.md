@@ -49,7 +49,7 @@ Ens på alle sider. Under 600 px viser brødkrummen kun sidens eget navn ved log
 Et bord med flere hænder bygges som Spilplan-mockuppen (Claude Design, "Spilplan – mockup"; kopi i `Fordelingstræneren/docs/specs/design/spilplan/`). Franks valg 22. december 2026.
 
 - **Placering:** Nord øverst, Syd nederst, Vest til venstre og Øst til højre om et grønt felt (`--sg-table`) med N, S, V og Ø. Nord og Syd må gå over hele bredden.
-- **Navne:** Verdenshjørnet står over hånden ved Nord, Vest og Øst og **under** hånden ved Syd, eventuelt med rolle og hp ("Syd · dig", "Syd · 11 hp · spilfører").
+- **Navne:** Verdenshjørnet står over hånden ved Nord, Vest og Øst og **under** hånden ved Syd, eventuelt med rolle og hp ("Syd · dig", "Syd · 11 hp · spilfører"; i Farvebehandling og forsidens øvelse "Syd · hånden").
 - **Hånden:** fire linjer i rækkefølgen ♠ ♥ ♦ ♣. Linjerne er venstrestillet, så farvetegnene flugter, også hos Øst. Hånden som helhed er midtstillet på sin plads, og navnet er midtstillet for sig, så et langt navn ikke flytter kortene.
 - **Midten:** bogstaverne og eventuelt kontrakt, udspil, stikket eller de kort, der mangler.
 - **Mobil:** samme opstilling; intet når ud over kortet ved 320 px.

@@ -181,7 +181,7 @@ try {
   tjek(/translateY\(-3px\)/.test(hover) && /inset 0 3px 0 0 var\(--primary\)|inset 0 3px 0 0 #ff9f4a/.test(hover), 'Ved hover løftes kortet 3 px, med skygge og en orange streg øverst', hover);
   await kør(`document.fonts.ready.then(() => true)`);
 
-  // Niveaupiller, mini-øvelsen og fremgangen (SPEC-forside-aktiv-top.md).
+  // Niveaupiller, Dagens spil og fremgangen (SPEC-forside-aktiv-top.md).
   const synligeKort = () => kør(`[...document.querySelectorAll('#traenere .card')].filter((e) => e.getClientRects().length).map((e) => e.querySelector('h3').textContent.trim())`);
   await kør(`document.querySelector('#filt button[data-niveau="ny"]').click(); true`);
   tjek(JSON.stringify(await synligeKort()) === JSON.stringify(['Håndevaluering', 'Fordeling', 'Pointregnskab']), 'Pillen Ny i bridge viser Håndevaluering, Fordeling og Pointregnskab', JSON.stringify(await synligeKort()));
@@ -212,8 +212,9 @@ try {
   await åbn('index.html', 1280);
   const m22 = await kør(`(() => { const t = [...document.querySelectorAll('#g-meldinger + .tre .card')].map((c) => Math.round(c.getBoundingClientRect().top)); return { t, aria: [...document.querySelectorAll('.card .videre')].every((e) => e.getAttribute('aria-hidden') === 'true') }; })()`);
   tjek(m22.t.length === 4 && m22.t[0] === m22.t[1] && m22.t[2] === m22.t[3] && m22.t[1] < m22.t[2] && m22.aria, 'Meldinger står 2 × 2, og Åbn-linjen er skjult for skærmlæsere', JSON.stringify(m22));
-  const ov = await kør(`(() => { const svar = document.getElementById('oevelse-svar'); const før = !svar.hidden; document.querySelector('#oevelse .demo-linje[data-svar="forkert"]').click(); return { før, efter: !svar.hidden, titel: document.getElementById('oevelse-svar-titel').textContent, tekst: svar.textContent.replace(/\\s+/g, ' ').trim(), rigtig: document.querySelector('#oevelse .demo-linje.rigtig b')?.textContent, tryk: [...document.querySelectorAll('#oevelse .demo-linje')].map((b) => Math.round(b.getBoundingClientRect().height)) }; })()`);
-  tjek(!ov.før && ov.efter && ov.titel === 'Ikke den bedste linje.' && /77 %/.test(ov.tekst) && /36 %/.test(ov.tekst) && /^Linje [AB]$/.test(ov.rigtig) && ov.tryk.every((h) => h >= 44), 'Mini-øvelsen: svaret vises med 77 % og 36 %, den rigtige linje er markeret, og knapperne er mindst 44 px', JSON.stringify(ov));
+  // Dagens spil (bordet hentes fra Fordelingstræneren og vises ikke fra file://; knappen står altid).
+  const ds = await kør(`(() => { const a = document.querySelector('#dagens a.btn'); return { href: a.getAttribute('href'), h: Math.round(a.getBoundingClientRect().height), dato: document.getElementById('dagens-dato').textContent, bord: document.getElementById('dagens-bord').hidden }; })()`);
+  tjek(ds.href === '/fordelingstraeneren/#spilplan/dagens' && ds.h >= 44 && /^ · \d+\. \S+$/.test(ds.dato) && ds.bord, 'Dagens spil: datoen og knappen til spilsiden (mindst 44 px); uden spilfilen intet bord', JSON.stringify(ds));
   const idag = await kør(`(() => { const d = new Date(); if (d.getHours() < 4) d.setDate(d.getDate() - 1); const p = (n) => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); })()`);
   const gemFremgang = (nøgle, dag, streak) => kør(`localStorage.setItem(${JSON.stringify(nøgle)}, JSON.stringify({ version: 1, settings: { dayStartsAtHour: 4 }, streak: { current: ${streak}, best: ${streak}, lastDay: ${JSON.stringify(dag)} }, sessions: [{ day: ${JSON.stringify(dag)} }], items: {} })); true`);
   await kør(`localStorage.clear(); true`);

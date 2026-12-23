@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wAXhQ0nci3OGB7OOzSAq2lRdu0nSje7yvMyT1YnD2ME=' 'sha256-IVrdMAvmimx+OJQcw3ZSIaF83S6rzFXJmUOZ3uPUv/U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wAXhQ0nci3OGB7OOzSAq2lRdu0nSje7yvMyT1YnD2ME=' 'sha256-APXE5cHs4t9NGgGmu4jqvtoGTh3kksR+QQDQSW+YJ/A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kontraktbridge – gratis bridgetræning</title>
@@ -88,7 +88,7 @@ h2,h3,p,ul,figure{ margin:0; }
 .btn.ghost{ padding:12px 22px; background:transparent; box-shadow:inset 0 0 0 1px rgba(255,255,255,.3); color:var(--canvas-soft); }
 .btn.ghost:hover{ background:rgba(255,255,255,.08); }
 
-/* eksemplet fra Farvebehandling */
+/* Dagens spil (docs/specs/SPEC-dagens-spil.md i Fordelingstræneren) */
 .demo{ display:flex; flex-direction:column; gap:14px; padding:22px; background:var(--canvas); border-radius:20px; color:var(--ink); box-shadow:0 24px 48px -24px rgba(0,0,0,.6); }
 .demo-top{ display:flex; justify-content:space-between; align-items:center; font-size:14px; line-height:20px; color:var(--body); }
 .demo-top b{ font-weight:600; color:var(--ink); }
@@ -97,25 +97,14 @@ h2,h3,p,ul,figure{ margin:0; }
 .bord-n, .bord-s{ display:flex; flex-direction:column; align-items:center; gap:2px; }
 .bord-v{ grid-column:1; grid-row:2; } .bord-o{ grid-column:3; grid-row:2; }
 .bord-side{ font-size:14px; font-weight:600; letter-spacing:.02em; line-height:16px; color:var(--body); }
-.bord-hand{ font-size:22px; font-weight:600; line-height:28px; }
+.bord-hand{ font-size:18px; font-weight:600; line-height:23px; }
 .bord-midt{ grid-column:2; grid-row:2; display:flex; align-items:center; justify-content:center; width:132px; height:84px; padding:0 8px; border-radius:10px; background:var(--table); color:var(--table-text); font-size:14px; font-weight:600; line-height:1.25; text-align:center; }
 .demo-mål{ font:800 22px/1.1 var(--display); }
-.demo-linjer{ display:flex; flex-direction:column; gap:8px; font-size:14px; line-height:20px; }
-.demo-linje{ padding:10px 12px; border:1px solid var(--hairline); border-radius:var(--r-md); }
-.demo-linje.valgt{ padding:9px 11px; border:2px solid var(--ink); background:var(--primary-pale); }
-.demo-linje b{ font-weight:600; }
-.demo-valg{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:14px; line-height:20px; font-weight:600; }
-.demo-valg > :first-child{ color:var(--body); font-weight:400; }
-.demo-valg > :not(:first-child){ padding:6px 10px; border:1px solid var(--hairline); border-radius:10px; }
 
-/* mini-øvelsen: to knapper, svar med tallene fra Farvebehandlings motor */
 .demo-spoerg{ font-size:14px; line-height:20px; font-weight:600; }
-button.demo-linje{ width:100%; min-height:44px; text-align:left; font:inherit; font-size:14px; line-height:20px; color:var(--ink); background:var(--canvas); cursor:pointer; }
-button.demo-linje:hover{ border-color:var(--ink); }
-button.demo-linje[aria-pressed=true]{ padding:9px 11px; border:2px solid var(--ink); background:var(--primary-pale); }
-button.demo-linje.rigtig{ border-color:var(--positive-deep); background:#e6f3ec; }
-.demo-svar{ display:flex; flex-direction:column; gap:6px; padding:10px 12px; border-radius:var(--r-md); background:var(--primary-pale); font-size:14px; line-height:20px; }
-.demo-svar a{ display:inline-flex; align-items:center; min-height:44px; font-weight:600; }
+.demo .btn{ min-height:48px; }
+.dg-udspil{ display:inline-block; margin-top:4px; padding:2px 8px; border-radius:6px; background:var(--canvas); color:var(--ink); white-space:nowrap; }
+.dg-linje{ display:block; text-align:left; white-space:nowrap; }
 
 /* bjælken for den tilbagevendende bruger (kun med gemt fremgang) */
 .bruger{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 20px; padding:4px 20px; background:var(--canvas); border-radius:var(--r-lg); font-size:15px; line-height:22px; }
@@ -214,7 +203,6 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
   .hero-grid{ display:block; }
   .demo{ margin-top:22px; padding:16px; gap:12px; border-radius:18px; }
   .bord{ padding:10px 12px; }
-  .bord-hand{ font-size:18px; line-height:24px; }
   .bord-midt{ width:96px; height:70px; font-size:14px; line-height:1.2; }
   .hero-body{ gap:16px; }
   .eyebrow{ padding:5px 11px; font-size:14px; }
@@ -318,26 +306,18 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
         </div>
       </div>
 
-      <figure class="demo" id="oevelse" aria-label="En opgave fra Farvebehandling" data-en-aria="A task from Suit combinations">
-        <div class="demo-top"><b data-en="Suit combinations · Try it">Farvebehandling · Prøv selv</b><span data-en="1 task">1 opgave</span></div>
-        <div class="bord">
-          <span class="bord-n"><span class="bord-side" data-en="NORTH · DUMMY">NORD · BORDET</span><span class="bord-hand"><span class="su su-s">♠</span> 4 3 2</span></span>
+      <figure class="demo" id="dagens" aria-label="Dagens spil" data-en-aria="Deal of the day">
+        <div class="demo-top"><b><span data-en="Deal of the day">Dagens spil</span><span id="dagens-dato"></span></b><span data-en="same deal for everyone">samme spil til alle</span></div>
+        <div class="bord" id="dagens-bord" hidden>
+          <span class="bord-n"><span class="bord-side" data-en="NORTH · DUMMY">NORD · BORDET</span><span class="bord-hand" id="dagens-nord"></span></span>
           <span class="bord-side bord-v" data-en="WEST">VEST</span>
-          <span class="bord-midt" data-en="K J 10 9 8 7&lt;br&gt;missing">K B 10 9 8 7<br>mangler</span>
+          <span class="bord-midt" id="dagens-midt"></span>
           <span class="bord-side bord-o" data-en="EAST">ØST</span>
-          <span class="bord-s"><span class="bord-hand" data-en="&lt;span class=&quot;su su-s&quot;&gt;♠&lt;/span&gt; A Q 6 5"><span class="su su-s">♠</span> E D 6 5</span><span class="bord-side" data-en="SOUTH · HAND">SYD · HÅNDEN</span></span>
+          <span class="bord-s"><span class="bord-hand" id="dagens-syd"></span><span class="bord-side" data-en="SOUTH · YOU">SYD · DIG</span></span>
         </div>
-        <div class="demo-mål" data-en="Goal: 2 tricks">Mål: 2 stik</div>
-        <div class="demo-spoerg" data-en="Which line gives the best chance?">Hvilken linje giver størst chance?</div>
-        <div class="demo-linjer" id="linjer">
-          <button type="button" class="demo-linje" data-svar="rigtig"><b class="lbl"></b> · <span data-en="The ace first, then low from both hands and low from dummy towards the queen (finesse)">Esset først, derefter lille fra begge hænder og lille fra bordet mod damen (knibning)</span></button>
-          <button type="button" class="demo-linje" data-svar="forkert"><b class="lbl"></b> · <span data-en="The queen from hand; if West covers, low is played">Damen fra hånden; dækker Vest, lægges der lille</span></button>
-        </div>
-        <div class="demo-svar" id="oevelse-svar" role="status" hidden>
-          <b id="oevelse-svar-titel"></b>
-          <span data-en="Ace first gives 2 tricks in 77&#160;% of the layouts, the queen from hand in only 36&#160;%. Ace first wins when the suit splits 3-3, when East has the king, or when the king drops. The queen from hand wins only when the suit splits 3-3.">Esset først giver 2 stik i 77&#160;% af sidningerne, damen fra hånden kun i 36&#160;%. Esset først vinder, når farven sidder 3-3, når Øst har kongen, eller når kongen falder. Damen fra hånden vinder kun, når farven sidder 3-3.</span>
-          <a href="/fordelingstraeneren/#farvebehandling" data-en="Open the whole trainer →">Åbn hele træneren →</a>
-        </div>
+        <div class="demo-mål" data-en="3NT: 9 tricks are needed">3NT: der skal bruges 9 stik</div>
+        <div class="demo-spoerg" id="dagens-status" data-en="One deal a day, played against the computer.">Ét spil om dagen, spillet mod computeren.</div>
+        <a class="btn" href="/fordelingstraeneren/#spilplan/dagens" data-en="Play the deal of the day →">Spil dagens spil →</a>
       </figure>
     </div>
   </header>
@@ -726,20 +706,43 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
     if (START[gemt] || gemt === 'alle') vis(gemt);
   }
 
-  /* mini-øvelsen: rækkefølgen blandes ved hver indlæsning, og bogstaverne følger pladsen */
-  var ov = document.getElementById('oevelse');
-  if (ov) {
-    var ll = document.getElementById('linjer');
-    if (Math.random() < 0.5) ll.appendChild(ll.children[0]);
-    [].forEach.call(ll.children, function (b, i) { b.querySelector('.lbl').textContent = T('Linje ', 'Line ') + 'AB'.charAt(i); });
-    var linjer = ov.querySelectorAll('button.demo-linje');
-    linjer.forEach(function (b) {
-      b.addEventListener('click', function () {
-        linjer.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); x.classList.toggle('rigtig', x.getAttribute('data-svar') === 'rigtig'); });
-        document.getElementById('oevelse-svar-titel').textContent = b.getAttribute('data-svar') === 'rigtig' ? T('Rigtigt.', 'Correct.') : T('Ikke den bedste linje.', 'Not the best line.');
-        document.getElementById('oevelse-svar').hidden = false;
-      });
+  /* Dagens spil: spillene hentes fra Fordelingstræneren (samme fil, som spilsiden bruger); datoen er dansk tid. Fejler
+     hentningen, står kortet uden bord, og knappen virker stadig. */
+  function dagsNr(d) { var p = d.split('-'); return Date.UTC(+p[0], p[1] - 1, +p[2]) / 864e5; }
+  function kortnavn(v) { return v === 'T' ? '10' : EN ? v : ({ A: 'E', Q: 'D', J: 'B' }[v] || v); }
+  function farvetegn(el, i) { var s = document.createElement('span'); s.className = 'su ' + (i === 1 || i === 2 ? 'su-h' : 'su-s'); s.textContent = '♠♥♦♣'.charAt(i); el.appendChild(s); }
+  function haand(id, tekst) {
+    var el = document.getElementById(id); el.textContent = '';
+    tekst.split('.').forEach(function (farve, i) {
+      var l = document.createElement('span'); l.className = 'dg-linje';
+      farvetegn(l, i);
+      l.appendChild(document.createTextNode(' ' + (farve ? farve.split('').map(kortnavn).join(' ') : '–')));
+      el.appendChild(l);
     });
+  }
+  if (document.getElementById('dagens')) {
+    var idag = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Copenhagen', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    document.getElementById('dagens-dato').textContent = ' · ' + new Intl.DateTimeFormat(EN ? 'en-GB' : 'da-DK', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(idag + 'T00:00:00Z'));
+    try {
+      var mit = JSON.parse(localStorage.getItem('spilplan:v1')).dagens;
+      if (mit.dato === idag) document.getElementById('dagens-status').textContent = T('Dit første forsøg i dag gav ' + mit.stik + ' stik.', 'Your first attempt today took ' + mit.stik + ' tricks.');
+    } catch (e) {}
+    fetch('/fordelingstraeneren/dagens.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+      var n = d.spil.length, s = d.spil[(((dagsNr(idag) - dagsNr(d.start)) % n) + n) % n];
+      var h = s.pbn.slice(2).split(' ');
+      haand('dagens-nord', h[0]); haand('dagens-syd', h[2]);
+      var midt = document.getElementById('dagens-midt'); midt.textContent = '';
+      var t = document.createElement('span');
+      t.appendChild(document.createTextNode('3NT'));
+      t.appendChild(document.createElement('br'));
+      var u = document.createElement('span'); u.className = 'dg-udspil';
+      u.appendChild(document.createTextNode(T('udspil ', 'lead ')));
+      farvetegn(u, 'SHDC'.indexOf(s.udspil[0]));
+      u.appendChild(document.createTextNode(kortnavn(s.udspil[1])));
+      t.appendChild(u);
+      midt.appendChild(t);
+      document.getElementById('dagens-bord').hidden = false;
+    }).catch(function () {});
   }
 
   /* fremgang */

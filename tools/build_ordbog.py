@@ -30,7 +30,7 @@ SCORING_TABEL = ROD / 'tools' / 'data' / 'ordbog-scoring.json'
 SCORING_SIDE = ROD / 'scoring' / 'index.html'
 
 # Husets "Ikke"-ord (SPEC-sprog-og-ordbog.md, Husets fagord); de må kun stå som alternative termer.
-FORBUDTE_OPSLAGSORD = {'blindemand', 'den blinde', 'knibning', 'snit', 'dobbeltknibning', 'broer'}
+FORBUDTE_OPSLAGSORD = {'blindemand', 'den blinde', 'kipning', 'dobbelt kipning', 'dobbeltkipning', 'snit', 'dobbeltknibning', 'broer'}
 
 FELTER = {
     'ID': 'id',
@@ -464,7 +464,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 
   <section class="tools" aria-label="Søg og filtrér" data-en-aria="Search and filter">
     <label class="search"><span data-en="Search in Danish or English">Søgning på dansk eller engelsk</span>
-      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Fx kipning, finesse eller bordet" data-en-placeholder="E.g. finesse, kipning or dummy">
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Fx knibning, finesse eller bordet" data-en-placeholder="E.g. finesse, knibning or dummy">
     </label>
     <div class="filters">
       <fieldset class="filter-row"><legend data-en="Category">Kategori</legend>

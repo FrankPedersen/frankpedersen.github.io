@@ -11,7 +11,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 **Kategori:** Grundlæggende begreber
 **Kort definition:** Den plads, der spiller sidst i et stik, eller som melder efter en bestemt spiller.
 
-**Forklaring:** Baghånd har fordelen: den ser, hvad de andre har lagt, før den selv vælger. En honnør, der sidder efter spilførerens gaffel, kan derfor ikke fanges ved en kipning.
+**Forklaring:** Baghånd har fordelen: den ser, hvad de andre har lagt, før den selv vælger. En honnør, der sidder efter spilførerens gaffel, kan derfor ikke fanges ved en knibning.
 
 ### Bekende
 **ID:** `bekende`
@@ -78,7 +78,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 **Kategori:** Grundlæggende begreber
 **Kort definition:** Damen; et honnørkort med betydelig styrke.
 
-**Forklaring:** Damen tæller 2 hp. Den er ofte den honnør, en kipning skal fange, fx når spilfører har E B og håber, at damen sidder foran.
+**Forklaring:** Damen tæller 2 hp. Den er ofte den honnør, en knibning skal fange, fx når spilfører har E B og håber, at damen sidder foran.
 
 ### Delkontrakt
 **ID:** `delkontrakt`
@@ -202,7 +202,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 **Kategori:** Grundlæggende begreber
 **Kort definition:** Den plads, der spiller eller melder før en bestemt spiller.
 
-**Forklaring:** Forhånd melder eller spiller før en bestemt spiller og ser ikke dennes kort først. En honnør i forhånd kan derfor fanges ved en kipning.
+**Forklaring:** Forhånd melder eller spiller før en bestemt spiller og ser ikke dennes kort først. En honnør i forhånd kan derfor fanges ved en knibning.
 
 ### Giver
 **ID:** `giver`
@@ -330,7 +330,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 **Kategori:** Grundlæggende begreber
 **Kort definition:** Knægten; et billedkort med moderat styrke.
 
-**Forklaring:** Knægten tæller 1 hp. Den er sammen med tieren et vigtigt kort i honnørsekvenser og dobbelte kipninger.
+**Forklaring:** Knægten tæller 1 hp. Den er sammen med tieren et vigtigt kort i honnørsekvenser og dobbelte knibninger.
 
 ### Konge
 **ID:** `konge`
@@ -538,9 +538,9 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 **Forkortelse:** 9
 **Niveau:** begynder
 **Kategori:** Grundlæggende begreber
-**Kort definition:** Et kort med værdien ni; ofte relevant i sekvenser og kipninger.
+**Kort definition:** Et kort med værdien ni; ofte relevant i sekvenser og knibninger.
 
-**Forklaring:** Nieren er et mellemkort, der ofte giver farven et stik mere, fx K 10 9 mod små kort, hvor en dobbelt kipning kan give to stik.
+**Forklaring:** Nieren er et mellemkort, der ofte giver farven et stik mere, fx K 10 9 mod små kort, hvor en dobbelt knibning kan give to stik.
 
 ### Nord (N)
 **ID:** `nord-n`
@@ -812,9 +812,9 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 **Forkortelse:** 10
 **Niveau:** begynder
 **Kategori:** Grundlæggende begreber
-**Kort definition:** Tieren; et vigtigt kort i sekvenser og kipninger.
+**Kort definition:** Tieren; et vigtigt kort i sekvenser og knibninger.
 
-**Forklaring:** Tieren tæller ikke hp, men er en honnør og et vigtigt mellemkort, fx i E D 10, hvor en kipning med tieren kan fange knægten.
+**Forklaring:** Tieren tæller ikke hp, men er en honnør og et vigtigt mellemkort, fx i E D 10, hvor en knibning med tieren kan fange knægten.
 
 ### Toer (2)
 **ID:** `toer-2`
@@ -842,7 +842,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 **Kategori:** Grundlæggende begreber
 **Kort definition:** Et stik, modparten er sikker på at tage, fordi de har esset eller kongen.
 
-**Forklaring:** Toptaberne tælles før spillet. De kan ikke fjernes ved kipning, men nogle gange ved stjæling eller afkast.
+**Forklaring:** Toptaberne tælles før spillet. De kan ikke fjernes ved knibning, men nogle gange ved stjæling eller afkast.
 
 ### Treer (3)
 **ID:** `treer-3`
@@ -2289,15 +2289,15 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 
 **Forklaring:** At brænde en honnør er at bruge den uden at få noget for den, fx esset på et lille kort, når det kunne have fanget en honnør. Udtrykket bruges også om en chance, der går tabt.
 
-### Dobbelt kipning
+### Dobbelt knibning
 **ID:** `dobbelt-kipning`
 **Engelsk:** Double finesse
-**Alternative termer:** Dobbeltknibning, dobbeltknibe
+**Alternative termer:** Dobbeltknibning, dobbeltknibe, Dobbelt kipning
 **Niveau:** let øvet
 **Kategori:** Spilføring
-**Kort definition:** To kipninger i samme farve for at fange to af modpartens honnører.
+**Kort definition:** To knibninger i samme farve for at fange to af modpartens honnører.
 
-**Forklaring:** En kipning mod to manglende honnører, fx med E-D-10 mod K og B.
+**Forklaring:** En knibning mod to manglende honnører, fx med E-D-10 mod K og B.
 
 ### Dyk
 **ID:** `dyk`
@@ -2314,9 +2314,9 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 **Engelsk:** Eight ever, nine never
 **Niveau:** let øvet
 **Kategori:** Spilføring
-**Kort definition:** Huskeregel: Med otte kort i alt og manglende dame tages kipningen. Med ni toppes farven.
+**Kort definition:** Huskeregel: Med otte kort i alt og manglende dame tages knibningen. Med ni toppes farven.
 
-**Forklaring:** Huskereglen er en tommelfingerregel for den manglende dame: med otte kort i alt er kipningen bedst, med ni er det bedre at toppe farven. Den gælder ikke, når meldingerne eller udspillet har vist, hvor damen sidder.
+**Forklaring:** Huskereglen er en tommelfingerregel for den manglende dame: med otte kort i alt er knibningen bedst, med ni er det bedre at toppe farven. Den gælder ikke, når meldingerne eller udspillet har vist, hvor damen sidder.
 
 ### Etablering
 **ID:** `etablering`
@@ -2345,7 +2345,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 **Kategori:** Spilføring
 **Kort definition:** Den modspiller, som ikke bør komme ind, fordi et gennemspil eller en farvefortsættelse kan true kontrakten.
 
-**Forklaring:** Spilfører prøver at holde farehånden ude af stikket, fx ved at vælge den kipning, der taber til den ufarlige modspiller. I sans er farehånden ofte den, der har den lange farve, når den er spillet fri.
+**Forklaring:** Spilfører prøver at holde farehånden ude af stikket, fx ved at vælge den knibning, der taber til den ufarlige modspiller. I sans er farehånden ofte den, der har den lange farve, når den er spillet fri.
 
 ### Farvebehandling
 **ID:** `farvebehandling`
@@ -2354,7 +2354,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 **Kategori:** Spilføring
 **Kort definition:** Den bedste måde at spille en bestemt farvekombination på.
 
-**Forklaring:** Den bedste behandling afhænger af, hvor mange stik der skal bruges: med E D 10 9 over for 3 2 giver en dobbelt kipning flest stik, men en anden linje kan være sikrere for færre. Træneren Farvebehandling i Fordelingstræneren øver netop det.
+**Forklaring:** Den bedste behandling afhænger af, hvor mange stik der skal bruges: med E D 10 9 over for 3 2 giver en dobbelt knibning flest stik, men en anden linje kan være sikrere for færre. Træneren Farvebehandling i Fordelingstræneren øver netop det.
 
 ### Forbindelse
 **ID:** `forbindelse`
@@ -2372,7 +2372,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 **Kategori:** Spilføring
 **Kort definition:** Muligheden for at komme ind på hånden eller bordet, når man har brug for det.
 
-**Forklaring:** Gode forbindelser betyder, at spilfører kan skifte mellem hånden og bordet, når en kipning skal tages fra den rigtige hånd. Derfor tælles indgangene tidligt i spilleplanen.
+**Forklaring:** Gode forbindelser betyder, at spilfører kan skifte mellem hånden og bordet, når en knibning skal tages fra den rigtige hånd. Derfor tælles indgangene tidligt i spilleplanen.
 
 ### Fordelingssandsynlighed
 **ID:** `fordelingssandsynlighed`
@@ -2429,10 +2429,10 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 
 **Forklaring:** Det er tit bedst at vente med at indkassere, for vinderne er også indgange og kontrol over farverne. Indkasseres de for tidligt, kan modspillet få stik, der ellers var gået tabt.
 
-### Kipning
+### Knibning
 **ID:** `kipning`
 **Engelsk:** Finesse
-**Alternative termer:** Knibning, snit, Kip, Kippe, Knibe
+**Alternative termer:** Kipning, snit, Kip, Kippe, Knibe
 **Niveau:** begynder
 **Kategori:** Spilføring
 **Kort definition:** At spille mod en honnør i håb om, at modpartens højere kort sidder foran den, fx lille mod damen med esset og damen, når kongen mangler.
@@ -2484,9 +2484,9 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 **Alternative termer:** Offside
 **Niveau:** begynder
 **Kategori:** Spilføring
-**Kort definition:** Når en honnør sidder “forkert” i forhold til en kipning.
+**Kort definition:** Når en honnør sidder “forkert” i forhold til en knibning.
 
-**Forklaring:** Sidder kongen forkert, taber kipningen mod damen: kongen ligger efter gaflen E D og vinder damen. Spilfører kan prøve at undgå kipningen, fx med et slutspil, der tvinger modparten til at spille farven.
+**Forklaring:** Sidder kongen forkert, taber knibningen mod damen: kongen ligger efter gaflen E D og vinder damen. Spilfører kan prøve at undgå knibningen, fx med et slutspil, der tvinger modparten til at spille farven.
 
 ### Sidder rigtigt
 **ID:** `sidder-rigtigt`
@@ -2494,9 +2494,9 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 **Alternative termer:** Onside, I plads, Sidde i plads, Ude af plads
 **Niveau:** begynder
 **Kategori:** Spilføring
-**Kort definition:** Når en honnør sidder “rigtigt” i forhold til en kipning.
+**Kort definition:** Når en honnør sidder “rigtigt” i forhold til en knibning.
 
-**Forklaring:** En honnør sidder rigtigt, når den ligger foran gaflen, så kipningen lykkes, fx kongen hos Vest, når Syd spiller lille mod bordets E D. Uden andre oplysninger er det ca. 50 % for én honnør.
+**Forklaring:** En honnør sidder rigtigt, når den ligger foran gaflen, så knibningen lykkes, fx kongen hos Vest, når Syd spiller lille mod bordets E D. Uden andre oplysninger er det ca. 50 % for én honnør.
 
 ### Sikkerhedsspil
 **ID:** `sikkerhedsspil`
@@ -2572,7 +2572,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 **Kategori:** Spilføring
 **Kort definition:** En planlægningsmetode i trumfkontrakter, hvor spilføreren tæller forventede tabere og undersøger, hvordan de kan fjernes.
 
-**Forklaring:** Taberne tælles i den lange trumfhånd, typisk spilførerens. De kan fjernes ved trumfning på bordet, afkast på bordets vindere eller en kipning, der lykkes.
+**Forklaring:** Taberne tælles i den lange trumfhånd, typisk spilførerens. De kan fjernes ved trumfning på bordet, afkast på bordets vindere eller en knibning, der lykkes.
 
 ### Tempo
 **ID:** `tempo`
@@ -2728,7 +2728,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 **Kategori:** Modspil, udspil og signaler
 **Kort definition:** At spille en farve ud, så en bestemt modstander skal lægge til før ens makker, typisk den hånd, der har honnørerne.
 
-**Forklaring:** Den modstander, der skal lægge til før makker, er spillet igennem: lægger den en honnør, kan makker slå den, og lægger den lavt, kan makker vinde billigt. Tommelfingerreglen er gennem styrke og op til svaghed. Med K x x på bordet til venstre for udspilleren og E D hos makker bag bordet giver et udspil gennem kongen to stik; spilles farven fra makkers hånd, får kongen et stik. Spilfører gør det samme, når en kipning spilles gennem den modspiller, der kan have honnøren.
+**Forklaring:** Den modstander, der skal lægge til før makker, er spillet igennem: lægger den en honnør, kan makker slå den, og lægger den lavt, kan makker vinde billigt. Tommelfingerreglen er gennem styrke og op til svaghed. Med K x x på bordet til venstre for udspilleren og E D hos makker bag bordet giver et udspil gennem kongen to stik; spilles farven fra makkers hånd, får kongen et stik. Spilfører gør det samme, når en knibning spilles gennem den modspiller, der kan have honnøren.
 
 ### Honnør på honnør
 **ID:** `honnoer-paa-honnoer`
@@ -2737,7 +2737,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 **Kategori:** Modspil, udspil og signaler
 **Kort definition:** At lægge en honnør på spilførers honnør, så et af ens egne kort eller makkers kort bliver højt.
 
-**Forklaring:** Reglen gælder kun, når noget kan blive højt. Med D 6 5 på bordet, K 7 2 bag bordet, E B 4 hos spilfører og 10 9 8 3 hos makker giver kongen på damen makker et stik til tieren i tredje runde; dækkes damen ikke, får spilfører tre stik med en kipning mere. Ligger der to honnører i følge på bordet (D B 9), dækkes først den sidste: dækkes damen, kan spilfører bagefter tage en kipning mod makkers tier. Der dækkes ikke, når spilfører tydeligt har alle de manglende mellemkort, fx i en lang trumffarve.
+**Forklaring:** Reglen gælder kun, når noget kan blive højt. Med D 6 5 på bordet, K 7 2 bag bordet, E B 4 hos spilfører og 10 9 8 3 hos makker giver kongen på damen makker et stik til tieren i tredje runde; dækkes damen ikke, får spilfører tre stik med en knibning mere. Ligger der to honnører i følge på bordet (D B 9), dækkes først den sidste: dækkes damen, kan spilfører bagefter tage en knibning mod makkers tier. Der dækkes ikke, når spilfører tydeligt har alle de manglende mellemkort, fx i en lang trumffarve.
 
 ### Højt fra intet
 **ID:** `hoejt-fra-intet`
@@ -4002,7 +4002,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 **Kategori:** Avancerede teknikker
 **Kort definition:** En sandsynlighedsregel: lægger en modspiller ét af to lige store kort, er det mere sandsynligt, at han havde kortet alene, end at han valgte det blandt to.
 
-**Forklaring:** Har en modspiller to lige store kort, fx D B, er det tilfældigt, hvilket af dem han lægger. Falder damen, er det derfor mere sandsynligt, at den sad alene, end at den kom fra D B. Med E K 10 3 2 på bordet og 7 6 5 4 på hånden indkasseres esset, og Øst lægger damen. I næste runde spilles der fra hånden mod bordet, og når Vest lægger lavt, vinder kipningen mod knægten i ca. 65 % mod ca. 35 % for at toppe farven. Reglen forudsætter, at modspilleren vælger tilfældigt mellem de lige store kort; Fordelingstræneren regner den med i sine linjer.
+**Forklaring:** Har en modspiller to lige store kort, fx D B, er det tilfældigt, hvilket af dem han lægger. Falder damen, er det derfor mere sandsynligt, at den sad alene, end at den kom fra D B. Med E K 10 3 2 på bordet og 7 6 5 4 på hånden indkasseres esset, og Øst lægger damen. I næste runde spilles der fra hånden mod bordet, og når Vest lægger lavt, vinder knibningen mod knægten i ca. 65 % mod ca. 35 % for at toppe farven. Reglen forudsætter, at modspilleren vælger tilfældigt mellem de lige store kort; Fordelingstræneren regner den med i sine linjer.
 
 **Relaterede begreber:** kipning, fald
 
@@ -4058,7 +4058,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 **Kategori:** Avancerede teknikker
 **Kort definition:** Den bedste kontrakt baseret på hænderne.
 
-**Forklaring:** Med åbne kort kan den optimale kontrakt regnes ud for begge par som par-kontrakten (par betyder her normen, ikke makkerpar): den kontrakt, hvor ingen af parrene kan få en bedre score ved at melde videre eller doble. Den kan være et offer. Kan Nord-Syd vinde 4♥ i zonen (620), og går Øst-Vest kun to ned i 4♠ doblet uden for zonen (300), er par-kontrakten 4♠ doblet, for 5♥ en ned (−100) er ringere for Nord-Syd end 300 (§ 77). Post Mortem viser par-kontrakten for hvert spil. Ved bordet ser ingen alle kort, så den kontrakt, der er bedst i det lange løb, kan være en anden, fx når en slem kun vinder på en kipning.
+**Forklaring:** Med åbne kort kan den optimale kontrakt regnes ud for begge par som par-kontrakten (par betyder her normen, ikke makkerpar): den kontrakt, hvor ingen af parrene kan få en bedre score ved at melde videre eller doble. Den kan være et offer. Kan Nord-Syd vinde 4♥ i zonen (620), og går Øst-Vest kun to ned i 4♠ doblet uden for zonen (300), er par-kontrakten 4♠ doblet, for 5♥ en ned (−100) er ringere for Nord-Syd end 300 (§ 77). Post Mortem viser par-kontrakten for hvert spil. Ved bordet ser ingen alle kort, så den kontrakt, der er bedst i det lange løb, kan være en anden, fx når en slem kun vinder på en knibning.
 
 **Relaterede begreber:** aabne-kort, offer
 
@@ -4070,7 +4070,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 **Kategori:** Avancerede teknikker
 **Kort definition:** Den spilleplan, der giver størst matematisk sandsynlighed for det ønskede antal stik uden yderligere oplysninger.
 
-**Forklaring:** Planen findes ved at tælle de mulige sidninger af modpartens kort og lægge chancerne sammen for dem, hver linje vinder på. Skal farven give alle stikkene, og mangler damen med ni kort i alt (E K B 3 2 på bordet og 7 6 5 4 på hånden), vinder det at toppe farven i 53,1 %, fordi damen falder, når den sidder alene eller D x; esset og derefter kipningen vinder i 51,4 %. Med otte kort (6 5 4 på hånden) vender det: esset og kipningen vinder i 39,6 % og at toppe farven i 32,8 %. Det er huskereglen "Eight ever, nine never". Tallene gælder, før meldingerne eller spillet har vist noget om hænderne; derefter er det kortlæsningen, der afgør.
+**Forklaring:** Planen findes ved at tælle de mulige sidninger af modpartens kort og lægge chancerne sammen for dem, hver linje vinder på. Skal farven give alle stikkene, og mangler damen med ni kort i alt (E K B 3 2 på bordet og 7 6 5 4 på hånden), vinder det at toppe farven i 53,1 %, fordi damen falder, når den sidder alene eller D x; esset og derefter knibningen vinder i 51,4 %. Med otte kort (6 5 4 på hånden) vender det: esset og knibningen vinder i 39,6 % og at toppe farven i 32,8 %. Det er huskereglen "Eight ever, nine never". Tallene gælder, før meldingerne eller spillet har vist noget om hænderne; derefter er det kortlæsningen, der afgør.
 
 **Relaterede begreber:** fordelingssandsynlighed, eight-ever-nine-never, sikkerhedsspil
 
@@ -4127,7 +4127,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 **Kategori:** Avancerede teknikker
 **Kort definition:** Analyse hvor alle fire hænder er kendt; bruges til at beregne optimale linjer.
 
-**Forklaring:** Med åbne kort spiller både spilføreren og modspillerne, som om de kunne se alle 52 kort: spilføreren tager kun en kipning, når den går, og ingen gætter forkert. Det engelske double-dummy (DD) betyder det samme; dummy er det engelske ord for bordet. Spilfordelingerne fra turneringer har ofte en tabel over, hvor mange stik hver side kan vinde i hver farve og sans med åbne kort, regnet med et program som DDS, og Post Mortem sammenligner klubaftenens spil med de tal. Ved bordet ser ingen alle kort, så den linje, der er bedst med åbne kort, er ikke altid den, der giver størst chance.
+**Forklaring:** Med åbne kort spiller både spilføreren og modspillerne, som om de kunne se alle 52 kort: spilføreren tager kun en knibning, når den går, og ingen gætter forkert. Det engelske double-dummy (DD) betyder det samme; dummy er det engelske ord for bordet. Spilfordelingerne fra turneringer har ofte en tabel over, hvor mange stik hver side kan vinde i hver farve og sans med åbne kort, regnet med et program som DDS, og Post Mortem sammenligner klubaftenens spil med de tal. Ved bordet ser ingen alle kort, så den linje, der er bedst med åbne kort, er ikke altid den, der giver størst chance.
 
 **Relaterede begreber:** optimal-kontrakt
 
@@ -4151,7 +4151,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 **Kategori:** Talemåder og bridgeslang
 **Kort definition:** Man har spillet i en forkert rækkefølge og kan ikke komme det rigtige sted hen.
 
-**Forklaring:** Udtrykket bruges om spilføreren, der står på den forkerte hånd: er spilføreren inde på bordet, men skal den næste kipning tages fra hånden, og er der ingen indgang tilbage, er spilføreren fanget på det gale ben. Det sker typisk, når en indgang er brugt for tidligt, eller når stikkene er taget i en rækkefølge, der blokerer en farve. Det modsatte er at have forbindelserne i orden. Udtrykket kommer fra sporten, hvor en spiller, der står med vægten på det forkerte ben, ikke kan nå bolden; overført betyder det at blive overrumplet (Den Danske Ordbog under "fange nogen på det forkerte ben"; samme ordbog har "gale" som variant i "få det gale ben ud af sengen").
+**Forklaring:** Udtrykket bruges om spilføreren, der står på den forkerte hånd: er spilføreren inde på bordet, men skal den næste knibning tages fra hånden, og er der ingen indgang tilbage, er spilføreren fanget på det gale ben. Det sker typisk, når en indgang er brugt for tidligt, eller når stikkene er taget i en rækkefølge, der blokerer en farve. Det modsatte er at have forbindelserne i orden. Udtrykket kommer fra sporten, hvor en spiller, der står med vægten på det forkerte ben, ikke kan nå bolden; overført betyder det at blive overrumplet (Den Danske Ordbog under "fange nogen på det forkerte ben"; samme ordbog har "gale" som variant i "få det gale ben ud af sengen").
 
 **Relaterede begreber:** forbindelser, indgang
 
@@ -4336,7 +4336,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 - **Distribution** → [Fordeling](#fordeling)
 - **Distribution points** → [Fordelingspoint](#fordelingspoint)
 - **Double** → [Dobling](#dobling)
-- **Double finesse** → [Dobbelt kipning](#dobbelt-kipning)
+- **Double finesse** → [Dobbelt knibning](#dobbelt-kipning)
 - **Double jump** → [Dobbeltspring](#dobbeltspring)
 - **Double-dummy** → [Åbne kort](#aabne-kort)
 - **Doubled contract** → [Doblet kontrakt](#doblet-kontrakt)
@@ -4365,7 +4365,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 - **Face up / Faced card** → [Med forsiden opad](#med-forsiden-opad)
 - **Failure to alert** → [Manglende alert](#manglende-alert)
 - **Field** → [Feltet](#feltet)
-- **Finesse** → [Kipning](#kipning)
+- **Finesse** → [Knibning](#kipning)
 - **First-round control** → [Førsterundekontrol](#førsterundekontrol)
 - **Fit** → [Tilpasning](#tilpasning)
 - **Fit-showing jump** → [Fitvisende spring](#fitvisende-spring)
@@ -4724,7 +4724,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 - **Defensiven** → Defending side
 - **Delkontrakt** → Part-score
 - **Deltager** → Contestant(s)
-- **Dobbelt kipning** → Double finesse
+- **Dobbelt knibning** → Double finesse
 - **Dobbeltspring** → Double jump
 - **Doblet kontrakt** → Doubled contract
 - **Dobling** → Double
@@ -4814,8 +4814,8 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 - **Kamppoint** → Victory Points
 - **Kaptajn** → Captain
 - **Kendelse** → Ruling
-- **Kipning** → Finesse
 - **Klør** → Club
+- **Knibning** → Finesse
 - **Knægt** → Jack
 - **Konge** → King
 - **Konkurrencemelding** → Competitive bid

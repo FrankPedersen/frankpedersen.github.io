@@ -172,10 +172,10 @@ class Ordbogssiden(unittest.TestCase):
             self.assertEqual(t['@type'], 'DefinedTerm')
             self.assertEqual(t['inDefinedTermSet'], data['@id'])
             self.assertTrue(t['name'] and t['description'], t['url'])
-        kipning = next(t for t in termer if t['name'] == 'Kipning')
+        kipning = next(t for t in termer if t['name'] == 'Knibning')
         self.assertEqual(kipning['url'], 'https://www.kontraktbridge.dk/ordbog/#kipning')
         self.assertTrue(kipning['description'].startswith('At spille mod en honnør'))
-        for navn in ('Finesse', 'Knibning', 'snit'):
+        for navn in ('Finesse', 'Kipning', 'snit'):
             self.assertIn(navn, kipning['alternateName'])
 
 
@@ -301,10 +301,10 @@ class KategorierOgNiveauer(unittest.TestCase):
             self.assertIn('hold-up', søg(self.side, q), q)
             self.assertNotIn('dyk', søg(self.side, q), q)
         self.assertEqual(self.opslag['"Eight ever, nine never"']['Kort definition'],
-                         'Huskeregel: Med otte kort i alt og manglende dame tages kipningen. Med ni toppes farven.')
+                         'Huskeregel: Med otte kort i alt og manglende dame tages knibningen. Med ni toppes farven.')
 
     def test_forklaringerne_fra_forslaget(self):
-        for navn, tekst in (('Doubleton', 'To kort i en farve.'), ('Kipning', 'At spille op mod en gaffel i håb om, at det manglende kort sidder i plads.'),
+        for navn, tekst in (('Doubleton', 'To kort i en farve.'), ('Knibning', 'At spille op mod en gaffel i håb om, at det manglende kort sidder i plads.'),
                             ('Turneringsleder', 'Dommeren ved en bridgeturnering. Kan justere scoren ved regelbrud.'),
                             ('Tilpasning', 'De to hænder har mindst otte fælles kort i en farve.')):
             self.assertEqual(self.opslag[navn]['Forklaring'], tekst, navn)
@@ -321,10 +321,10 @@ class KategorierOgNiveauer(unittest.TestCase):
                                                              'Den konkrete procedure afhænger af de gældende turneringsbestemmelser.')
 
     def test_husets_ord_i_ordbogens_tekst(self):
-        # Kipning, knægt, hp, NT eller sans og bordet; de andre ord står kun som søgeord (og engelsk/indeks).
+        # Knibning, knægt, hp, NT eller sans og bordet; de andre ord står kun som søgeord (og engelsk/indeks).
         tekst = '\n'.join(l for l in self.kilde[:self.kilde.index('## Engelsk-dansk indeks')].splitlines()
-                          if not l.startswith(('**Alternative termer:**', '**Engelsk:**')))
-        for mønster in (r'\bbonde\b', r'\bknib\w*', r'\bsnit\b', r'\bUT\b', r'\bHCP\b', r'\bblindemand\w*'):
+                          if not l.startswith(('**Alternative termer:**', '**Engelsk:**', '**ID:**', '**Relaterede begreber:**')))
+        for mønster in (r'\bbonde\b', r'(?<![#\w])\w*kipning\w*', r'\bsnit\b', r'\bUT\b', r'\bHCP\b', r'\bblindemand\w*'):
             self.assertIsNone(re.search(mønster, tekst, re.I if mønster not in (r'\bUT\b', r'\bHCP\b') else 0), mønster)
 
 
@@ -569,10 +569,10 @@ class Portion10(unittest.TestCase):
     def test_eksemplerne_og_tallene(self):
         for navn, uddrag in (
                 ('Begrænset valg', 'Med E K 10 3 2 på bordet og 7 6 5 4 på hånden indkasseres esset, og Øst lægger damen.'),
-                ('Begrænset valg', 'vinder kipningen mod knægten i ca. 65 % mod ca. 35 % for at toppe farven'),
+                ('Begrænset valg', 'vinder knibningen mod knægten i ca. 65 % mod ca. 35 % for at toppe farven'),
                 ('Procentspil', 'vinder det at toppe farven i 53,1 %'),
-                ('Procentspil', 'esset og derefter kipningen vinder i 51,4 %'),
-                ('Procentspil', 'esset og kipningen vinder i 39,6 % og at toppe farven i 32,8 %'),
+                ('Procentspil', 'esset og derefter knibningen vinder i 51,4 %'),
+                ('Procentspil', 'esset og knibningen vinder i 39,6 % og at toppe farven i 32,8 %'),
                 ('Procentspil', 'huskereglen "Eight ever, nine never"'),
                 ('Kortlæsning', 'sidder en manglende dame hos Øst i to af tre tilfælde'),
                 ('Optimal kontrakt', 'Kan Nord-Syd vinde 4♥ i zonen (620), og går Øst-Vest kun to ned i 4♠ doblet uden for '
@@ -838,7 +838,7 @@ class Bygningen(unittest.TestCase):
         self.tekst = KILDE.read_text(encoding='utf-8')
 
     def test_fejler_hvis_et_opslagsord_er_et_af_husets_ikke_ord(self):
-        for ord_ in ('Knibning', 'Snit', 'Den blinde'):
+        for ord_ in ('Kipning', 'Snit', 'Den blinde'):
             ændret = self.tekst.replace('### Afkast\n', f'### {ord_}\n', 1)
             with self.assertRaises(self.bygger.OrdbogFejl, msg=ord_):
                 self.bygger.byg(ændret)

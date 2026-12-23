@@ -66,7 +66,7 @@ class DenFaellesClaudeMd(unittest.TestCase):
         cls.tekst = (MAPPE / 'CLAUDE.md').read_text(encoding='utf-8')
 
     def test_husets_ord(self):
-        for del_ in ('bordet (ikke blindemand)', 'kipning (ikke snit)', 'forbindelser (ikke broer)', 'slutspil',
+        for del_ in ('bordet (ikke blindemand)', 'knibning (ikke snit)', 'forbindelser (ikke broer)', 'slutspil',
                      'indspil', 'hp (', 'doubleton (ikke dobbeltton)', 'fittet (ikke fitten)', 'et fit'):
             self.assertIn(del_, self.tekst)
 
@@ -84,7 +84,7 @@ class DenFaellesClaudeMd(unittest.TestCase):
 
 
 class RepoernesClaudeMd(unittest.TestCase):
-    GENTAGELSER = ('**Systemdokumentation:**', 'Hemmeligheder skrives aldrig', '(ikke blindemand)', 'bordet, kipning',
+    GENTAGELSER = ('**Systemdokumentation:**', 'Hemmeligheder skrives aldrig', '(ikke blindemand)', 'bordet, knibning',
                    'dobbeltton', 'fitten', 'Skriv eller ret testene først')
     REPOSPECIFIKT = {
         'Forside': ('docs/specs/README.md', 'tools/tjek_fagord.py'),

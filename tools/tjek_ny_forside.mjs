@@ -176,7 +176,7 @@ try {
   tjek(JSON.stringify(ind.knapper) === JSON.stringify([['Start med Håndevaluering', '/fordelingstraeneren/#haandevaluering'], ['Se alle trænere', '#traenere']]), 'Knapperne i båndet: en start pr. niveau (som standard Håndevaluering) og Se alle trænere', JSON.stringify(ind.knapper));
   tjek(ind.punkter.length === 3 && ind.eyebrow === 'Gratis bridgetræning · ingen login', 'Mærkaten og de tre punkter i båndet', JSON.stringify([ind.eyebrow, ind.punkter]));
   tjek(!ind.saadan, 'Sådan virker det er væk som eget afsnit');
-  tjek(JSON.stringify(ind.mærkater) === JSON.stringify([`${TAL.konventioner} konventioner`, 'Ny', 'God til begyndere', 'Ny', `${TAL.farvekombinationer} kombinationer`, '5 min om dagen', 'Ny', 'Ny', `${TAL.farvekombinationer} kombinationer`]), 'Mærkaterne på trænerkortene', ind.mærkater.join());
+  tjek(JSON.stringify(ind.mærkater) === JSON.stringify([`${TAL.konventioner} konventioner`, 'God til begyndere', `${TAL.farvekombinationer} kombinationer`, '5 min om dagen', `${TAL.farvekombinationer} kombinationer`]), 'Mærkaterne på trænerkortene', ind.mærkater.join());
   const hover = await kør(`(() => { const kilde = [...document.querySelectorAll('style')].map((s) => s.textContent).join(' '); const m = kilde.match(/\\.card:hover\\{([^}]*)\\}/); return m ? m[1] : ''; })()`);
   tjek(/translateY\(-3px\)/.test(hover) && /inset 0 3px 0 0 var\(--primary\)|inset 0 3px 0 0 #ff9f4a/.test(hover), 'Ved hover løftes kortet 3 px, med skygge og en orange streg øverst', hover);
   await kør(`document.fonts.ready.then(() => true)`);

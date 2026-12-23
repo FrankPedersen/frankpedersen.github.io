@@ -30,3 +30,16 @@
   --bid-pas:#054d28; --bid-dbl:#a72027; --bid-rdbl:#1f5bb5;
 }
 @media (max-width:599px){ :root{ --sg-h1-size:30px; } }
+
+/* Bevægelse (docs/DESIGN.md, "Bevægelse"). Kun her står selve bevægelserne; siderne tager dem i brug inden for
+   @media (prefers-reduced-motion:no-preference). */
+@keyframes kb-facit{ from{ opacity:0; clip-path:inset(0 0 100% 0); } to{ opacity:1; clip-path:inset(0 0 0 0); } }
+@keyframes kb-bud{ from{ opacity:0; transform:translateY(6px); } }
+@keyframes kb-rigtigt{ 50%{ transform:scale(1.06); } }
+@keyframes kb-forkert{ 30%{ transform:translateX(-5px); } 70%{ transform:translateX(4px); } }
+@keyframes kb-kort-n{ from{ opacity:0; transform:translateY(-24px); } }
+@keyframes kb-kort-s{ from{ opacity:0; transform:translateY(24px); } }
+@keyframes kb-kort-v{ from{ opacity:0; transform:translateX(-24px); } }
+@keyframes kb-kort-oe{ from{ opacity:0; transform:translateX(24px); } }
+/* Et færdigt stik vises kort og samles mod vinderen (transform-origin sættes på det element, der bevæges). */
+@keyframes kb-saml{ 0%{ opacity:0; } 12%, 55%{ opacity:1; transform:none; } 100%{ opacity:0; transform:scale(.25); } }

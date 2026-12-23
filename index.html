@@ -253,6 +253,8 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
 @media (max-width:599px){
   .hero #topbjaelke .tb-navn{ position:static; width:auto; height:auto; margin:0; overflow:visible; clip:auto; clip-path:none; }
 }
+/* Trænerkort og tal giver efter ved tryk (docs/DESIGN.md, "Bevægelse"). */
+@media (prefers-reduced-motion:no-preference){ .card:active, .tal > a:active{ transform:scale(.98); } }
 @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } .hero #topbjaelke .tb-logo{ animation:none; } .card, .tal > a{ transition:none; } .card:hover, .tal > a:hover{ transform:none; } }
 
 /* ---- NYT i mock-up'en ---- */

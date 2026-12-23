@@ -62,6 +62,15 @@ Et bord med flere hænder bygges som Spilplan-mockuppen (Claude Design, "Spilpla
 
 - Højst fire meldinger pr. linje; den femte står under den første. Skemaer med verdenshjørner har kolonnerne V, N, Ø, S.
 
+## Bevægelse
+
+Franks valg 23. december 2026. Bevægelse viser, hvad der sker, og må aldrig koste ventetid.
+
+- **Meldinger** kommer én ad gangen, **kort** glider ind på bordet, et **færdigt stik** samles mod vinderen, **facit** folder sig ud, et rigtigt svar pulser, og et forkert ryster kort. **Forsidens kort** løfter sig ved musen og giver efter ved tryk.
+- Kun `transform`, `opacity` og `clip-path`, så intet flytter sig i layoutet. Højst 0,5 sekund pr. bevægelse (det samlede stik 0,8 sekund med ophold).
+- Knapper virker, mens bevægelsen kører. Ingen løkker, ingen bevægelse ved rulning og ingen baggrunde i bevægelse.
+- Alle regler står i `@media (prefers-reduced-motion:no-preference)` ([WCAG 2.3.3](https://www.w3.org/WAI/WCAG21/Understanding/animation-from-interactions)). Selve bevægelserne (`kb-…`) står i `assets/tokens.css`.
+
 ## Layout og tilgængelighed
 
 - Siderne måles ved 320, 390 og 1280 px uden vandret rulning.

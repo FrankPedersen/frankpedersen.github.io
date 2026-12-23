@@ -79,7 +79,8 @@
         + link('/konventionstraener/meldebord/', 'Meldebordet', 'The bidding table')
         + link('/konventionstraener/systembygger/', 'Systembygger', 'System builder')
         + link('/fordelingstraeneren/#haandevaluering', 'Håndevaluering', 'Hand evaluation')
-        + link('/konventionstraener/grundsystemer/', 'Grundsystemer', 'Basic systems'))
+        + link('/konventionstraener/grundsystemer/', 'Grundsystemer', 'Basic systems')
+        + link('/konventionstraener/delkontrakten/', 'Delkontrakten', 'Part scores'))
     +   kolonne('spil', 'Spilføring og modspil', 'Play and defence',
           link('/fordelingstraeneren/#farvebehandling', 'Farvebehandling', 'Suit combinations')
         + link('/fordelingstraeneren/#spilplan', 'Spilplan', 'Game plan')

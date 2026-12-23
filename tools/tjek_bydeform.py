@@ -55,6 +55,7 @@ UNDTAGELSER = [
     'Fortsæt:',
     'Find din træner',
     'Start øvelsen →',
+    'Spil dagens spil →',
     'Åbn →',
     'Send besked',
     # Bridgelove-trænerens knapper (flyttet fra Konventionstræneren)

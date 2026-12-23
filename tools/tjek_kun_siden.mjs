@@ -194,7 +194,8 @@ try {
     for (const lang of ['da', 'en']) {
       const hvor = `${navn} (${lang})`;
       await t.åbn(`${BASE}${sti}?lang=${lang}`);
-      const egne = t.svar.filter((s) => s.url.startsWith(BASE) && !s.url.endsWith('/favicon.ico'));
+      const egne = t.svar.filter((s) => s.url.startsWith(BASE) && !s.url.endsWith('/favicon.ico')
+        && !ANDRE_REPOER.test(new URL(s.url).pathname)); // fx Dagens spils datafil i Fordelingstræneren
       const dårlige = egne.filter((s) => s.status !== 200);
       tjek(egne.length > 0 && dårlige.length === 0, `${hvor}: ${egne.length} filer hentet fra sitet, alle 200`,
         dårlige.map((s) => `${s.status} ${s.url}`).join(' '));

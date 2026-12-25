@@ -46,13 +46,13 @@ a{ color:var(--ink); }
 a:focus-visible, button:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; border-radius:var(--r-md); }
 
 /* Topbjælken er den fælles fra assets/topbjaelke.css og assets/topbjaelke.js; logoet herunder er sidefodens. */
-.brand{ display:inline-flex; align-items:center; gap:12px; color:#fff; text-decoration:none; font:800 20px/1 var(--display); letter-spacing:-.01em; }
+.brand{ display:inline-flex; align-items:center; gap:var(--sg-space-md); color:#fff; text-decoration:none; font:800 20px/1 var(--display); letter-spacing:-.01em; }
 .logo{ display:inline-flex; align-items:center; justify-content:center; flex:none; width:40px; height:40px; border-radius:10px; background:var(--primary); color:var(--ink); font:800 14px/1 var(--display); letter-spacing:-.02em; }
 
 .om{ max-width:1200px; margin:0 auto; padding:56px clamp(16px,3vw,40px) 48px; display:flex; flex-direction:column; gap:56px; }
 
 /* indledning og kontakt */
-.om-intro{ display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:32px; align-items:start; }
+.om-intro{ display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:var(--sg-space-2xl); align-items:start; }
 .om-eyebrow{ font-size:14px; line-height:20px; font-weight:600; color:var(--eyebrow); }
 .om h1{ margin:10px 0 18px; font:800 var(--sg-h1-size)/var(--sg-h1-line) var(--display); letter-spacing:-.02em; }
 .om h2{ margin:0; font:800 clamp(26px,3.4vw,36px)/1.05 var(--display); letter-spacing:-.015em; }
@@ -72,7 +72,7 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--ink); outline-off
 .om-felt input::placeholder, .om-felt textarea::placeholder{ color:var(--grey); }
 .om-felt input:focus-visible, .om-felt textarea:focus-visible{ outline:2px solid var(--primary); outline-offset:2px; }
 .om-felt-skjult{ position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
-.om-send{ align-self:flex-start; min-height:48px; padding:8px 22px; border:0; border-radius:var(--r-pill);
+.om-send{ align-self:flex-start; min-height:48px; padding:var(--sg-space-sm) 22px; border:0; border-radius:var(--r-pill);
   background:var(--primary); color:var(--on-primary); font:600 16px/1.5 var(--sans); cursor:pointer; }
 .om-send:hover{ background:var(--primary-active); }
 .om-send:disabled{ opacity:.7; cursor:wait; }
@@ -81,7 +81,7 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--ink); outline-off
 .om-privat{ font-size:14px; line-height:20px; }
 /* privatlivsteksten foldet sammen under formularen (SPEC-om-mig.md, Kortspil og privatlivsteksten): details og summary
    virker uden JavaScript og med tastatur og skærmlæser. Linjen viser "Se …" eller "Skjul …" efter open, og pilen vender. */
-.om-privatliv summary{ display:inline-flex; align-items:center; gap:8px; min-height:44px; cursor:pointer; list-style:none;
+.om-privatliv summary{ display:inline-flex; align-items:center; gap:var(--sg-space-sm); min-height:44px; cursor:pointer; list-style:none;
   font-size:14px; line-height:20px; font-weight:600; color:var(--canvas-soft); }
 .om-privatliv summary::-webkit-details-marker{ display:none; }
 .om-privatliv summary:hover{ color:#fff; }
@@ -90,63 +90,63 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--ink); outline-off
 .om-pil{ flex:none; width:16px; height:16px; color:var(--soft-text); transition:transform .2s ease; }
 .om-privatliv[open] .om-pil{ transform:rotate(180deg); }
 .om-privatliv:not([open]) .om-skjul, .om-privatliv[open] .om-se{ display:none; }
-.om-privatliv p{ margin:8px 0 0; padding:14px 16px; border-radius:var(--r-md); background:rgba(255,255,255,.06);
+.om-privatliv p{ margin:var(--sg-space-sm) 0 0; padding:14px var(--sg-space-lg); border-radius:var(--r-md); background:rgba(255,255,255,.06);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.14); }
 @media (prefers-reduced-motion:reduce){ .om-pil{ transition:none; } }
 
 /* projekterne */
 .om-section{ display:flex; flex-direction:column; gap:20px; }
 .om-section > p{ margin:0; max-width:620px; color:#3a3a3a; }
-.om-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
-.om-card{ display:flex; flex-direction:column; gap:10px; padding:24px; border-radius:var(--r-xl); background:var(--canvas); color:var(--ink);
+.om-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--sg-space-lg); }
+.om-card{ display:flex; flex-direction:column; gap:10px; padding:var(--sg-space-xl); border-radius:var(--r-xl); background:var(--canvas); color:var(--ink);
   box-shadow:inset 0 0 0 1px var(--line); text-decoration:none; }
 a.om-card:hover{ box-shadow:inset 0 0 0 1px var(--ink); }
 .om-card h3{ margin:0; font-size:22px; line-height:28px; font-weight:600; letter-spacing:-.4px; }
 .om-card p{ margin:0; font-size:15px; line-height:22px; color:var(--body); }
-.om-tag{ align-self:flex-start; padding:2px 10px; border-radius:var(--r-pill); background:var(--canvas-soft); font-size:12px; line-height:20px; font-weight:600; color:var(--body); }
-.om-card-foot{ margin-top:auto; padding-top:8px; font-size:14px; line-height:20px; font-weight:600; }
+.om-tag{ align-self:flex-start; padding:var(--sg-space-xxs) 10px; border-radius:var(--r-pill); background:var(--canvas-soft); font-size:12px; line-height:20px; font-weight:600; color:var(--body); }
+.om-card-foot{ margin-top:auto; padding-top:var(--sg-space-sm); font-size:14px; line-height:20px; font-weight:600; }
 .om-card-foot.muted{ color:var(--muted); font-weight:400; }
 
 /* sidefod som på alle sider (SPEC-ny-forside.md, Afklaret): logo, én linje, knappen til Om mig og kontakt, kolonnerne Trænere og Opslag og ©-linjen */
-.foot{ display:flex; flex-direction:column; gap:16px; padding:24px 28px 18px; background:var(--ink); color:var(--canvas-soft); border-radius:20px; font-size:14px; line-height:20px; }
-.foot-top{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:20px 48px; }
+.foot{ display:flex; flex-direction:column; gap:var(--sg-space-lg); padding:var(--sg-space-xl) 28px 18px; background:var(--ink); color:var(--canvas-soft); border-radius:20px; font-size:14px; line-height:20px; }
+.foot-top{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:20px var(--sg-space-3xl); }
 .foot-about{ display:flex; flex-direction:column; align-items:flex-start; gap:10px; max-width:320px; }
 .foot-about p{ margin:0; color:#c9cdd2; }
 .foot .brand{ gap:10px; font-size:18px; }
-.foot .logo{ width:32px; height:32px; border-radius:8px; font-size:12px; }
-.foot-cols{ display:flex; flex-wrap:wrap; gap:16px 28px; }
-.foot-col{ display:flex; flex-direction:column; gap:4px; }
-.foot .foot-title{ margin:0 0 2px; font:600 11px/16px var(--sans); letter-spacing:.08em; text-transform:uppercase; color:#9aa0a6; }
-.foot-col ul{ display:flex; flex-direction:column; gap:4px; margin:0; padding:0; list-style:none; }
+.foot .logo{ width:32px; height:32px; border-radius:var(--sg-radius-sm); font-size:12px; }
+.foot-cols{ display:flex; flex-wrap:wrap; gap:var(--sg-space-lg) 28px; }
+.foot-col{ display:flex; flex-direction:column; gap:var(--sg-space-xs); }
+.foot .foot-title{ margin:0 0 var(--sg-space-xxs); font:600 11px/16px var(--sans); letter-spacing:.08em; text-transform:uppercase; color:#9aa0a6; }
+.foot-col ul{ display:flex; flex-direction:column; gap:var(--sg-space-xs); margin:0; padding:0; list-style:none; }
 .foot a{ color:#fff; text-decoration:underline; text-decoration-color:rgba(255,255,255,.35); text-underline-offset:4px; }
 .foot a:hover{ color:var(--primary-active); text-decoration-color:currentColor; }
 .foot a.brand{ text-decoration:none; }
-.foot a.foot-cta{ display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border-radius:var(--r-pill); background:var(--primary); color:var(--on-primary); font-weight:600; text-decoration:none; }
+.foot a.foot-cta{ display:inline-flex; align-items:center; gap:var(--sg-space-sm); min-height:36px; padding:0 14px; border-radius:var(--r-pill); background:var(--primary); color:var(--on-primary); font-weight:600; text-decoration:none; }
 .foot a.foot-cta:hover{ background:#ffb46e; color:var(--on-primary); }
 .foot a:focus-visible{ outline-color:var(--primary); }
-.legal{ padding-top:12px; border-top:1px solid var(--body); font-size:12px; line-height:16px; color:#9aa0a6; }
+.legal{ padding-top:var(--sg-space-md); border-top:1px solid var(--body); font-size:12px; line-height:16px; color:#9aa0a6; }
 .legal-extra{ display:none; }
 @media (max-width:999px){
-  .foot{ gap:12px; padding:18px 18px 14px; }
-  .foot-top{ flex-direction:column; align-items:stretch; gap:12px; }
-  .foot-about{ flex-direction:row; align-items:center; justify-content:space-between; gap:12px; max-width:none; }
+  .foot{ gap:var(--sg-space-md); padding:18px 18px 14px; }
+  .foot-top{ flex-direction:column; align-items:stretch; gap:var(--sg-space-md); }
+  .foot-about{ flex-direction:row; align-items:center; justify-content:space-between; gap:var(--sg-space-md); max-width:none; }
   .foot-about p{ display:none; }
-  .foot .brand{ gap:8px; font-size:16px; }
+  .foot .brand{ gap:var(--sg-space-sm); font-size:16px; }
   .foot .logo{ width:30px; height:30px; font-size:11px; }
   .foot a.foot-cta{ min-height:44px; font-size:13px; }
   .foot-cta .pil{ display:none; }
-  .foot-cols{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 12px; }
-  .foot-col, .foot-col ul{ gap:2px; }
+  .foot-cols{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px var(--sg-space-md); }
+  .foot-col, .foot-col ul{ gap:var(--sg-space-xxs); }
   .foot-col li a{ display:block; padding:3px 0; }
   .legal{ padding-top:10px; }
   .legal-extra{ display:inline; }
 }
 
 @media (max-width:760px){
-  .om{ padding-top:32px; gap:40px; }
+  .om{ padding-top:var(--sg-space-2xl); gap:40px; }
   .om-intro, .om-grid{ grid-template-columns:1fr; }
   .om-lead{ font-size:17px; line-height:27px; }
-  .om-kontakt{ padding:24px 20px; }
+  .om-kontakt{ padding:var(--sg-space-xl) 20px; }
 }
 </style>
 </head>

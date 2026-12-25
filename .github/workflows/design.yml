@@ -1,0 +1,21 @@
+# Designtjek: ingen nye løse afstande eller farver uden for tokens.css (tools/tjek_design.mjs, docs/DESIGN.md).
+name: Designtjek
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  design:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node tools/tjek_design.mjs

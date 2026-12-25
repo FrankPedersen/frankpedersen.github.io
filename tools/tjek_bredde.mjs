@@ -1,5 +1,5 @@
-// Accepttest i en rigtig browser (SPEC-sprog-og-ordbog.md): ved 390 px har forsiden, Om mig og ordbogssiden ingen
-// vandret rulning, på dansk og engelsk. Kræver Node 22+ (fetch og WebSocket) og Chrome eller Edge.
+// Accepttest i en rigtig browser (SPEC-sprog-og-ordbog.md): ved 320, 390, 768 og 1280 px har forsiden, Om mig
+// og ordbogssiden ingen vandret rulning, på dansk og engelsk. Kræver Node 22+ (fetch og WebSocket) og Chrome eller Edge.
 //
 //   node tools/tjek_bredde.mjs [sider …]
 //
@@ -11,7 +11,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROD = fileURLToPath(new URL('..', import.meta.url));
-const BREDDE = 390;
+const BREDDER = [320, 390, 768, 1280];
 const SIDER = process.argv.length > 2 ? process.argv.slice(2) : ['index.html', 'om-mig/index.html', 'ordbog/index.html'];
 const KANDIDATER = [
   process.env.CHROME,
@@ -47,8 +47,8 @@ async function json(sti, metode = 'GET') {
   throw new Error(`Browseren svarer ikke på ${sti}`);
 }
 
-/** Åbner siden ved 390 px og giver dokumentets bredde og de elementer, der stikker ud. */
-async function mål(url) {
+/** Åbner siden ved den givne bredde og giver dokumentets bredde og de elementer, der stikker ud. */
+async function mål(url, bredde) {
   const fane = await json(`/json/new?about:blank`, 'PUT');
   const ws = new WebSocket(fane.webSocketDebuggerUrl);
   await new Promise((r, f) => { ws.onopen = r; ws.onerror = f; });
@@ -61,7 +61,7 @@ async function mål(url) {
     else if (data.method) hændelser.push(data.method);
   };
   const send = (method, params = {}) => new Promise((r) => { const n = ++id; ventende.set(n, r); ws.send(JSON.stringify({ id: n, method, params })); });
-  await send('Emulation.setDeviceMetricsOverride', { width: BREDDE, height: 844, deviceScaleFactor: 2, mobile: true });
+  await send('Emulation.setDeviceMetricsOverride', { width: bredde, height: 844, deviceScaleFactor: 2, mobile: true });
   await send('Page.enable');
   await send('Page.navigate', { url });
   for (let i = 0; i < 100 && !hændelser.includes('Page.loadEventFired'); i++) await vent(100);
@@ -88,10 +88,12 @@ try {
   for (const sti of SIDER) {
     for (const lang of ['da', 'en']) {
       const url = `${pathToFileURL(resolve(ROD, sti)).href}?lang=${lang}`;
-      const r = await mål(url);
-      const ok = r.scroll <= r.client;
-      if (!ok) fejl++;
-      console.log(`${ok ? 'ok  ' : 'FEJL'} ${sti} (${lang}): ${r.scroll} px i en ${r.client} px bred skærm${ok ? '' : ` – stikker ud: ${r.ud.join(', ')}`}`);
+      for (const bredde of BREDDER) {
+        const r = await mål(url, bredde);
+        const ok = r.scroll <= bredde;
+        if (!ok) fejl++;
+        console.log(`${ok ? 'ok  ' : 'FEJL'} ${sti} (${lang}): ${r.scroll} px i en ${r.client} px bred skærm${ok ? '' : ` – stikker ud: ${r.ud.join(', ')}`}`);
+      }
     }
   }
 } finally {

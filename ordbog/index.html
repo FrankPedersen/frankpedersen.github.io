@@ -97,38 +97,38 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .idx li{ break-inside:avoid; }
 
 /* sidefod som på alle sider (SPEC-ny-forside.md, Afklaret): logo, én linje, knappen til Om mig og kontakt, kolonnerne Trænere og Opslag og ©-linjen */
-.footer{ display:flex; flex-direction:column; gap:var(--sg-space-lg); padding:var(--sg-space-xl) 28px 18px; background:var(--ink); color:var(--canvas-soft); border-radius:20px; font-size:14px; line-height:20px; }
-.footer-top{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:20px var(--sg-space-3xl); }
-.footer-about{ display:flex; flex-direction:column; align-items:flex-start; gap:10px; max-width:320px; }
-.footer-about p{ margin:0; color:#c9cdd2; }
-.footer .brand{ gap:10px; font-size:18px; }
+.footer{ display:flex; flex-direction:column; gap:var(--sg-space-xl); padding:var(--sg-space-xl); background:var(--ink); color:var(--canvas-soft); border-radius:var(--sg-radius-xl); font-size:14px; line-height:20px; }
+.footer-top{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:var(--sg-space-xl); }
+.footer-about{ display:flex; flex-direction:column; align-items:flex-start; gap:var(--sg-space-md); }
+.footer .brand{ gap:var(--sg-space-sm); min-height:44px; font-size:18px; }
 .footer .logo{ width:32px; height:32px; border-radius:var(--sg-radius-sm); font-size:12px; }
-.footer-cols{ display:flex; flex-wrap:wrap; gap:var(--sg-space-lg) 28px; }
-.footer-col{ display:flex; flex-direction:column; gap:var(--sg-space-xs); }
-.footer .footer-title{ margin:0 0 var(--sg-space-xxs); font:600 11px/16px var(--sans); letter-spacing:.08em; text-transform:uppercase; color:#9aa0a6; }
-.footer-col ul{ display:flex; flex-direction:column; gap:var(--sg-space-xs); margin:0; padding:0; list-style:none; }
+.footer-cols{ display:flex; flex-wrap:wrap; gap:var(--sg-space-xl) var(--sg-space-2xl); }
+.footer summary{ margin-bottom:var(--sg-space-xs); list-style:none; pointer-events:none; }
+.footer summary::-webkit-details-marker{ display:none; }
+.footer .footer-title{ margin:0; font:600 14px/20px var(--sans); letter-spacing:normal; color:#c9cdd2; }
+.footer-col ul{ margin:0; padding:0; list-style:none; }
+.footer-col li a{ display:flex; align-items:center; min-height:28px; }
 .footer a{ color:#fff; text-decoration:underline; text-decoration-color:rgba(255,255,255,.35); text-underline-offset:4px; }
 .footer a:hover{ color:var(--primary-active); text-decoration-color:currentColor; }
 .footer a.brand{ text-decoration:none; }
-.footer a.footer-cta{ display:inline-flex; align-items:center; gap:var(--sg-space-sm); min-height:36px; padding:0 14px; border-radius:var(--r-pill); background:var(--primary); color:var(--on-primary); font-weight:600; text-decoration:none; }
+.footer a.footer-cta{ display:inline-flex; align-items:center; min-height:44px; padding:0 var(--sg-space-lg); border-radius:var(--sg-radius-pill); background:var(--primary); color:var(--on-primary); font-weight:600; text-decoration:none; white-space:nowrap; }
 .footer a.footer-cta:hover{ background:#ffb46e; color:var(--on-primary); }
-.footer a:focus-visible{ outline-color:var(--primary); }
-.legal{ padding-top:var(--sg-space-md); border-top:1px solid var(--body); font-size:12px; line-height:16px; color:#9aa0a6; }
-.legal-extra{ display:none; }
+.footer a:focus-visible, .footer summary:focus-visible{ outline:2px solid var(--primary); outline-offset:2px; }
+.legal{ padding-top:var(--sg-space-lg); border-top:1px solid var(--body); font-size:12px; line-height:16px; color:#c9cdd2; }
 @media (max-width:999px){
-  .footer{ gap:var(--sg-space-md); padding:18px 18px 14px; }
-  .footer-top{ flex-direction:column; align-items:stretch; gap:var(--sg-space-md); }
-  .footer-about{ flex-direction:row; align-items:center; justify-content:space-between; gap:var(--sg-space-md); max-width:none; }
-  .footer-about p{ display:none; }
-  .footer .brand{ gap:var(--sg-space-sm); font-size:16px; }
-  .footer .logo{ width:30px; height:30px; font-size:11px; }
-  .footer a.footer-cta{ min-height:44px; font-size:13px; }
-  .footer-cta .pil{ display:none; }
-  .footer-cols{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px var(--sg-space-md); }
-  .footer-col, .footer-col ul{ gap:var(--sg-space-xxs); }
-  .footer-col li a{ display:block; padding:3px 0; }
-  .legal{ padding-top:10px; }
-  .legal-extra{ display:inline; }
+  .footer{ gap:var(--sg-space-lg); padding:var(--sg-space-lg); }
+  .footer-top{ flex-direction:column; align-items:stretch; gap:var(--sg-space-lg); }
+  .footer-about{ flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--sg-space-sm) var(--sg-space-md); }
+  .footer .brand{ font-size:16px; }
+  .footer a.footer-cta{ padding:0 var(--sg-space-md); }
+  .footer-cols{ flex-direction:column; gap:0; }
+  .footer-col{ border-top:1px solid var(--body); }
+  .footer summary{ display:flex; align-items:center; justify-content:space-between; min-height:48px; margin:0; cursor:pointer; pointer-events:auto; }
+  .footer summary::after{ content:""; width:8px; height:8px; margin-right:var(--sg-space-xs); border:solid currentColor; border-width:0 2px 2px 0; transform:translateY(-2px) rotate(45deg); }
+  .footer details[open] summary::after{ transform:translateY(2px) rotate(225deg); }
+  .footer .footer-title{ font-size:16px; line-height:24px; color:var(--canvas-soft); }
+  .footer-col ul{ padding-bottom:var(--sg-space-sm); }
+  .footer-col li a{ min-height:44px; }
 }
 
 @media (max-width:760px){
@@ -3434,12 +3434,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
     <div class="footer-top">
       <div class="footer-about">
         <a class="brand" href="/"><span class="logo" aria-hidden="true">7NT</span>Kontraktbridge</a>
-        <p data-en="Free bridge training in the browser. Made by Frank Pedersen.">Gratis bridgetræning i browseren. Lavet af Frank Pedersen.</p>
-        <a class="footer-cta" href="/om-mig/" data-en="About me and contact &lt;span class=&quot;pil&quot; aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;">Om mig og kontakt <span class="pil" aria-hidden="true">→</span></a>
+        <a class="footer-cta" href="/om-mig/" data-en="About me and contact">Om mig og kontakt</a>
       </div>
       <div class="footer-cols">
         <nav class="footer-col" aria-labelledby="footer-meldinger">
-          <h2 class="footer-title" id="footer-meldinger" data-en="Bidding">Meldinger</h2>
+          <details open>
+          <summary><h2 class="footer-title" id="footer-meldinger" data-en="Bidding">Meldinger</h2></summary>
           <ul>
             <li><a href="/konventionstraener/" data-en="Convention trainer">Konventionstræner</a></li>
             <li><a href="/konventionstraener/meldebord/" data-en="The bidding table">Meldebordet</a></li>
@@ -3448,36 +3448,44 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
             <li><a href="/konventionstraener/grundsystemer/" data-en="Basic systems">Grundsystemer</a></li>
             <li><a href="/konventionstraener/delkontrakten/" data-en="Part scores">Delkontrakten</a></li>
           </ul>
+          </details>
         </nav>
         <nav class="footer-col" aria-labelledby="footer-spil">
-          <h2 class="footer-title" id="footer-spil" data-en="Play and defence">Spilføring og modspil</h2>
+          <details open>
+          <summary><h2 class="footer-title" id="footer-spil" data-en="Play and defence">Spilføring og modspil</h2></summary>
           <ul>
             <li><a href="/fordelingstraeneren/#farvebehandling" data-en="Suit combinations">Farvebehandling</a></li>
             <li><a href="/fordelingstraeneren/#spilplan" data-en="Game plan">Spilplan</a></li>
             <li><a href="/fordelingstraeneren/#modspil" data-en="Defence">Modspil</a></li>
           </ul>
+          </details>
         </nav>
         <nav class="footer-col" aria-labelledby="footer-optaelling">
-          <h2 class="footer-title" id="footer-optaelling" data-en="Counting and laws">Optælling og regler</h2>
+          <details open>
+          <summary><h2 class="footer-title" id="footer-optaelling" data-en="Counting and laws">Optælling og regler</h2></summary>
           <ul>
             <li><a href="/fordelingstraeneren/#fordeling" data-en="Distribution">Fordeling</a></li>
             <li><a href="/fordelingstraeneren/#pointregnskab" data-en="Point count">Pointregnskab</a></li>
             <li><a href="/bridgelove/" data-en="Laws of bridge">Bridgelove</a></li>
           </ul>
+          </details>
         </nav>
         <nav class="footer-col" aria-labelledby="footer-opslag">
-          <h2 class="footer-title" id="footer-opslag" data-en="Analysis and reference">Analyse og opslag</h2>
+          <details open>
+          <summary><h2 class="footer-title" id="footer-opslag" data-en="Analysis and reference">Analyse og opslag</h2></summary>
           <ul>
             <li><a href="/postmortem/" data-en="Post Mortem">Post Mortem</a></li>
             <li><a href="/fordelingstraeneren/#analyse" data-en="Suit analysis">Farvebehandling – Analyse</a></li>
             <li><a href="/ordbog/" data-en="Bridge dictionary">Bridgeordbog</a></li>
             <li><a href="/scoring/" data-en="Scoring in bridge">Scoring i bridge</a></li>
           </ul>
+          </details>
         </nav>
       </div>
     </div>
-    <div class="legal">© 2026 Frank Pedersen<span data-en=". All rights reserved">. Alle rettigheder forbeholdes</span><span class="legal-extra" data-en=" · Free bridge training in the browser"> · Gratis bridgetræning i browseren</span></div>
+    <div class="legal">© 2026 Frank Pedersen<span data-en=". All rights reserved">. Alle rettigheder forbeholdes</span></div>
   </footer>
+  <script src="../assets/footer.js"></script>
 </main>
 
 <script>

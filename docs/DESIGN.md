@@ -56,6 +56,8 @@ Al luft (`padding`, `margin` og `gap`) tages fra skalaen, så siderne får samme
 
 Ens på alle sider. Under 600 px viser brødkrummen kun sidens eget navn ved logoet; forælderen skjules (menuen og sidens egne tilbagelinks fører videre). Kilden er `tools/topbjaelke.json`, `assets/topbjaelke.css` og `assets/topbjaelke.js` i Forside (`node tools/tjek_topbjaelke.mjs`). Listen over menupunkter står kun dér.
 
+Sidefoden er ens på alle sider: logo, "Om mig og kontakt", fire grupper efter emne og ©-linjen. Under 1000 px er grupperne foldet sammen og åbnes med et tryk på mindst 44 px; fra 1000 px står de åbne som kolonner. Kilden er `assets/footer.js` i Forside; Konventionstræner har en kopi, og Fordelingstræner og Post Mortem har samme markup i React med `ui/fold.ts`.
+
 ## Knapper, kort og felter
 
 - Primærknappen er orange med mørk tekst, og der er højst én pr. kort. Sekundære handlinger er en knap med kant eller et tekstlink.

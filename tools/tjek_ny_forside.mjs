@@ -29,17 +29,8 @@ if (!CHROME) {
 const TAL = JSON.parse(readFileSync(join(ROD, 'tools', 'tal.json'), 'utf8'));
 const TALLENE = [TAL.konventioner, TAL.farvekombinationer, TAL.moenstre, TAL.ord].map(String);
 const SIDER = ['index.html', 'om-mig/index.html', 'ordbog/index.html', 'scoring/index.html'];
-// Sidefodens højde før den nye forside (tagget v-foer-ny-forside).
-const HØJDE_FØR = { 1280: 355, 390: 629 };
-// Sidefodens højde før Modspil (tagget v-foer-sidefod-modspil): på dansk ens på alle fire sider, på engelsk højere ved 320 px.
-// Den nye linje må gøre den højst én linje højere (SPEC-sidefod-modspil.md): 24 px fra 1000 px og 28 px under.
-const FØR_MODSPIL = { da: { 1280: 249, 999: 313, 390: 329, 320: 345 }, en: { 1280: 249, 999: 313, 390: 329, 320: 365 } };
-const LINJE = (bredde) => (bredde >= 1000 ? 24 : 28);
-// Spilplan kom med i sidefoden med den fælles topbjælke (../SPEC-navigation-og-layout.md, del 2a): én linje mere i Trænere.
-// Bridgelove: én linje mere i Trænere (SPEC-bridgelove-menu.md).
-// Grundsystemer: én linje mere i Meldinger.
-// Kampen om delkontrakten: én linje mere i Meldinger (kun menu og sidefod, intet kort).
-const NYE_LINJER = 6;
+// Sidefoden er foldet sammen under 1000 px; ved 320 px står knappen og ©-linjen på deres egne linjer.
+const HØJST = { 1280: 300, 999: 340, 390: 340, 320: 410 };
 
 const vent = (ms) => new Promise((r) => setTimeout(r, ms));
 let fejl = 0;
@@ -300,6 +291,10 @@ try {
   // Sidefoden på alle sider.
   const fod = () => kør(`(() => {
     const f = document.querySelector('footer');
+    const foldet = [...f.querySelectorAll('details')].map((d) => !d.open);
+    const lukket = Math.round(f.getBoundingClientRect().height);
+    const greb = [...f.querySelectorAll('summary')].map((s) => Math.round(s.getBoundingClientRect().height));
+    [...f.querySelectorAll('details')].forEach((d) => { d.open = true; });
     const t = (e) => e.textContent.replace(/\\s+/g, ' ').trim();
     const k = (e) => e.getBoundingClientRect();
     const synlig = (e) => e.getClientRects().length > 0;
@@ -309,7 +304,7 @@ try {
     const links = [...f.querySelectorAll('nav a')];
     const cta = [...f.querySelectorAll('a')].find((a) => /Om mig og kontakt|About me and contact/.test(t(a)));
     const brand = f.querySelector('a.brand');
-    return { højde: Math.round(k(f).height), kolonner, polstring: [cs.paddingTop, cs.paddingRight, cs.paddingBottom, cs.paddingLeft].join(' '), linjehøjde: cs.lineHeight, logo: [Math.round(k(logo).width), Math.round(k(logo).height)], rækker: links.map((a) => Math.round(k(a).height)), afstand: Math.round(k(links[1].closest('li')).top - k(links[0].closest('li')).bottom), samme: Math.abs((k(cta).top + k(cta).height / 2) - (k(brand).top + k(brand).height / 2)) < 2, ctaHøjde: Math.round(k(cta).height), om: /Jeg er bridgeentusiast/.test(f.textContent), legal: t(f.querySelector('.legal')), p: synlig(f.querySelector('p')), ud: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+    return { højde: lukket, foldet, greb, kolonner, polstring: [cs.paddingTop, cs.paddingRight, cs.paddingBottom, cs.paddingLeft].join(' '), linjehøjde: cs.lineHeight, logo: [Math.round(k(logo).width), Math.round(k(logo).height)], rækker: links.map((a) => Math.round(k(a).height)), afstand: Math.round(k(links[1].closest('li')).top - k(links[0].closest('li')).bottom), samme: Math.abs((k(cta).top + k(cta).height / 2) - (k(brand).top + k(brand).height / 2)) < 2, ctaHøjde: Math.round(k(cta).height), om: /Jeg er bridgeentusiast/.test(f.textContent), legal: t(f.querySelector('.legal')), ud: document.documentElement.scrollWidth - document.documentElement.clientWidth };
   })()`);
   const KOLONNER = JSON.stringify([
     { titel: 'Meldinger', links: [['Konventionstræner', '/konventionstraener/'], ['Meldebordet', '/konventionstraener/meldebord/'], ['Systembygger', '/konventionstraener/systembygger/'], ['Håndevaluering', '/fordelingstraeneren/#haandevaluering'], ['Grundsystemer', '/konventionstraener/grundsystemer/'], ['Delkontrakten', '/konventionstraener/delkontrakten/']] },
@@ -326,9 +321,10 @@ try {
         const hvor = `Sidefoden på ${side} ved ${bredde} px på ${lang === 'da' ? 'dansk' : 'engelsk'}`;
         const links = f.kolonner.flatMap((k) => k.links);
         tjek(links.length === 16 && new Set(links.map(([, h]) => h)).size === 16, `${hvor}: 16 links og ingen gentagelser`, JSON.stringify(links));
-        // Ved 320 px brækker linket "Farvebehandling – Analyse" over to linjer på dansk (Franks navn, 22. december 2026).
-        const højst = FØR_MODSPIL[lang][bredde] + NYE_LINJER * LINJE(bredde) + (bredde === 320 && lang === 'da' ? 20 : 0);
-        tjek(f.højde <= højst, `${hvor}: højst seks linjer (Modspil, Spilplan, Bridgelove, Systembygger, Grundsystemer og Kampen om delkontrakten) højere end før Modspil (${højst} px)`, `${f.højde} px`);
+        // På engelsk er knappens tekst længere og står på sin egen linje ved 390 px.
+        const højst = HØJST[bredde] + (lang === 'en' && bredde === 390 ? 50 : 0);
+        tjek(f.højde <= højst, `${hvor}: højst ${højst} px høj`, `${f.højde} px`);
+        tjek(f.foldet.every((x) => x === bredde < 1000), `${hvor}: grupperne er ${bredde < 1000 ? 'foldet sammen' : 'åbne'}`, f.foldet.join());
         tjek(f.ud <= 0, `${hvor}: intet stikker ud`, `${f.ud} px`);
         (ens[`${bredde} ${lang}`] ??= new Set()).add(JSON.stringify([f.højde, f.kolonner, f.polstring, f.logo, f.rækker, f.legal]));
       }
@@ -337,14 +333,13 @@ try {
       await åbn(side, bredde, 900, '?lang=da');
       const f = await fod();
       const hvor = `Sidefoden på ${side} ved ${bredde} px`;
-      tjek(f.højde < HØJDE_FØR[bredde], `${hvor}: lavere end i dag (${HØJDE_FØR[bredde]} px)`, `${f.højde} px`);
       tjek(JSON.stringify(f.kolonner) === KOLONNER, `${hvor}: Meldinger, Spilføring og modspil, Optælling og regler og Analyse og opslag`, JSON.stringify(f.kolonner));
       tjek(f.linjehøjde === '20px', `${hvor}: linjehøjde 20 px`, f.linjehøjde);
       if (bredde === 1280) {
-        tjek(f.polstring === '24px 28px 18px 28px' && f.logo[0] === 32 && f.afstand === 4, `${hvor}: polstring 24/28 px, logo 32 px og 4 px mellem links`, JSON.stringify([f.polstring, f.logo, f.afstand]));
+        tjek(f.polstring === '24px 24px 24px 24px' && f.logo[0] === 32, `${hvor}: polstring 24 px og logo 32 px`, JSON.stringify([f.polstring, f.logo]));
       } else {
-        tjek(f.polstring === '18px 18px 14px 18px' && f.logo[0] === 30 && f.afstand === 2, `${hvor}: polstring 18 px, logo 30 px og 2 px mellem links`, JSON.stringify([f.polstring, f.logo, f.afstand]));
-        tjek(f.rækker.every((h) => h >= 24), `${hvor}: alle links har mindst 24 px rækkehøjde`, f.rækker.join());
+        tjek(f.polstring === '16px 16px 16px 16px' && f.logo[0] === 32, `${hvor}: polstring 16 px og logo 32 px`, JSON.stringify([f.polstring, f.logo]));
+        tjek(f.greb.every((h) => h >= 44) && f.rækker.every((h) => h >= 44), `${hvor}: grupper og links har mindst 44 px trykflade`, JSON.stringify([f.greb, f.rækker]));
         tjek(f.samme && f.ctaHøjde >= 44, `${hvor}: logo og Om mig og kontakt på samme række, med en trykflade på 44 px`, JSON.stringify([f.samme, f.ctaHøjde]));
       }
       tjek(f.ud <= 0, `${hvor}: intet stikker ud`, `${f.ud} px`);

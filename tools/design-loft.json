@@ -1,0 +1,34 @@
+{
+  "404.html": {
+    "afstand": 11,
+    "farve": 0
+  },
+  "assets/site.css": {
+    "afstand": 9,
+    "farve": 0
+  },
+  "bridgelove/resume.html": {
+    "afstand": 0,
+    "farve": 5
+  },
+  "bridgelove/style.css": {
+    "afstand": 44,
+    "farve": 0
+  },
+  "index.html": {
+    "afstand": 74,
+    "farve": 0
+  },
+  "om-mig/index.html": {
+    "afstand": 33,
+    "farve": 0
+  },
+  "ordbog/index.html": {
+    "afstand": 30,
+    "farve": 0
+  },
+  "scoring/index.html": {
+    "afstand": 62,
+    "farve": 0
+  }
+}

@@ -21,6 +21,25 @@ Alle fælles farver, skrifter, afstande, hjørner og sidehovedets størrelse st�
 
 Fordelingstræneren og Post Mortem har desuden egne variabler i `styles.css`. De fælles peger på `tokens.css`, og værdierne til mørk tilstand står samme sted.
 
+## Afstande
+
+Al luft (`padding`, `margin` og `gap`) tages fra skalaen, så siderne får samme rytme.
+
+| Variabel | Værdi | Bruges til |
+| --- | --- | --- |
+| `--sg-space-xxs` | 2 px | finjustering, fx mellem linjerne i en hånd |
+| `--sg-space-xs` | 4 px | mellem ikon og tekst, luft i mærker |
+| `--sg-space-sm` | 8 px | mellem elementer i samme gruppe |
+| `--sg-space-md` | 12 px | luft i knapper og felter |
+| `--sg-space-lg` | 16 px | mellem felter og afsnit, sidemargen på mobil |
+| `--sg-space-xl` | 24 px | luft i kort og mellem kort |
+| `--sg-space-2xl` | 32 px | mellem grupper af kort |
+| `--sg-space-3xl` | 48 px | mellem sidens hovedafsnit |
+
+- Afstanden inden for en gruppe er altid mindre end afstanden til den næste gruppe.
+- En ny fil har ingen løse px-afstande og ingen fælles farve som tal. `node tools/tjek_design.mjs` fejler i CI, hvis en fil får flere løse værdier end i `tools/design-loft.json`. Når der er ryddet op, sænkes loftet med `--skriv`; det kan ikke hæves med scriptet.
+- 0 og 1 px er tilladt. `topbjaelke.css` er undtaget, fordi den også bruges på sider uden `tokens.css`.
+
 ## Skrift
 
 - Manrope 800 til overskrifter, Inter 400 og 600 til tekst. Skrifterne er selvhostede.
@@ -73,7 +92,8 @@ Franks valg 23. december 2026. Bevægelse viser, hvad der sker, og må aldrig ko
 
 ## Layout og tilgængelighed
 
-- Siderne måles ved 320, 390 og 1280 px uden vandret rulning.
+- Siderne måles ved 320, 390, 768 og 1280 px uden vandret rulning.
+- Nye sider skifter layout ved 600 px (tablet) og 1000 px (pc). `@media` kan ikke læse variabler, så tallene skrives direkte.
 - Trykflader er mindst 44 × 44 px ([WCAG 2.5.5](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html); niveau AA kræver 24 × 24).
 - Fokus er tydeligt (`:focus-visible`).
 

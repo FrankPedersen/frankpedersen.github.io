@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wAXhQ0nci3OGB7OOzSAq2lRdu0nSje7yvMyT1YnD2ME=' 'sha256-APXE5cHs4t9NGgGmu4jqvtoGTh3kksR+QQDQSW+YJ/A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wAXhQ0nci3OGB7OOzSAq2lRdu0nSje7yvMyT1YnD2ME=' 'sha256-sWjRZWefSWIKQzwsSl/xG/ufJnvZpMIMi1AsxgXZEa0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kontraktbridge – gratis bridgetræning</title>
@@ -105,6 +105,10 @@ h2,h3,p,ul,figure{ margin:0; }
 .demo .btn{ min-height:48px; }
 .dg-udspil{ display:inline-block; margin-top:var(--sg-space-xs); padding:var(--sg-space-xxs) var(--sg-space-sm); border-radius:6px; background:var(--canvas); color:var(--ink); white-space:nowrap; }
 .dg-linje{ display:block; text-align:left; white-space:nowrap; }
+/* Farvetegnene har samme bredde, og Nords og Syds hænder begynder ved midterspaltens kant, så tegn og kort flugter. */
+.dg-linje .su{ display:inline-block; width:1.2em; }
+.bord-n, .bord-s{ justify-self:stretch; }
+.bord-n .bord-hand, .bord-s .bord-hand{ align-self:stretch; padding-left:var(--sg-space-lg); }
 
 /* bjælken for den tilbagevendende bruger (kun med gemt fremgang) */
 .bruger{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--sg-space-xs) var(--sg-space-xl); padding:var(--sg-space-xs) var(--sg-space-xl); background:var(--canvas); border-radius:var(--r-lg); font-size:15px; line-height:22px; }
@@ -203,6 +207,7 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
   .hero-grid{ display:block; }
   .demo{ margin-top:var(--sg-space-xl); padding:var(--sg-space-lg); gap:var(--sg-space-md); border-radius:18px; }
   .bord{ padding:var(--sg-space-sm) var(--sg-space-md); }
+  .bord-n .bord-hand, .bord-s .bord-hand{ padding-left:0; }
   .bord-midt{ width:96px; height:70px; font-size:14px; line-height:1.2; }
   .hero-body{ gap:var(--sg-space-lg); }
   .eyebrow{ padding:var(--sg-space-xs) var(--sg-space-md); font-size:14px; }
@@ -727,7 +732,7 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
     tekst.split('.').forEach(function (farve, i) {
       var l = document.createElement('span'); l.className = 'dg-linje';
       farvetegn(l, i);
-      l.appendChild(document.createTextNode(' ' + (farve ? farve.split('').map(kortnavn).join(' ') : '–')));
+      l.appendChild(document.createTextNode((farve ? farve.split('').map(kortnavn).join(' ') : '–')));
       el.appendChild(l);
     });
   }

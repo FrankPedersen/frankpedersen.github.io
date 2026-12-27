@@ -60,6 +60,7 @@ Sidefoden er ens på alle sider: logo, "Om mig og kontakt", fire grupper efter e
 
 ## Knapper, kort og felter
 
+- Handlingsknapper er ens overalt: mindst 48 px høje (44 px for små), 24 px hjørner (`--sg-radius-xl`) og 24 px luft i siderne. Svarvalg, taster og felter har 12 px hjørner, så et svar ikke ligner en handling.
 - Primærknappen er orange med mørk tekst, og der er højst én pr. kort. Sekundære handlinger er en knap med kant eller et tekstlink.
 - Kort har hjørner på 24 px (`--sg-radius-xl`), felter 12 px (`--sg-radius-md`), chips og piller er helt runde.
 - Et kort har højst én ⓘ, i kortets overskriftslinje og aldrig ved siden af en knap eller inde i et link.
@@ -101,7 +102,7 @@ Franks valg 23. december 2026. Bevægelse viser, hvad der sker, og må aldrig ko
 
 ## Endnu ikke besluttet
 
-Faste indholdsbredder, mørk tilstand på alle sider eller ingen og ens knapform overalt. Indtil da følges den færdige naboside i samme spor.
+Faste indholdsbredder og mørk tilstand på alle sider eller ingen. Indtil da følges den færdige naboside i samme spor.
 
 ## Baggrund
 

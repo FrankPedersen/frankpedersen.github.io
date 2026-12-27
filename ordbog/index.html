@@ -52,20 +52,20 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .brand{ display:inline-flex; align-items:center; gap:var(--sg-space-md); color:#fff; text-decoration:none; font:800 20px/1 var(--display); letter-spacing:-.01em; }
 .logo{ display:inline-flex; align-items:center; justify-content:center; flex:none; width:40px; height:40px; border-radius:10px; background:var(--primary); color:var(--ink); font:800 14px/1 var(--display); letter-spacing:-.02em; }
 
-.ord{ max-width:1200px; margin:0 auto; padding:56px clamp(16px,3vw,40px) 48px; display:flex; flex-direction:column; gap:40px; }
+.ord{ max-width:1200px; margin:0 auto; padding:var(--sg-space-3xl) clamp(var(--sg-space-lg),3vw,var(--sg-space-2xl)) var(--sg-space-3xl); display:flex; flex-direction:column; gap:var(--sg-space-2xl); }
 .ord-eyebrow{ font-size:14px; line-height:20px; font-weight:600; color:var(--eyebrow); }
-.ord h1{ margin:10px 0 18px; font:800 var(--sg-h1-size)/var(--sg-h1-line) var(--display); letter-spacing:-.02em; }
+.ord h1{ margin:var(--sg-space-sm) 0 var(--sg-space-lg); font:800 var(--sg-h1-size)/var(--sg-h1-line) var(--display); letter-spacing:-.02em; }
 .ord-lead{ margin:0; max-width:620px; font-size:19px; line-height:30px; color:#3a3a3a; }
 
 /* søgning, filtre og A–Å */
 .tools{ display:flex; flex-direction:column; gap:var(--sg-space-lg); padding:var(--sg-space-xl); border-radius:var(--r-xl); background:var(--canvas); box-shadow:inset 0 0 0 1px var(--line); }
-.search{ display:flex; flex-direction:column; gap:6px; font-size:14px; font-weight:600; }
-.search input{ width:100%; min-height:48px; padding:10px var(--sg-space-lg); border:0; border-radius:var(--r-pill); background:var(--canvas-soft);
+.search{ display:flex; flex-direction:column; gap:var(--sg-space-sm); font-size:14px; font-weight:600; }
+.search input{ width:100%; min-height:48px; padding:var(--sg-space-md) var(--sg-space-lg); border:0; border-radius:var(--r-pill); background:var(--canvas-soft);
   box-shadow:inset 0 0 0 1px var(--line); color:var(--ink); font:16px/1.5 var(--sans); }
-.filters{ display:flex; flex-direction:column; gap:10px; }
+.filters{ display:flex; flex-direction:column; gap:var(--sg-space-sm); }
 .filter-row{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--sg-space-sm); margin:0; padding:0; border:0; }
 .filter-row legend{ float:left; margin-right:var(--sg-space-xs); font-size:14px; font-weight:600; color:var(--body); }
-.filter{ min-height:40px; padding:6px 14px; border:0; border-radius:var(--r-pill); background:var(--canvas-soft); color:var(--ink);
+.filter{ min-height:40px; padding:var(--sg-space-sm) var(--sg-space-lg); border:0; border-radius:var(--r-pill); background:var(--canvas-soft); color:var(--ink);
   box-shadow:inset 0 0 0 1px var(--line); font:600 14px/20px var(--sans); cursor:pointer; text-align:left; }
 .filter .n{ font-weight:400; color:var(--muted); }
 .filter[aria-pressed="true"]{ background:var(--primary-pale); box-shadow:inset 0 0 0 2px var(--ink); }
@@ -79,9 +79,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 /* opslagene */
 .letter{ display:flex; flex-direction:column; gap:var(--sg-space-lg); }
 .letter h2{ margin:var(--sg-space-sm) 0 0; font:800 32px/1 var(--display); }
-.entry{ padding:20px var(--sg-space-xl); border-radius:var(--r-xl); background:var(--canvas); box-shadow:inset 0 0 0 1px var(--line); overflow-wrap:anywhere; }
+.entry{ padding:var(--sg-space-lg) var(--sg-space-xl); border-radius:var(--r-xl); background:var(--canvas); box-shadow:inset 0 0 0 1px var(--line); overflow-wrap:anywhere; }
 .entry:target{ box-shadow:inset 0 0 0 2px var(--ink); }
-.entry h3{ margin:0 0 6px; font-size:22px; line-height:28px; font-weight:600; letter-spacing:-.4px; }
+.entry .r, .idx .r{ color:var(--suit-red); }
+.entry h3{ margin:0 0 var(--sg-space-sm); font-size:22px; line-height:28px; font-weight:600; letter-spacing:-.4px; }
 .entry p{ margin:var(--sg-space-sm) 0 0; }
 .entry .meta{ margin:0; font-size:13px; line-height:20px; color:var(--muted); }
 .entry .meta span[data-en]{ font-weight:600; }
@@ -91,7 +92,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .empty{ margin:0; padding:var(--sg-space-xl); border-radius:var(--r-xl); background:var(--canvas); font-weight:600; }
 
 /* indekset */
-.idx{ padding:20px var(--sg-space-xl); border-radius:var(--r-xl); background:var(--canvas); box-shadow:inset 0 0 0 1px var(--line); }
+.idx{ padding:var(--sg-space-lg) var(--sg-space-xl); border-radius:var(--r-xl); background:var(--canvas); box-shadow:inset 0 0 0 1px var(--line); }
 .idx summary{ cursor:pointer; font:800 24px/1.2 var(--display); }
 .idx ul{ columns:2 260px; gap:var(--sg-space-2xl); margin:var(--sg-space-lg) 0 0; padding:0; list-style:none; font-size:15px; line-height:24px; overflow-wrap:anywhere; }
 .idx li{ break-inside:avoid; }
@@ -134,8 +135,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 @media (max-width:760px){
   .ord{ padding-top:var(--sg-space-2xl); gap:var(--sg-space-2xl); }
   .ord-lead{ font-size:17px; line-height:27px; }
-  .tools{ padding:20px var(--sg-space-lg); }
-  .entry, .idx{ padding:18px var(--sg-space-lg); }
+  .tools{ padding:var(--sg-space-lg) var(--sg-space-lg); }
+  .entry, .idx{ padding:var(--sg-space-lg) var(--sg-space-lg); }
 }
 </style>
 </head>
@@ -223,13 +224,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>1430 (Fourteen‑Thirty)</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">1430 (Fourteen‑Thirty)</span> · <span data-en="Level">Niveau</span>: øvet · <span data-en="Category">Kategori</span>: Meldesystemer og konventioner · <span data-en="System-dependent">Systemafhængig</span>: <span data-en="Yes">Ja</span></p>
 <p class="def">En variant af Roman Key Card Blackwood hvor 5♣ viser 1 eller 4 nøglekort.</p>
-<p class="expl">Navnet kommer af de to første svar: 5♣ viser 1 eller 4 nøglekort, og 5♦ viser 0 eller 3. 5♥ og 5♠ viser 2 nøglekort uden og med trumfdamen, og efter 5♣ og 5♦ spørger det billigste trin, der ikke er trumffarven, efter damen. Har meldingerne lydt på sans, er 4NT ikke 1430, men kvantitativ. Både Bridgesystem og 2 over 1 – Moderne majorstøtte bruger 1430.</p>
+<p class="expl">Navnet kommer af de to første svar: 5♣ viser 1 eller 4 nøglekort, og 5<span class="r">♦</span> viser 0 eller 3. 5<span class="r">♥</span> og 5♠ viser 2 nøglekort uden og med trumfdamen, og efter 5♣ og 5<span class="r">♦</span> spørger det billigste trin, der ikke er trumffarven, efter damen. Har meldingerne lydt på sans, er 4NT ikke 1430, men kvantitativ. Både Bridgesystem og 2 over 1 – Moderne majorstøtte bruger 1430.</p>
 </article>
 <article class="entry" id="1nt-aabning" data-search="1nt-åbning 1nt opening 1nt opening" data-kategori="Meldesystemer og konventioner" data-niveau="begynder">
 <h3>1NT-åbning</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">1NT opening</span> · <span data-en="Level">Niveau</span>: begynder · <span data-en="Category">Kategori</span>: Meldesystemer og konventioner</p>
 <p class="def">Åbning med jævn fordeling og 15–17 hp.</p>
-<p class="expl">Over 1NT bruger svarer typisk Stayman (2♣) og overføringer (2♦ til hjerter og 2♥ til spar), og jævne hænder uden 4-farve i major melder efter styrken: 2NT inviterer, 3NT er udgang, og 4NT inviterer til slem. Efter en indmelding bortfalder Stayman og overføringerne normalt. I både Bridgesystem og 2 over 1 – Moderne majorstøtte må 1NT rumme en 5-farve i major.</p>
+<p class="expl">Over 1NT bruger svarer typisk Stayman (2♣) og overføringer (2<span class="r">♦</span> til hjerter og 2<span class="r">♥</span> til spar), og jævne hænder uden 4-farve i major melder efter styrken: 2NT inviterer, 3NT er udgang, og 4NT inviterer til slem. Efter en indmelding bortfalder Stayman og overføringerne normalt. I både Bridgesystem og 2 over 1 – Moderne majorstøtte må 1NT rumme en 5-farve i major.</p>
 </article>
 <article class="entry" id="2-over-1" data-search="2 over 1 2-over-1 two-over-one (2/1) 2/1 two-over-one (2/1)" data-kategori="Meldesystemer og konventioner" data-niveau="let øvet">
 <h3>2 over 1</h3>
@@ -377,7 +378,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Benægte</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Deny</span> · <span data-en="Level">Niveau</span>: let øvet · <span data-en="Category">Kategori</span>: Meldinger og meldeforløb</p>
 <p class="def">At benægte en egenskab, fx støtte eller kontrol.</p>
-<p class="expl">En melding kan benægte noget, fx benægter 2♦ som svar på Stayman en fire-korts major. Det, der ikke meldes, er også en oplysning for makker.</p>
+<p class="expl">En melding kan benægte noget, fx benægter 2<span class="r">♦</span> som svar på Stayman en fire-korts major. Det, der ikke meldes, er også en oplysning for makker.</p>
 </article>
 <article class="entry" id="benaevnelse" data-search="benævnelse denomination denomination" data-kategori="Meldinger og meldeforløb" data-niveau="begynder">
 <h3>Benævnelse</h3>
@@ -395,7 +396,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Bergen-støtter</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Bergen raises</span> · <span data-en="Alternative terms">Alternative termer</span>: Bergen Raises · <span data-en="Level">Niveau</span>: øvet · <span data-en="Category">Kategori</span>: Meldesystemer og konventioner · <span data-en="System-dependent">Systemafhængig</span>: <span data-en="Yes">Ja</span></p>
 <p class="def">En konvention der viser præcis støtte og styrke efter makkers 1‑major åbning.</p>
-<p class="expl">Efter 1♥ eller 1♠ viser spring til 3♣ og 3♦ fire trumf med to forskellige styrker, og 3 i majoren er spærrende; i den oprindelige form er 3♣ den svageste. Bridgesystem bruger omvendt Bergen, hvor 3♦ viser 7–10 sp og 3♣ 10–11 sp, begge med 4+ trumf; 2 over 1 – Moderne majorstøtte bruger revideret omvendt Bergen, hvor 3♣ og 3♦ begge viser 10–12 sp, 3♣ med præcis 3 trumf og 3♦ med 4+.</p>
+<p class="expl">Efter 1<span class="r">♥</span> eller 1♠ viser spring til 3♣ og 3<span class="r">♦</span> fire trumf med to forskellige styrker, og 3 i majoren er spærrende; i den oprindelige form er 3♣ den svageste. Bridgesystem bruger omvendt Bergen, hvor 3<span class="r">♦</span> viser 7–10 sp og 3♣ 10–11 sp, begge med 4+ trumf; 2 over 1 – Moderne majorstøtte bruger revideret omvendt Bergen, hvor 3♣ og 3<span class="r">♦</span> begge viser 10–12 sp, 3♣ med præcis 3 trumf og 3<span class="r">♦</span> med 4+.</p>
 </article>
 <article class="entry" id="berigtigelse" data-search="berigtigelse correction rectification; correction rectification; correction" data-kategori="Love, etik og procedure" data-niveau="øvet">
 <h3>Berigtigelse</h3>
@@ -515,7 +516,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Byttehandel</h3>
 <p class="meta"><span data-en="Level">Niveau</span>: øvet · <span data-en="Category">Kategori</span>: Talemåder og bridgeslang</p>
 <p class="def">At gå lidt ned i sin egen kontrakt i stedet for at lade modparten vinde deres.</p>
-<p class="expl">Byttehandlen betaler sig, når minusscoren er mindre end modpartens plusscore. Kan modparten vinde 2♥ (110), koster 3♠ en ned uden for zonen 50, eller 100 doblet, og begge dele er en god handel; i zonen koster en ned doblet 200, og uden for zonen koster to ned doblet 300, og så er handlen dårlig (§ 77). I parturnering tæller hvert point, så 100 mod 110 er et godt resultat, mens forskellen i holdturnering ikke giver nogen imp. Mod en udgang eller slem hedder det et offer. Ordet er hentet fra almindeligt dansk, hvor en byttehandel er en handel ved udveksling og overført en aftale om at gengælde en ydelse med en anden (Den Danske Ordbog). Hvornår ordet kom ind i bridgesproget, står ikke i ordbøgerne.</p>
+<p class="expl">Byttehandlen betaler sig, når minusscoren er mindre end modpartens plusscore. Kan modparten vinde 2<span class="r">♥</span> (110), koster 3♠ en ned uden for zonen 50, eller 100 doblet, og begge dele er en god handel; i zonen koster en ned doblet 200, og uden for zonen koster to ned doblet 300, og så er handlen dårlig (§ 77). I parturnering tæller hvert point, så 100 mod 110 er et godt resultat, mens forskellen i holdturnering ikke giver nogen imp. Mod en udgang eller slem hedder det et offer. Ordet er hentet fra almindeligt dansk, hvor en byttehandel er en handel ved udveksling og overført en aftale om at gengælde en ydelse med en anden (Den Danske Ordbog). Hvornår ordet kom ind i bridgesproget, står ikke i ordbøgerne.</p>
 <p class="rel"><span data-en="Related terms">Relaterede begreber</span>: <a href="#offer">Offer</a>, <a href="#matchpoint">Matchpoint</a></p>
 </article>
 </section>
@@ -559,7 +560,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <article class="entry" id="delkontrakt" data-search="delkontrakt part-score part-score" data-kategori="Grundlæggende begreber" data-niveau="begynder">
 <h3>Delkontrakt</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Part-score</span> · <span data-en="Level">Niveau</span>: begynder · <span data-en="Category">Kategori</span>: Grundlæggende begreber</p>
-<p class="def">En kontrakt under udgangsniveau (fx 2♥, 2♠, 2NT).</p>
+<p class="def">En kontrakt under udgangsniveau (fx 2<span class="r">♥</span>, 2♠, 2NT).</p>
 <p class="expl">En kontrakt under udgang.</p>
 <p class="scoring"><span data-en="In Scoring in bridge">I Scoring i bridge</span>: <a href="/scoring/#bonus">Bonus</a></p>
 </article>
@@ -579,13 +580,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Dobbeltspring</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Double jump</span> · <span data-en="Level">Niveau</span>: let øvet · <span data-en="Category">Kategori</span>: Meldinger og meldeforløb</p>
 <p class="def">En melding, der springer to trin over det nødvendige.</p>
-<p class="expl">Et dobbeltspring springer så meget meldeplads over, at det næsten altid har en særlig betydning i meldesystemet, fx 1♥ – 4♣ som splinter. Opslaget Splinter forklarer det.</p>
+<p class="expl">Et dobbeltspring springer så meget meldeplads over, at det næsten altid har en særlig betydning i meldesystemet, fx 1<span class="r">♥</span> – 4♣ som splinter. Opslaget Splinter forklarer det.</p>
 </article>
 <article class="entry" id="doblet-kontrakt" data-search="doblet kontrakt udoblet doblet redoblet doubled contract doubled contract" data-kategori="Score og beregning" data-niveau="let øvet">
 <h3>Doblet kontrakt</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Doubled contract</span> · <span data-en="Alternative terms">Alternative termer</span>: Udoblet, Doblet, Redoblet · <span data-en="Level">Niveau</span>: let øvet · <span data-en="Category">Kategori</span>: Score og beregning</p>
 <p class="def">En kontrakt, hvor en dobling øger stikpoint, bonus og straf.</p>
-<p class="expl">Doblet ganges trækværdien med 2, og når den derved op på 100, er kontrakten udgang: 2♥ doblet hjemme uden for zonen giver 120 + 300 + 50 = 470 i stedet for 110. Hvert overtræk giver 100 (200 i zonen), og bet koster 100, 300, 500 og 800 uden for zonen og 200, 500, 800 og 1100 i zonen (§ 77).</p>
+<p class="expl">Doblet ganges trækværdien med 2, og når den derved op på 100, er kontrakten udgang: 2<span class="r">♥</span> doblet hjemme uden for zonen giver 120 + 300 + 50 = 470 i stedet for 110. Hvert overtræk giver 100 (200 i zonen), og bet koster 100, 300, 500 og 800 uden for zonen og 200, 500, 800 og 1100 i zonen (§ 77).</p>
 <p class="scoring"><span data-en="In Scoring in bridge">I Scoring i bridge</span>: <a href="/scoring/#doblet-og-redoblet-kontrakt-hjemme">Doblet og redoblet kontrakt hjemme</a></p>
 </article>
 <article class="entry" id="dobling" data-search="dobling double double" data-kategori="Konkurrencemeldinger" data-niveau="begynder">
@@ -604,7 +605,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Drury</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Drury</span> · <span data-en="Level">Niveau</span>: øvet · <span data-en="Category">Kategori</span>: Meldesystemer og konventioner · <span data-en="System-dependent">Systemafhængig</span>: <span data-en="Yes">Ja</span></p>
 <p class="def">En konvention hvor svarer viser en invitstyrke med støtte til makkers major i passet hånd.</p>
-<p class="expl">Drury bruges, når svarer har passet, og makker åbner 1♥ eller 1♠ i tredje eller fjerde hånd, hvor åbningen kan være let: 2♣ viser støtte og invitstyrke, og åbner viser med sit næste bud, om åbningen er fuld eller let. Så kan parret stoppe på 2-trinnet, når åbningen er let.</p>
+<p class="expl">Drury bruges, når svarer har passet, og makker åbner 1<span class="r">♥</span> eller 1♠ i tredje eller fjerde hånd, hvor åbningen kan være let: 2♣ viser støtte og invitstyrke, og åbner viser med sit næste bud, om åbningen er fuld eller let. Så kan parret stoppe på 2-trinnet, når åbningen er let.</p>
 </article>
 <article class="entry" id="dyk" data-search="dyk dykke duck duck" data-kategori="Spilføring" data-niveau="øvet">
 <h3>Dyk</h3>
@@ -625,14 +626,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Eliminering</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Elimination</span> · <span data-en="Level">Niveau</span>: avanceret · <span data-en="Category">Kategori</span>: Avancerede teknikker</p>
 <p class="def">At fjerne modspillernes sikre udspilsfarver før et indspil.</p>
-<p class="expl">Elimineringen fjerner de farver, som modspilleren kan spille ud i uden at skade sig selv, fra både hånden og bordet. Bagefter må modspilleren, der sættes ind, enten spille op i en gaffel eller spille en farve, som spilføreren kan trumfe på den ene hånd og kaste en taber af på den anden. Eksempel med spar som trumf: Syd har ♥E og ♦E D, Nord har en hjerter, og Vest har ♥D B, ♦K B og ♣E K. Syd indkasserer først ♥E, så både hånden og bordet er renonce i hjerter, og sætter derefter Vest ind med klør. Vest må spille ruder op i gaflen eller klør, som trumfes på bordet, mens hånden kaster en ruder. Spilles klør først, går Vest ud med en hjerter, og spilføreren mister et stik.</p>
+<p class="expl">Elimineringen fjerner de farver, som modspilleren kan spille ud i uden at skade sig selv, fra både hånden og bordet. Bagefter må modspilleren, der sættes ind, enten spille op i en gaffel eller spille en farve, som spilføreren kan trumfe på den ene hånd og kaste en taber af på den anden. Eksempel med spar som trumf: Syd har <span class="r">♥</span>E og <span class="r">♦</span>E D, Nord har en hjerter, og Vest har <span class="r">♥</span>D B, <span class="r">♦</span>K B og ♣E K. Syd indkasserer først <span class="r">♥</span>E, så både hånden og bordet er renonce i hjerter, og sætter derefter Vest ind med klør. Vest må spille ruder op i gaflen eller klør, som trumfes på bordet, mens hånden kaster en ruder. Spilles klør først, går Vest ud med en hjerter, og spilføreren mister et stik.</p>
 <p class="rel"><span data-en="Related terms">Relaterede begreber</span>: <a href="#slutspil">Slutspil</a>, <a href="#indspil">Indspil</a></p>
 </article>
 <article class="entry" id="enkeltstoette" data-search="enkeltstøtte single raise single raise" data-kategori="Meldinger og meldeforløb" data-niveau="begynder">
 <h3>Enkeltstøtte</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Single raise</span> · <span data-en="Level">Niveau</span>: begynder · <span data-en="Category">Kategori</span>: Meldinger og meldeforløb</p>
 <p class="def">Støtte til makkers farve på laveste trin.</p>
-<p class="expl">En enkeltstøtte, fx 1♥ – 2♥, viser typisk 6–9 hp og mindst tre kort i makkers major i systemer med 5-korts major. Åbner kan så passe eller prøve udgang med et udgangsforsøg.</p>
+<p class="expl">En enkeltstøtte, fx 1<span class="r">♥</span> – 2<span class="r">♥</span>, viser typisk 6–9 hp og mindst tre kort i makkers major i systemer med 5-korts major. Åbner kan så passe eller prøve udgang med et udgangsforsøg.</p>
 </article>
 <article class="entry" id="es" data-search="es ace (a) ace a ace" data-kategori="Grundlæggende begreber" data-niveau="begynder">
 <h3>Es</h3>
@@ -671,8 +672,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <article class="entry" id="farve" data-search="farve suit(s) suit suit" data-kategori="Grundlæggende begreber" data-niveau="begynder">
 <h3>Farve</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Suit</span> · <span data-en="Alternative terms">Alternative termer</span>: Suit(s) · <span data-en="Level">Niveau</span>: begynder · <span data-en="Category">Kategori</span>: Grundlæggende begreber</p>
-<p class="def">Betegnelse for farverne ♠ ♥ ♦ ♣.</p>
-<p class="expl">Betegnelse for farverne ♠ ♥ ♦ ♣. Bruges i både meldinger og spilføring.</p>
+<p class="def">Betegnelse for farverne ♠ <span class="r">♥</span> <span class="r">♦</span> ♣.</p>
+<p class="expl">Betegnelse for farverne ♠ <span class="r">♥</span> <span class="r">♦</span> ♣. Bruges i både meldinger og spilføring.</p>
 </article>
 <article class="entry" id="farvebehandling" data-search="farvebehandling suit combination suit combination" data-kategori="Spilføring" data-niveau="let øvet">
 <h3>Farvebehandling</h3>
@@ -695,7 +696,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <article class="entry" id="farvesymbol" data-search="farvesymbol suit pip suit symbol suit symbol" data-kategori="Grundlæggende begreber" data-niveau="begynder">
 <h3>Farvesymbol</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Suit symbol</span> · <span data-en="Alternative terms">Alternative termer</span>: Suit pip · <span data-en="Level">Niveau</span>: begynder · <span data-en="Category">Kategori</span>: Grundlæggende begreber</p>
-<p class="def">Kulørsymbolerne ♠ ♥ ♦ ♣.</p>
+<p class="def">Kulørsymbolerne ♠ <span class="r">♥</span> <span class="r">♦</span> ♣.</p>
 <p class="expl">Rækkefølgen fra laveste til højeste er klør, ruder, hjerter og spar; sans står over spar i meldingerne.</p>
 </article>
 <article class="entry" id="fast-par" data-search="fast par stationary stationary" data-kategori="Turnering og organisering" data-niveau="let øvet">
@@ -831,7 +832,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Gambling 3NT</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Gambling 3NT</span> · <span data-en="Level">Niveau</span>: øvet · <span data-en="Category">Kategori</span>: Meldesystemer og konventioner · <span data-en="System-dependent">Systemafhængig</span>: <span data-en="Yes">Ja</span></p>
 <p class="def">En 3NT‑åbning der viser en gående minorfarve og ingen sidehonnører.</p>
-<p class="expl">Svarer afgør kontrakten: med hold i de andre farver passer svarer 3NT, og ellers melder svarer 4♣, som åbner passer med klør og retter til 4♦ med ruder. I Bridgesystem viser 3NT en gående 7-farve i minor og benægter konger i de andre farver.</p>
+<p class="expl">Svarer afgør kontrakten: med hold i de andre farver passer svarer 3NT, og ellers melder svarer 4♣, som åbner passer med klør og retter til 4<span class="r">♦</span> med ruder. I Bridgesystem viser 3NT en gående 7-farve i minor og benægter konger i de andre farver.</p>
 </article>
 <article class="entry" id="genmelding" data-search="genmelding rebid rebid" data-kategori="Meldinger og meldeforløb" data-niveau="let øvet">
 <h3>Genmelding</h3>
@@ -899,8 +900,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <article class="entry" id="halvkrav-1nt" data-search="halvkrav 1nt semi-forcing notrump semi-forcing notrump" data-kategori="Meldesystemer og konventioner" data-niveau="let øvet">
 <h3>Halvkrav 1NT</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Semi‑forcing notrump</span> · <span data-en="Level">Niveau</span>: let øvet · <span data-en="Category">Kategori</span>: Meldesystemer og konventioner · <span data-en="System-dependent">Systemafhængig</span>: <span data-en="Yes">Ja</span></p>
-<p class="def">Et 1NT-svar på makkers 1♥ eller 1♠, som åbner kun må passe med minimum og jævn fordeling.</p>
-<p class="expl">Halvkrav bruges især, når 2 over 1 er krav, så 1NT skal dække alle hænder uden støtte, der er for svage til 2 over 1. Åbner passer kun med minimum og en jævn 5-3-3-2 og melder ellers videre, fx en ny lavere farve med 3+ kort. I Bridgesystem viser 1NT 6–10 hp og i 2 over 1 – Moderne majorstøtte 6–12 hp, og i begge benægter det 3-korts støtte og over 1♥ også 4 spar.</p>
+<p class="def">Et 1NT-svar på makkers 1<span class="r">♥</span> eller 1♠, som åbner kun må passe med minimum og jævn fordeling.</p>
+<p class="expl">Halvkrav bruges især, når 2 over 1 er krav, så 1NT skal dække alle hænder uden støtte, der er for svage til 2 over 1. Åbner passer kun med minimum og en jævn 5-3-3-2 og melder ellers videre, fx en ny lavere farve med 3+ kort. I Bridgesystem viser 1NT 6–10 hp og i 2 over 1 – Moderne majorstøtte 6–12 hp, og i begge benægter det 3-korts støtte og over 1<span class="r">♥</span> også 4 spar.</p>
 </article>
 <article class="entry" id="handicap" data-search="handicap handicap handicap" data-kategori="Turnering og organisering" data-niveau="let øvet">
 <h3>Handicap</h3>
@@ -911,7 +912,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 </article>
 <article class="entry" id="hjerter" data-search="hjerter heart (♥) heart heart" data-kategori="Grundlæggende begreber" data-niveau="begynder">
 <h3>Hjerter</h3>
-<p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Heart</span> · <span data-en="Alternative terms">Alternative termer</span>: Heart (♥) · <span data-en="Level">Niveau</span>: begynder · <span data-en="Category">Kategori</span>: Grundlæggende begreber</p>
+<p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Heart</span> · <span data-en="Alternative terms">Alternative termer</span>: Heart (<span class="r">♥</span>) · <span data-en="Level">Niveau</span>: begynder · <span data-en="Category">Kategori</span>: Grundlæggende begreber</p>
 <p class="def">Hjerterfarven.</p>
 <p class="expl">Hjerterfarven. En majorfarve, ofte vigtig i konkurrencemeldinger.</p>
 </article>
@@ -1074,7 +1075,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Indspil</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Throw-in</span> · <span data-en="Level">Niveau</span>: avanceret · <span data-en="Category">Kategori</span>: Avancerede teknikker</p>
 <p class="def">En form for slutspil, hvor spilføreren sætter en modspiller ind, så han må spille ud til spilførerens fordel, fx ind i en gaffel.</p>
-<p class="expl">Indspillet virker, når modspilleren kun har udspil tilbage, der giver spilføreren et stik: op i en gaffel eller i en farve, som spilføreren kan trumfe på den ene hånd og kaste en taber af på den anden. Spilføreren fjerner først hans sikre udspil (eliminering) og giver ham så stikket. Eksempel uden trumf: Syd har ♠E D og ♥3, Nord ♠4 3 og ♥2, og Vest har ♠K B og ♥E. Syd spiller hjerter, Vest må vinde med esset og spille spar op i gaflen, og Syd får to sparstik i stedet for ét. Indspil og skvis er de almindelige former for slutspil, og i en kast-ind-skvis kommer de efter hinanden.</p>
+<p class="expl">Indspillet virker, når modspilleren kun har udspil tilbage, der giver spilføreren et stik: op i en gaffel eller i en farve, som spilføreren kan trumfe på den ene hånd og kaste en taber af på den anden. Spilføreren fjerner først hans sikre udspil (eliminering) og giver ham så stikket. Eksempel uden trumf: Syd har ♠E D og <span class="r">♥</span>3, Nord ♠4 3 og <span class="r">♥</span>2, og Vest har ♠K B og <span class="r">♥</span>E. Syd spiller hjerter, Vest må vinde med esset og spille spar op i gaflen, og Syd får to sparstik i stedet for ét. Indspil og skvis er de almindelige former for slutspil, og i en kast-ind-skvis kommer de efter hinanden.</p>
 <p class="rel"><span data-en="Related terms">Relaterede begreber</span>: <a href="#slutspil">Slutspil</a>, <a href="#eliminering">Eliminering</a>, <a href="#gaffel">Gaffel</a></p>
 </article>
 <article class="entry" id="international-matchpoints" data-search="international matchpoints international match points (imp) international match points imp international match points" data-kategori="Score og beregning" data-niveau="let øvet">
@@ -1103,7 +1104,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Jacoby 2NT</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Jacoby 2NT</span> · <span data-en="Level">Niveau</span>: øvet · <span data-en="Category">Kategori</span>: Meldesystemer og konventioner · <span data-en="System-dependent">Systemafhængig</span>: <span data-en="Yes">Ja</span></p>
 <p class="def">En kunstig 2NT‑melding over makkers 1‑major, der viser stærk støtte og udgangskrav.</p>
-<p class="expl">I den oprindelige form viser åbner en kortfarve på 3-trinnet, og 4 i majoren viser minimum uden kortfarve. Både Bridgesystem og 2 over 1 – Moderne majorstøtte bruger 2NT med 13+ sp og 4+ trumf under navnet Bekkasin, men med andre svar: åbner viser minimum (3♣), tillæg uden kortfarve (3♦) eller tillæg med kortfarve (3♥, 3♠ eller 3NT), og svarer er kaptajn.</p>
+<p class="expl">I den oprindelige form viser åbner en kortfarve på 3-trinnet, og 4 i majoren viser minimum uden kortfarve. Både Bridgesystem og 2 over 1 – Moderne majorstøtte bruger 2NT med 13+ sp og 4+ trumf under navnet Bekkasin, men med andre svar: åbner viser minimum (3♣), tillæg uden kortfarve (3<span class="r">♦</span>) eller tillæg med kortfarve (3<span class="r">♥</span>, 3♠ eller 3NT), og svarer er kaptajn.</p>
 </article>
 <article class="entry" id="jacoby-transfer" data-search="jacoby-transfer jacoby transfer jacoby transfer" data-kategori="Meldesystemer og konventioner" data-niveau="let øvet">
 <h3>Jacoby-transfer</h3>
@@ -1297,7 +1298,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Kunstig melding</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Artificial call</span> · <span data-en="Alternative terms">Alternative termer</span>: Artificial · <span data-en="Level">Niveau</span>: let øvet · <span data-en="Category">Kategori</span>: Meldesystemer og konventioner</p>
 <p class="def">En melding der ikke viser den meldte farve, men har en konventionel betydning.</p>
-<p class="expl">Efter lovene kan også en dobling, en redobling eller et pas være kunstigt, fx et pas, der lover en vis styrke, og en kunstig melding er en særlig makkeraftale, som forbundet kan regulere (lovenes definition af kunstig melding og § 40B1c). Mange kunstige meldinger skal alerteres; fx er 3♣ og 3♦ i omvendt Bergen kunstige, fordi de viser støtte til majoren.</p>
+<p class="expl">Efter lovene kan også en dobling, en redobling eller et pas være kunstigt, fx et pas, der lover en vis styrke, og en kunstig melding er en særlig makkeraftale, som forbundet kan regulere (lovenes definition af kunstig melding og § 40B1c). Mange kunstige meldinger skal alerteres; fx er 3♣ og 3<span class="r">♦</span> i omvendt Bergen kunstige, fordi de viser støtte til majoren.</p>
 </article>
 <article class="entry" id="kvalifikation" data-search="kvalifikation qualification qualification" data-kategori="Turnering og organisering" data-niveau="let øvet">
 <h3>Kvalifikation</h3>
@@ -1447,7 +1448,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <article class="entry" id="marmic" data-search="marmic marmic marmic" data-kategori="Meldesystemer og konventioner" data-niveau="avanceret">
 <h3>Marmic</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Marmic</span> · <span data-en="Level">Niveau</span>: avanceret · <span data-en="Category">Kategori</span>: Meldesystemer og konventioner</p>
-<p class="def">En trefarvet hånd med 4-4-4-1-fordeling (eller 5-4-4-0); navnet kommer fra det italienske Marmic-system, hvor åbningerne 2♣ og 2♦ viste den.</p>
+<p class="def">En trefarvet hånd med 4-4-4-1-fordeling (eller 5-4-4-0); navnet kommer fra det italienske Marmic-system, hvor åbningerne 2♣ og 2<span class="r">♦</span> viste den.</p>
 <p class="expl">En 4-4-4-1-hånd er svær at melde i naturlige systemer, fordi den hverken er jævn eller har en 5-farve. I Norge bruges ordet om et spring til 2NT, der viser 5-5 i de to laveste umeldte farver.</p>
 <p class="rel"><span data-en="Related terms">Relaterede begreber</span>: <a href="#trefarvet-haand">Trefarvet hånd</a>, <a href="#usaedvanlig-2nt">Usædvanlig 2NT</a></p>
 </article>
@@ -1535,7 +1536,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Meldesekvens</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Bidding sequence</span> · <span data-en="Alternative terms">Alternative termer</span>: Bid sequence · <span data-en="Level">Niveau</span>: begynder · <span data-en="Category">Kategori</span>: Meldinger og meldeforløb</p>
 <p class="def">Rækkefølgen af meldinger i et meldeforløb.</p>
-<p class="expl">Meldesekvensen skrives med tankestreger og modpartens meldinger i parentes, fx 1♥ – (1♠) – 2♥. Samme melding kan betyde noget forskelligt i to sekvenser.</p>
+<p class="expl">Meldesekvensen skrives med tankestreger og modpartens meldinger i parentes, fx 1<span class="r">♥</span> – (1♠) – 2<span class="r">♥</span>. Samme melding kan betyde noget forskelligt i to sekvenser.</p>
 </article>
 <article class="entry" id="meldesystem" data-search="meldesystem system / bidding system bidding system bidding system" data-kategori="Meldesystemer og konventioner" data-niveau="let øvet">
 <h3>Meldesystem</h3>
@@ -1547,7 +1548,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Melding</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Call</span> · <span data-en="Level">Niveau</span>: begynder · <span data-en="Category">Kategori</span>: Meldinger og meldeforløb</p>
 <p class="def">Enhver melding: bud, pas, dobling eller redobling.</p>
-<p class="expl">Melding er det samlede ord for alt, der kan siges i meldeforløbet. Et bud er kun den melding, der nævner et trin og en benævnelse, fx 2♥.</p>
+<p class="expl">Melding er det samlede ord for alt, der kan siges i meldeforløbet. Et bud er kun den melding, der nævner et trin og en benævnelse, fx 2<span class="r">♥</span>.</p>
 </article>
 <article class="entry" id="melding-uden-for-tur" data-search="melding uden for tur call out of turn call out of turn" data-kategori="Love, etik og procedure" data-niveau="let øvet">
 <h3>Melding uden for tur</h3>
@@ -1565,7 +1566,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Meldt og vundet</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Bid and made</span> · <span data-en="Alternative terms">Alternative termer</span>: Makes · <span data-en="Level">Niveau</span>: begynder · <span data-en="Category">Kategori</span>: Score og beregning</p>
 <p class="def">Når den meldte kontrakt bliver vundet.</p>
-<p class="expl">Spilførerens side får trækværdien for de meldte træk og bonuspoint for delkontrakt eller udgang og eventuel slem; overtræk scores for sig og tæller ikke med til udgang (§ 77). 3♥ med 10 stik giver derfor 140 + 30 = 170 uden for zonen og er ikke udgang.</p>
+<p class="expl">Spilførerens side får trækværdien for de meldte træk og bonuspoint for delkontrakt eller udgang og eventuel slem; overtræk scores for sig og tæller ikke med til udgang (§ 77). 3<span class="r">♥</span> med 10 stik giver derfor 140 + 30 = 170 uden for zonen og er ikke udgang.</p>
 </article>
 <article class="entry" id="mellemhaand" data-search="mellemhånd" data-kategori="Grundlæggende begreber" data-niveau="let øvet">
 <h3>Mellemhånd</h3>
@@ -1595,7 +1596,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Michaels cuebid</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Michaels cuebid</span> · <span data-en="Level">Niveau</span>: øvet · <span data-en="Category">Kategori</span>: Konkurrencemeldinger · <span data-en="System-dependent">Systemafhængig</span>: <span data-en="Yes">Ja</span></p>
 <p class="def">En indmelding der viser tofarvede hænder (major/major eller major/minor).</p>
-<p class="expl">Over 1♣ eller 1♦ viser cuebiddet begge majorer, og over 1♥ eller 1♠ den anden major og en minor, som makker kan spørge efter med 2NT. Bridgesystem og 2 over 1 – Moderne majorstøtte kræver mindst 5-5 og 8–15 hp eller 17+; med mellemstyrken meldes den bedste farve naturligt.</p>
+<p class="expl">Over 1♣ eller 1<span class="r">♦</span> viser cuebiddet begge majorer, og over 1<span class="r">♥</span> eller 1♠ den anden major og en minor, som makker kan spørge efter med 2NT. Bridgesystem og 2 over 1 – Moderne majorstøtte kræver mindst 5-5 og 8–15 hp eller 17+; med mellemstyrken meldes den bedste farve naturligt.</p>
 </article>
 <article class="entry" id="middelscore" data-search="middelscore average average" data-kategori="Score og beregning" data-niveau="let øvet">
 <h3>Middelscore</h3>
@@ -1682,8 +1683,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <article class="entry" id="multi" data-search="multi multi multi" data-kategori="Meldesystemer og konventioner" data-niveau="øvet">
 <h3>Multi</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Multi</span> · <span data-en="Level">Niveau</span>: øvet · <span data-en="Category">Kategori</span>: Meldesystemer og konventioner · <span data-en="System-dependent">Systemafhængig</span>: <span data-en="Yes">Ja</span></p>
-<p class="def">En kunstig 2♦‑åbning der viser flere mulige håndtyper (typisk svag 2 i major).</p>
-<p class="expl">Den svage variant er en svag 2 i en ukendt major, og en eller flere aftalte stærke hænder kan høre med. Svarer melder normalt 2♥, som er pas eller ret, og 2NT er krav og spørger om major og styrke. Multi frigør 2♥ og 2♠ til andre åbninger, og fordi modparten ikke ved, hvilken major åbner har, er den svær at melde imod; Konventionstræneren beskriver forsvaret i Crowhurst-kortet.</p>
+<p class="def">En kunstig 2<span class="r">♦</span>‑åbning der viser flere mulige håndtyper (typisk svag 2 i major).</p>
+<p class="expl">Den svage variant er en svag 2 i en ukendt major, og en eller flere aftalte stærke hænder kan høre med. Svarer melder normalt 2<span class="r">♥</span>, som er pas eller ret, og 2NT er krav og spørger om major og styrke. Multi frigør 2<span class="r">♥</span> og 2♠ til andre åbninger, og fordi modparten ikke ved, hvilken major åbner har, er den svær at melde imod; Konventionstræneren beskriver forsvaret i Crowhurst-kortet.</p>
 </article>
 </section>
 <section class="letter" id="bogstav-n" aria-label="N">
@@ -1779,7 +1780,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Optimal kontrakt</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Optimum contract</span> · <span data-en="Alternative terms">Alternative termer</span>: Par-kontrakt · <span data-en="Level">Niveau</span>: øvet · <span data-en="Category">Kategori</span>: Avancerede teknikker</p>
 <p class="def">Den bedste kontrakt baseret på hænderne.</p>
-<p class="expl">Med åbne kort kan den optimale kontrakt regnes ud for begge par som par-kontrakten (par betyder her normen, ikke makkerpar): den kontrakt, hvor ingen af parrene kan få en bedre score ved at melde videre eller doble. Den kan være et offer. Kan Nord-Syd vinde 4♥ i zonen (620), og går Øst-Vest kun to ned i 4♠ doblet uden for zonen (300), er par-kontrakten 4♠ doblet, for 5♥ en ned (−100) er ringere for Nord-Syd end 300 (§ 77). Post Mortem viser par-kontrakten for hvert spil. Ved bordet ser ingen alle kort, så den kontrakt, der er bedst i det lange løb, kan være en anden, fx når en slem kun vinder på en knibning.</p>
+<p class="expl">Med åbne kort kan den optimale kontrakt regnes ud for begge par som par-kontrakten (par betyder her normen, ikke makkerpar): den kontrakt, hvor ingen af parrene kan få en bedre score ved at melde videre eller doble. Den kan være et offer. Kan Nord-Syd vinde 4<span class="r">♥</span> i zonen (620), og går Øst-Vest kun to ned i 4♠ doblet uden for zonen (300), er par-kontrakten 4♠ doblet, for 5<span class="r">♥</span> en ned (−100) er ringere for Nord-Syd end 300 (§ 77). Post Mortem viser par-kontrakten for hvert spil. Ved bordet ser ingen alle kort, så den kontrakt, der er bedst i det lange løb, kan være en anden, fx når en slem kun vinder på en knibning.</p>
 <p class="rel"><span data-en="Related terms">Relaterede begreber</span>: <a href="#aabne-kort">Åbne kort</a>, <a href="#offer">Offer</a></p>
 </article>
 <article class="entry" id="otter-8" data-search="otter (8) eight (8) 8 eight (8)" data-kategori="Grundlæggende begreber" data-niveau="begynder">
@@ -1792,7 +1793,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Overføring</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Transfer</span> · <span data-en="Alternative terms">Alternative termer</span>: 2♠-transfer · <span data-en="Level">Niveau</span>: let øvet · <span data-en="Category">Kategori</span>: Meldesystemer og konventioner · <span data-en="System-dependent">Systemafhængig</span>: <span data-en="Yes">Ja</span></p>
 <p class="def">En overførsel i sanskontrakter der flytter spilføringen til åbneren.</p>
-<p class="expl">Svar på 1NT eller 2NT, hvor man melder farven under sin egen, så åbner skal melde den: 2♦ viser hjerter og 2♥ viser spar.</p>
+<p class="expl">Svar på 1NT eller 2NT, hvor man melder farven under sin egen, så åbner skal melde den: 2<span class="r">♦</span> viser hjerter og 2<span class="r">♥</span> viser spar.</p>
 </article>
 <article class="entry" id="overfoerte-point" data-search="overførte point carry-over carry-over" data-kategori="Turnering og organisering" data-niveau="øvet">
 <h3>Overførte point</h3>
@@ -1857,7 +1858,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Pas eller ret</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Pass or correct</span> · <span data-en="Level">Niveau</span>: øvet · <span data-en="Category">Kategori</span>: Meldesystemer og konventioner · <span data-en="System-dependent">Systemafhængig</span>: <span data-en="Yes">Ja</span></p>
 <p class="def">En melding i en farve, som makker passer, hvis det er makkers farve, og ellers retter til sin egen, fordi makkers farve ikke er kendt.</p>
-<p class="expl">Pas eller ret bruges, når makker har vist en farve, der ikke er nævnt: efter Multi 2♦ beder 2♥ åbner passe med hjerter og melde 2♠ med spar, og efter Gambling 3NT beder 4♣ åbner passe med klør og rette til 4♦ med ruder.</p>
+<p class="expl">Pas eller ret bruges, når makker har vist en farve, der ikke er nævnt: efter Multi 2<span class="r">♦</span> beder 2<span class="r">♥</span> åbner passe med hjerter og melde 2♠ med spar, og efter Gambling 3NT beder 4♣ åbner passe med klør og rette til 4<span class="r">♦</span> med ruder.</p>
 </article>
 <article class="entry" id="passet-haand" data-search="passet hånd passed hand passed hand" data-kategori="Meldinger og meldeforløb" data-niveau="let øvet">
 <h3>Passet hånd</h3>
@@ -1881,7 +1882,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Pointrytter</h3>
 <p class="meta"><span data-en="Level">Niveau</span>: let øvet · <span data-en="Category">Kategori</span>: Talemåder og bridgeslang</p>
 <p class="def">En spiller, der kun tæller point og overser fordeling og stikmuligheder.</p>
-<p class="expl">Pointrytteren åbner ♠D x x ♥K x x ♦E x x ♣D B x x (12 hp), men passer med ♠E K 10 9 x ♥K B 10 x x ♦x x ♣x (11 hp), som Bridgesystem åbner efter 20-reglen: 11 hp og to femfarver giver 21. Hp måler honnørstyrken, men fordelingen, mellemkortene, og om honnørerne sidder i de lange farver, tæller også. Udtrykket bruges om en makker eller modstander, der melder efter tallet alene. Ordet står ikke i Den Danske Ordbog, og dets oprindelse er ikke fundet. Endelsen -rytter bruges på samme måde i paragrafrytter, om en person, der strengt og usmidigt holder sig til reglerne (Den Danske Ordbog).</p>
+<p class="expl">Pointrytteren åbner ♠D x x <span class="r">♥</span>K x x <span class="r">♦</span>E x x ♣D B x x (12 hp), men passer med ♠E K 10 9 x <span class="r">♥</span>K B 10 x x <span class="r">♦</span>x x ♣x (11 hp), som Bridgesystem åbner efter 20-reglen: 11 hp og to femfarver giver 21. Hp måler honnørstyrken, men fordelingen, mellemkortene, og om honnørerne sidder i de lange farver, tæller også. Udtrykket bruges om en makker eller modstander, der melder efter tallet alene. Ordet står ikke i Den Danske Ordbog, og dets oprindelse er ikke fundet. Endelsen -rytter bruges på samme måde i paragrafrytter, om en person, der strengt og usmidigt holder sig til reglerne (Den Danske Ordbog).</p>
 <p class="rel"><span data-en="Related terms">Relaterede begreber</span>: <a href="#fordelingspoint">Fordelingspoint</a></p>
 </article>
 <article class="entry" id="pointvurdering" data-search="pointvurdering points point count point count" data-kategori="Grundlæggende begreber" data-niveau="begynder">
@@ -1999,7 +2000,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Relæmelding</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Relay</span> · <span data-en="Level">Niveau</span>: avanceret · <span data-en="Category">Kategori</span>: Meldesystemer og konventioner</p>
 <p class="def">En kunstig melding, typisk det billigste trin, der beder makker om en bestemt melding eller om at beskrive sin hånd.</p>
-<p class="expl">Mange relæer tvinger makker til en bestemt melding, så relæmelderen kan beskrive sin egen hånd bagefter, fx 2NT i Lebensohl, der beder om 3♣, og 2♣ i xy sans, der beder om 2♦. Andre relæer spørger, fx 2NT efter multi 2♦, og et relæ skal normalt alerteres. Lebensohl og xy sans findes i både Bridgesystem og 2 over 1 – Moderne majorstøtte.</p>
+<p class="expl">Mange relæer tvinger makker til en bestemt melding, så relæmelderen kan beskrive sin egen hånd bagefter, fx 2NT i Lebensohl, der beder om 3♣, og 2♣ i xy sans, der beder om 2<span class="r">♦</span>. Andre relæer spørger, fx 2NT efter multi 2<span class="r">♦</span>, og et relæ skal normalt alerteres. Lebensohl og xy sans findes i både Bridgesystem og 2 over 1 – Moderne majorstøtte.</p>
 </article>
 <article class="entry" id="renonce" data-search="renonce void void" data-kategori="Grundlæggende begreber" data-niveau="begynder">
 <h3>Renonce</h3>
@@ -2035,7 +2036,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Reversmelding</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Reverse</span> · <span data-en="Alternative terms">Alternative termer</span>: Reverse / Reversmelding · <span data-en="Level">Niveau</span>: øvet · <span data-en="Category">Kategori</span>: Meldinger og meldeforløb</p>
 <p class="def">En melding der viser ekstra styrke, fordi den tvinger makker til at melde på et højere niveau.</p>
-<p class="expl">En reversmelding, fx 1♦ – 1♠ – 2♥, viser flere ruder end hjerter og typisk 17 hp eller mere. Makker skal på tretrinnet for at vælge åbners første farve, og derfor kræver meldingen ekstra styrke.</p>
+<p class="expl">En reversmelding, fx 1<span class="r">♦</span> – 1♠ – 2<span class="r">♥</span>, viser flere ruder end hjerter og typisk 17 hp eller mere. Makker skal på tretrinnet for at vælge åbners første farve, og derfor kræver meldingen ekstra styrke.</p>
 </article>
 <article class="entry" id="robotbridge" data-search="robotbridge robot bridge robot bridge" data-kategori="Onlinebridge og digitale turneringer" data-niveau="begynder">
 <h3>Robotbridge</h3>
@@ -2051,7 +2052,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 </article>
 <article class="entry" id="ruder" data-search="ruder diamond (♦) diamond diamond" data-kategori="Grundlæggende begreber" data-niveau="begynder">
 <h3>Ruder</h3>
-<p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Diamond</span> · <span data-en="Alternative terms">Alternative termer</span>: Diamond (♦) · <span data-en="Level">Niveau</span>: begynder · <span data-en="Category">Kategori</span>: Grundlæggende begreber</p>
+<p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Diamond</span> · <span data-en="Alternative terms">Alternative termer</span>: Diamond (<span class="r">♦</span>) · <span data-en="Level">Niveau</span>: begynder · <span data-en="Category">Kategori</span>: Grundlæggende begreber</p>
 <p class="def">Ruderfarven.</p>
 <p class="expl">Ruderfarven. Den næstlaveste farve i rang.</p>
 </article>
@@ -2065,7 +2066,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Rundekrav</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">One-round force</span> · <span data-en="Level">Niveau</span>: begynder · <span data-en="Category">Kategori</span>: Meldinger og meldeforløb</p>
 <p class="def">En melding, der forpligter makker til at melde mindst én gang mere.</p>
-<p class="expl">Et rundekrav lover ikke udgang, men makker må ikke passe i næste runde. En ny farve fra svarer på 1-trinnet, fx 1♦ – 1♥, er rundekrav i naturlige systemer.</p>
+<p class="expl">Et rundekrav lover ikke udgang, men makker må ikke passe i næste runde. En ny farve fra svarer på 1-trinnet, fx 1<span class="r">♦</span> – 1<span class="r">♥</span>, er rundekrav i naturlige systemer.</p>
 </article>
 <article class="entry" id="rundpas" data-search="rundpas passed out / pass out passed out passed out" data-kategori="Love, etik og procedure" data-niveau="begynder">
 <h3>Rundpas</h3>
@@ -2082,7 +2083,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <article class="entry" id="roede-farver" data-search="røde farver red suits red suits" data-kategori="Grundlæggende begreber" data-niveau="begynder">
 <h3>Røde farver</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Red suits</span> · <span data-en="Level">Niveau</span>: begynder · <span data-en="Category">Kategori</span>: Grundlæggende begreber</p>
-<p class="def">De røde farver: hjerter (♥) og ruder (♦).</p>
+<p class="def">De røde farver: hjerter (<span class="r">♥</span>) og ruder (<span class="r">♦</span>).</p>
 <p class="expl">Hjerter er en major og ruder en minor. Nogle konventioner viser de to røde farver på én gang, fx en to-farvet indmelding.</p>
 </article>
 </section>
@@ -2177,7 +2178,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Skvis</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Squeeze</span> · <span data-en="Alternative terms">Alternative termer</span>: Squeeze / Skvis · <span data-en="Level">Niveau</span>: avanceret · <span data-en="Category">Kategori</span>: Avancerede teknikker</p>
 <p class="def">En form for slutspil, hvor en modspiller må kaste et kort, han ikke kan undvære, så et af spilførerens kort bliver et stik.</p>
-<p class="expl">Skvisen virker, når én modspiller alene vogter to farver, og spilføreren kan tage alle de resterende stik undtagen ét. Vinderne i de andre farver indkasseres, til modspilleren ikke har flere frie kort og må opgive den ene farve. Eksempel uden trumf: Nord har ♠E B og ♥K, Syd ♠4, ♥2 og ♣E, og Vest har ♠K D og ♥E. Når Syd indkasserer ♣E, må Vest kaste før bordet: kaster han ♥E, er ♥K et stik, og kaster han en spar, falder ♠K under esset, og ♠B bliver god. Syd får tre stik i stedet for to. Rammer skvisen begge modspillere, hedder den dobbeltskvis. Skvis og indspil er de almindelige former for slutspil.</p>
+<p class="expl">Skvisen virker, når én modspiller alene vogter to farver, og spilføreren kan tage alle de resterende stik undtagen ét. Vinderne i de andre farver indkasseres, til modspilleren ikke har flere frie kort og må opgive den ene farve. Eksempel uden trumf: Nord har ♠E B og <span class="r">♥</span>K, Syd ♠4, <span class="r">♥</span>2 og ♣E, og Vest har ♠K D og <span class="r">♥</span>E. Når Syd indkasserer ♣E, må Vest kaste før bordet: kaster han <span class="r">♥</span>E, er <span class="r">♥</span>K et stik, og kaster han en spar, falder ♠K under esset, og ♠B bliver god. Syd får tre stik i stedet for to. Rammer skvisen begge modspillere, hedder den dobbeltskvis. Skvis og indspil er de almindelige former for slutspil.</p>
 <p class="rel"><span data-en="Related terms">Relaterede begreber</span>: <a href="#slutspil">Slutspil</a>, <a href="#strip-squeeze">Strip-squeeze</a>, <a href="#vienna-coup">Vienna Coup</a></p>
 </article>
 <article class="entry" id="skærm" data-search="skærm screen screen" data-kategori="Turnering og organisering" data-niveau="øvet">
@@ -2228,7 +2229,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Smolen</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Smolen</span> · <span data-en="Level">Niveau</span>: avanceret · <span data-en="Category">Kategori</span>: Meldesystemer og konventioner · <span data-en="System-dependent">Systemafhængig</span>: <span data-en="Yes">Ja</span></p>
 <p class="def">En konvention efter en sansåbning og Stayman, hvor svarer viser fem kort i den ene major og fire i den anden ved at springe i firekortsfarven.</p>
-<p class="expl">Smolen bruges, når åbner har svaret 2♦ på Stayman, og svarer har udgangsstyrke med 5-4 i majorerne: 3♥ viser fire hjerter og fem spar, og 3♠ fire spar og fem hjerter. Med 3-korts støtte melder åbner 4 i femfarven og bliver spilfører; ellers melder åbner 3NT.</p>
+<p class="expl">Smolen bruges, når åbner har svaret 2<span class="r">♦</span> på Stayman, og svarer har udgangsstyrke med 5-4 i majorerne: 3<span class="r">♥</span> viser fire hjerter og fem spar, og 3♠ fire spar og fem hjerter. Med 3-korts støtte melder åbner 4 i femfarven og bliver spilfører; ellers melder åbner 3NT.</p>
 </article>
 <article class="entry" id="sorte-farver" data-search="sorte farver black suits black suits" data-kategori="Grundlæggende begreber" data-niveau="begynder">
 <h3>Sorte farver</h3>
@@ -2312,13 +2313,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Spring i ny farve</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Jump shift</span> · <span data-en="Level">Niveau</span>: let øvet · <span data-en="Category">Kategori</span>: Meldinger og meldeforløb</p>
 <p class="def">Et spring i ny farve, der viser enten spær eller styrke.</p>
-<p class="expl">Det står i meldesystemet, hvad springet viser. Et stærkt spring, fx 1♥ – 3♣, lover udgang og tit slem, mens et svagt spring viser en lang farve og få point; opslaget Svagt spring i ny farve forklarer det.</p>
+<p class="expl">Det står i meldesystemet, hvad springet viser. Et stærkt spring, fx 1<span class="r">♥</span> – 3♣, lover udgang og tit slem, mens et svagt spring viser en lang farve og få point; opslaget Svagt spring i ny farve forklarer det.</p>
 </article>
 <article class="entry" id="springgenmelding" data-search="springgenmelding jump rebid jump rebid" data-kategori="Meldinger og meldeforløb" data-niveau="let øvet">
 <h3>Springgenmelding</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Jump rebid</span> · <span data-en="Level">Niveau</span>: let øvet · <span data-en="Category">Kategori</span>: Meldinger og meldeforløb</p>
 <p class="def">Åbners genmelding med spring i sin egen farve.</p>
-<p class="expl">En springgenmelding, fx 1♥ – 1♠ – 3♥, viser typisk en god seks-korts farve og 16–18 hp. Den er invit, og svarer kan passe med minimum.</p>
+<p class="expl">En springgenmelding, fx 1<span class="r">♥</span> – 1♠ – 3<span class="r">♥</span>, viser typisk en god seks-korts farve og 16–18 hp. Den er invit, og svarer kan passe med minimum.</p>
 </article>
 <article class="entry" id="springmelding" data-search="springmelding skip-bid jump jump skip-bid" data-kategori="Meldinger og meldeforløb" data-niveau="let øvet">
 <h3>Springmelding</h3>
@@ -2423,14 +2424,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Strip-squeeze</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Strip-squeeze</span> · <span data-en="Alternative terms">Alternative termer</span>: Kast-ind-skvis · <span data-en="Level">Niveau</span>: avanceret · <span data-en="Category">Kategori</span>: Avancerede teknikker</p>
 <p class="def">En form for slutspil, hvor en skvis tvinger modspilleren til at kaste et kort, han skulle vogte en farve eller komme ud med, så han bagefter kan sættes ind: skvis og indspil efter hinanden.</p>
-<p class="expl">Strip-squeezen kaldes også kast-ind-skvis. Skvisen giver ikke selv et stik, men tvinger modspilleren til at kaste et kort, han skulle bruge enten til at vogte en farve eller til at komme ud med, og bagefter sættes han ind og må spille ud til spilførerens fordel. Den er altså skvis og indspil efter hinanden, de to almindelige former for slutspil. Eksempel uden trumf: Nord har ♠4 3 og ♥5 4, Syd ♠E D, ♥3 og ♣E, og Vest har ♠K B og ♥E K. Syd indkasserer ♣E: kaster Vest en spar, falder ♠K under esset, og kaster han en hjerter, sættes han ind med ♥3 og må spille spar op i gaflen. Syd får tre stik og uden skvisen eller indspillet kun to. På engelsk bruges strip også om eliminering (strip and endplay), men i en strip-squeeze er det skvisen, der fjerner modspillerens udgange.</p>
+<p class="expl">Strip-squeezen kaldes også kast-ind-skvis. Skvisen giver ikke selv et stik, men tvinger modspilleren til at kaste et kort, han skulle bruge enten til at vogte en farve eller til at komme ud med, og bagefter sættes han ind og må spille ud til spilførerens fordel. Den er altså skvis og indspil efter hinanden, de to almindelige former for slutspil. Eksempel uden trumf: Nord har ♠4 3 og <span class="r">♥</span>5 4, Syd ♠E D, <span class="r">♥</span>3 og ♣E, og Vest har ♠K B og <span class="r">♥</span>E K. Syd indkasserer ♣E: kaster Vest en spar, falder ♠K under esset, og kaster han en hjerter, sættes han ind med <span class="r">♥</span>3 og må spille spar op i gaflen. Syd får tre stik og uden skvisen eller indspillet kun to. På engelsk bruges strip også om eliminering (strip and endplay), men i en strip-squeeze er det skvisen, der fjerner modspillerens udgange.</p>
 <p class="rel"><span data-en="Related terms">Relaterede begreber</span>: <a href="#skvis">Skvis</a>, <a href="#indspil">Indspil</a></p>
 </article>
 <article class="entry" id="staerk-2-aabning" data-search="stærk 2♣-åbning strong 2♣ kravåbning 2♣ strong 2 clubs strong 2 clubs" data-kategori="Meldesystemer og konventioner" data-niveau="let øvet">
 <h3>Stærk 2♣-åbning</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Strong 2 clubs</span> · <span data-en="Alternative terms">Alternative termer</span>: Strong 2♣, Kravåbning 2♣ · <span data-en="Level">Niveau</span>: let øvet · <span data-en="Category">Kategori</span>: Meldesystemer og konventioner · <span data-en="System-dependent">Systemafhængig</span>: <span data-en="Yes">Ja</span></p>
 <p class="def">En kunstig åbning der viser en stærk hånd (typisk 22+ hp eller stærk farve).</p>
-<p class="expl">Åbningen er krav, og svarene er enten ventesvar, hvor 2♦ intet siger om styrken, eller kontrolsvar, hvor et es tæller 2 og en konge 1. I Bridgesystem viser 2♣ 22+ hp eller 9 stik med major og 10 med minor på egen hånd; i 2 over 1 – Moderne majorstøtte viser den 20+ hp (jævn fra 22 hp) og har kontrolsvar.</p>
+<p class="expl">Åbningen er krav, og svarene er enten ventesvar, hvor 2<span class="r">♦</span> intet siger om styrken, eller kontrolsvar, hvor et es tæller 2 og en konge 1. I Bridgesystem viser 2♣ 22+ hp eller 9 stik med major og 10 med minor på egen hånd; i 2 over 1 – Moderne majorstøtte viser den 20+ hp (jævn fra 22 hp) og har kontrolsvar.</p>
 </article>
 <article class="entry" id="staerk-melding" data-search="stærk melding strong strong" data-kategori="Meldinger og meldeforløb" data-niveau="let øvet">
 <h3>Stærk melding</h3>
@@ -2542,7 +2543,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Taber på taber</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Loser on loser</span> · <span data-en="Level">Niveau</span>: avanceret · <span data-en="Category">Kategori</span>: Avancerede teknikker</p>
 <p class="def">At smide en taber på en taber for at undgå større tab.</p>
-<p class="expl">I stedet for at trumfe et stik, der alligevel er tabt, kaster spilføreren en taber af i en anden farve, så to tabere bliver til ét stik. Det bruges, når en trumfning ville blive overtrumfet, når trumferne skal bruges til noget andet, eller når den rigtige modspiller skal sættes ind. Eksempel med spar som trumf: Vest spiller ♥K ud, bordet har ♠8, ♦E K 2 og ♣3 og ingen hjerter, og Øst har ♠9 og ♣K D. Trumfer bordet med ♠8, overtrumfer Øst og får også et klørstik. Kastes ♣3 i stedet, er bordet renonce i klør; når Vest fortsætter med klør, trumfer bordet, og Øst må bekende, så spilføreren kun taber stikket til ♥K.</p>
+<p class="expl">I stedet for at trumfe et stik, der alligevel er tabt, kaster spilføreren en taber af i en anden farve, så to tabere bliver til ét stik. Det bruges, når en trumfning ville blive overtrumfet, når trumferne skal bruges til noget andet, eller når den rigtige modspiller skal sættes ind. Eksempel med spar som trumf: Vest spiller <span class="r">♥</span>K ud, bordet har ♠8, <span class="r">♦</span>E K 2 og ♣3 og ingen hjerter, og Øst har ♠9 og ♣K D. Trumfer bordet med ♠8, overtrumfer Øst og får også et klørstik. Kastes ♣3 i stedet, er bordet renonce i klør; når Vest fortsætter med klør, trumfer bordet, og Øst må bekende, så spilføreren kun taber stikket til <span class="r">♥</span>K.</p>
 <p class="rel"><span data-en="Related terms">Relaterede begreber</span>: <a href="#taber">Taber</a>, <a href="#overtrumf">Overtrumf</a></p>
 </article>
 <article class="entry" id="tabertælling" data-search="tabertælling loser count loser count" data-kategori="Spilføring" data-niveau="let øvet">
@@ -2751,15 +2752,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <article class="entry" id="udgang" data-search="udgang game game" data-kategori="Grundlæggende begreber" data-niveau="begynder">
 <h3>Udgang</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Game</span> · <span data-en="Level">Niveau</span>: begynder · <span data-en="Category">Kategori</span>: Grundlæggende begreber</p>
-<p class="def">En kontrakt, der giver mindst 100 stikpoint: 3NT, 4♥, 4♠, 5♣ eller 5♦ uden dobling.</p>
-<p class="expl">En kontrakt, der giver mindst 100 stikpoint: 3NT, 4♥, 4♠, 5♣ eller 5♦ uden dobling. Lavere kontrakter kan også give udgang efter dobling.</p>
+<p class="def">En kontrakt, der giver mindst 100 stikpoint: 3NT, 4<span class="r">♥</span>, 4♠, 5♣ eller 5<span class="r">♦</span> uden dobling.</p>
+<p class="expl">En kontrakt, der giver mindst 100 stikpoint: 3NT, 4<span class="r">♥</span>, 4♠, 5♣ eller 5<span class="r">♦</span> uden dobling. Lavere kontrakter kan også give udgang efter dobling.</p>
 <p class="scoring"><span data-en="In Scoring in bridge">I Scoring i bridge</span>: <a href="/scoring/#bonus">Bonus</a></p>
 </article>
 <article class="entry" id="udgangsforsoeg" data-search="udgangsforsøg game try / trial bid game try; trial bid game try; trial bid" data-kategori="Meldinger og meldeforløb" data-niveau="let øvet">
 <h3>Udgangsforsøg</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Game try; trial bid</span> · <span data-en="Alternative terms">Alternative termer</span>: Game try / Trial bid · <span data-en="Level">Niveau</span>: let øvet · <span data-en="Category">Kategori</span>: Meldinger og meldeforløb · <span data-en="System-dependent">Systemafhængig</span>: <span data-en="Yes">Ja</span></p>
 <p class="def">En melding der undersøger om makker har tilstrækkelig styrke til udgang.</p>
-<p class="expl">Et udgangsforsøg spørger makker om hjælp i en bestemt farve eller om styrken, fx 1♠ – 2♠ – 3♦ efter et fundet fit. Makker melder udgang med god hjælp i den farve eller med maksimum og stopper ellers.</p>
+<p class="expl">Et udgangsforsøg spørger makker om hjælp i en bestemt farve eller om styrken, fx 1♠ – 2♠ – 3<span class="r">♦</span> efter et fundet fit. Makker melder udgang med god hjælp i den farve eller med maksimum og stopper ellers.</p>
 </article>
 <article class="entry" id="udgangskrav" data-search="udgangskrav game-forcing game forcing game forcing" data-kategori="Meldinger og meldeforløb" data-niveau="let øvet">
 <h3>Udgangskrav</h3>
@@ -2845,7 +2846,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Usædvanlig 2NT</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Unusual 2NT</span> · <span data-en="Level">Niveau</span>: øvet · <span data-en="Category">Kategori</span>: Konkurrencemeldinger · <span data-en="System-dependent">Systemafhængig</span>: <span data-en="Yes">Ja</span></p>
 <p class="def">En kunstig 2NT‑melding der viser to lavere umeldte farver.</p>
-<p class="expl">Over 1♥ eller 1♠ viser den minorerne, over 1♦ klør og hjerter og over 1♣ ruder og hjerter. Makker vælger farve på laveste niveau med en svag hånd og cuebidder med en god. Bridgesystem og 2 over 1 – Moderne majorstøtte kræver mindst 5-5 og 8–15 hp eller 17+.</p>
+<p class="expl">Over 1<span class="r">♥</span> eller 1♠ viser den minorerne, over 1<span class="r">♦</span> klør og hjerter og over 1♣ ruder og hjerter. Makker vælger farve på laveste niveau med en svag hånd og cuebidder med en god. Bridgesystem og 2 over 1 – Moderne majorstøtte kræver mindst 5-5 og 8–15 hp eller 17+.</p>
 </article>
 <article class="entry" id="usaedvanlig-melding" data-search="usædvanlig melding unusual unusual" data-kategori="Konkurrencemeldinger" data-niveau="øvet">
 <h3>Usædvanlig melding</h3>
@@ -2884,7 +2885,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Vienna Coup</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Vienna Coup</span> · <span data-en="Level">Niveau</span>: avanceret · <span data-en="Category">Kategori</span>: Avancerede teknikker</p>
 <p class="def">Et forberedende spil til en skvis: spilføreren indkasserer et højt kort i en farve, så modspillerens lavere honnør bliver højeste kort, og farven ikke blokerer skvisen.</p>
-<p class="expl">Kuppet frigør en trussel før skvisen: spilføreren indkasserer et es, selv om det gør modspillerens konge til højeste kort, fordi esset ellers ville blokere farven. Eksempel uden trumf: Nord har ♠E B, ♥E 3 og ♣2, Syd ♠4, ♥D 2 og ♣E K, og Øst har ♠K D, ♥K 5 og ♦9. Syd spiller først ♥2 til ♥E, så ♥D bliver en trussel mod Østs ♥K, og indkasserer derefter kløren. Øst må opgive enten sparen eller ♥K, og Syd får fem stik; indkasseres kløren først, får Syd fire. Navnet kommer fra englænderen James Clay, der i 1800-tallet beskrev spillet efter en whistspiller fra Wien.</p>
+<p class="expl">Kuppet frigør en trussel før skvisen: spilføreren indkasserer et es, selv om det gør modspillerens konge til højeste kort, fordi esset ellers ville blokere farven. Eksempel uden trumf: Nord har ♠E B, <span class="r">♥</span>E 3 og ♣2, Syd ♠4, <span class="r">♥</span>D 2 og ♣E K, og Øst har ♠K D, <span class="r">♥</span>K 5 og <span class="r">♦</span>9. Syd spiller først <span class="r">♥</span>2 til <span class="r">♥</span>E, så <span class="r">♥</span>D bliver en trussel mod Østs <span class="r">♥</span>K, og indkasserer derefter kløren. Øst må opgive enten sparen eller <span class="r">♥</span>K, og Syd får fem stik; indkasseres kløren først, får Syd fire. Navnet kommer fra englænderen James Clay, der i 1800-tallet beskrev spillet efter en whistspiller fra Wien.</p>
 <p class="rel"><span data-en="Related terms">Relaterede begreber</span>: <a href="#skvis">Skvis</a></p>
 </article>
 <article class="entry" id="vinderkort" data-search="vinderkort topstik winner winner" data-kategori="Spilføring" data-niveau="begynder">
@@ -2970,7 +2971,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 <h3>Åbningsfarve</h3>
 <p class="meta"><span data-en="English">Engelsk</span>: <span lang="en">Opener&#x27;s suit</span> · <span data-en="Level">Niveau</span>: begynder · <span data-en="Category">Kategori</span>: Meldinger og meldeforløb</p>
 <p class="def">Den farve, åbner har meldt først.</p>
-<p class="expl">Åbningsfarven er normalt åbners længste farve. I systemer med 5-korts major lover 1♥ og 1♠ mindst fem kort, mens 1♣ og 1♦ kan være kortere.</p>
+<p class="expl">Åbningsfarven er normalt åbners længste farve. I systemer med 5-korts major lover 1<span class="r">♥</span> og 1♠ mindst fem kort, mens 1♣ og 1<span class="r">♦</span> kan være kortere.</p>
 </article>
 <article class="entry" id="aabnerhaand" data-search="åbningshånd opening hand opening hand" data-kategori="Meldinger og meldeforløb" data-niveau="begynder">
 <h3>Åbningshånd</h3>

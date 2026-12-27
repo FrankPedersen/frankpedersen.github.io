@@ -128,6 +128,11 @@ def e(tekst):
     return html.escape(tekst, quote=True)
 
 
+def røde(markup):
+    """♥ og ♦ i røde tegn (husreglen). Kun teksten mellem tags ændres, så attributter og søgeteksten er urørte."""
+    return re.sub(r'>[^<]*[♥♦][^<]*<', lambda m: re.sub('[♥♦]', lambda f: f'<span class="r">{f[0]}</span>', m[0]), markup)
+
+
 def sorteringsnøgle(ord_):
     """Dansk alfabetisk orden: tal først, æ, ø og å efter z, andre accenter som grundbogstavet."""
     s = ord_.lower().replace('æ', '{').replace('ø', '|').replace('å', '}')
@@ -283,8 +288,8 @@ def render(ordbog, scoring):
             .replace('{{SPRING}}', '\n'.join(spring))
             .replace('{{KATEGORIER}}', knapper('kategori', kategorier, antal))
             .replace('{{NIVEAUER}}', knapper('niveau', niveauer, antal))
-            .replace('{{OPSLAG}}', '\n'.join(afsnit))
-            .replace('{{INDEKS}}', indeks)
+            .replace('{{OPSLAG}}', røde('\n'.join(afsnit)))
+            .replace('{{INDEKS}}', røde(indeks))
             .replace('{{STRUKTUR}}', struktureret_data(opslag, ekstra)))
 
 
@@ -363,20 +368,20 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .brand{ display:inline-flex; align-items:center; gap:var(--sg-space-md); color:#fff; text-decoration:none; font:800 20px/1 var(--display); letter-spacing:-.01em; }
 .logo{ display:inline-flex; align-items:center; justify-content:center; flex:none; width:40px; height:40px; border-radius:10px; background:var(--primary); color:var(--ink); font:800 14px/1 var(--display); letter-spacing:-.02em; }
 
-.ord{ max-width:1200px; margin:0 auto; padding:56px clamp(16px,3vw,40px) 48px; display:flex; flex-direction:column; gap:40px; }
+.ord{ max-width:1200px; margin:0 auto; padding:var(--sg-space-3xl) clamp(var(--sg-space-lg),3vw,var(--sg-space-2xl)) var(--sg-space-3xl); display:flex; flex-direction:column; gap:var(--sg-space-2xl); }
 .ord-eyebrow{ font-size:14px; line-height:20px; font-weight:600; color:var(--eyebrow); }
-.ord h1{ margin:10px 0 18px; font:800 var(--sg-h1-size)/var(--sg-h1-line) var(--display); letter-spacing:-.02em; }
+.ord h1{ margin:var(--sg-space-sm) 0 var(--sg-space-lg); font:800 var(--sg-h1-size)/var(--sg-h1-line) var(--display); letter-spacing:-.02em; }
 .ord-lead{ margin:0; max-width:620px; font-size:19px; line-height:30px; color:#3a3a3a; }
 
 /* søgning, filtre og A–Å */
 .tools{ display:flex; flex-direction:column; gap:var(--sg-space-lg); padding:var(--sg-space-xl); border-radius:var(--r-xl); background:var(--canvas); box-shadow:inset 0 0 0 1px var(--line); }
-.search{ display:flex; flex-direction:column; gap:6px; font-size:14px; font-weight:600; }
-.search input{ width:100%; min-height:48px; padding:10px var(--sg-space-lg); border:0; border-radius:var(--r-pill); background:var(--canvas-soft);
+.search{ display:flex; flex-direction:column; gap:var(--sg-space-sm); font-size:14px; font-weight:600; }
+.search input{ width:100%; min-height:48px; padding:var(--sg-space-md) var(--sg-space-lg); border:0; border-radius:var(--r-pill); background:var(--canvas-soft);
   box-shadow:inset 0 0 0 1px var(--line); color:var(--ink); font:16px/1.5 var(--sans); }
-.filters{ display:flex; flex-direction:column; gap:10px; }
+.filters{ display:flex; flex-direction:column; gap:var(--sg-space-sm); }
 .filter-row{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--sg-space-sm); margin:0; padding:0; border:0; }
 .filter-row legend{ float:left; margin-right:var(--sg-space-xs); font-size:14px; font-weight:600; color:var(--body); }
-.filter{ min-height:40px; padding:6px 14px; border:0; border-radius:var(--r-pill); background:var(--canvas-soft); color:var(--ink);
+.filter{ min-height:40px; padding:var(--sg-space-sm) var(--sg-space-lg); border:0; border-radius:var(--r-pill); background:var(--canvas-soft); color:var(--ink);
   box-shadow:inset 0 0 0 1px var(--line); font:600 14px/20px var(--sans); cursor:pointer; text-align:left; }
 .filter .n{ font-weight:400; color:var(--muted); }
 .filter[aria-pressed="true"]{ background:var(--primary-pale); box-shadow:inset 0 0 0 2px var(--ink); }
@@ -390,9 +395,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 /* opslagene */
 .letter{ display:flex; flex-direction:column; gap:var(--sg-space-lg); }
 .letter h2{ margin:var(--sg-space-sm) 0 0; font:800 32px/1 var(--display); }
-.entry{ padding:20px var(--sg-space-xl); border-radius:var(--r-xl); background:var(--canvas); box-shadow:inset 0 0 0 1px var(--line); overflow-wrap:anywhere; }
+.entry{ padding:var(--sg-space-lg) var(--sg-space-xl); border-radius:var(--r-xl); background:var(--canvas); box-shadow:inset 0 0 0 1px var(--line); overflow-wrap:anywhere; }
 .entry:target{ box-shadow:inset 0 0 0 2px var(--ink); }
-.entry h3{ margin:0 0 6px; font-size:22px; line-height:28px; font-weight:600; letter-spacing:-.4px; }
+.entry .r, .idx .r{ color:var(--suit-red); }
+.entry h3{ margin:0 0 var(--sg-space-sm); font-size:22px; line-height:28px; font-weight:600; letter-spacing:-.4px; }
 .entry p{ margin:var(--sg-space-sm) 0 0; }
 .entry .meta{ margin:0; font-size:13px; line-height:20px; color:var(--muted); }
 .entry .meta span[data-en]{ font-weight:600; }
@@ -402,7 +408,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .empty{ margin:0; padding:var(--sg-space-xl); border-radius:var(--r-xl); background:var(--canvas); font-weight:600; }
 
 /* indekset */
-.idx{ padding:20px var(--sg-space-xl); border-radius:var(--r-xl); background:var(--canvas); box-shadow:inset 0 0 0 1px var(--line); }
+.idx{ padding:var(--sg-space-lg) var(--sg-space-xl); border-radius:var(--r-xl); background:var(--canvas); box-shadow:inset 0 0 0 1px var(--line); }
 .idx summary{ cursor:pointer; font:800 24px/1.2 var(--display); }
 .idx ul{ columns:2 260px; gap:var(--sg-space-2xl); margin:var(--sg-space-lg) 0 0; padding:0; list-style:none; font-size:15px; line-height:24px; overflow-wrap:anywhere; }
 .idx li{ break-inside:avoid; }
@@ -445,8 +451,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 @media (max-width:760px){
   .ord{ padding-top:var(--sg-space-2xl); gap:var(--sg-space-2xl); }
   .ord-lead{ font-size:17px; line-height:27px; }
-  .tools{ padding:20px var(--sg-space-lg); }
-  .entry, .idx{ padding:18px var(--sg-space-lg); }
+  .tools{ padding:var(--sg-space-lg) var(--sg-space-lg); }
+  .entry, .idx{ padding:var(--sg-space-lg) var(--sg-space-lg); }
 }
 </style>
 </head>

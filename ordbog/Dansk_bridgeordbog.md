@@ -1,6 +1,6 @@
 # Dansk bridgeordbog
 
-_Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
+_Version 1.3. Ordbogen indeholder 449 kanoniske opslag._
 
 ## Grundlæggende begreber
 
@@ -3308,9 +3308,9 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 **Alternative termer:** Teams
 **Niveau:** let øvet
 **Kategori:** Turnering og organisering
-**Kort definition:** En holdturnering.
+**Kort definition:** En turnering, hvor hold på 4–6 spillere spiller mod hinanden.
 
-**Forklaring:** Turneringsform, hvor man sammenligner med et andet hold og regner i IMP. Udgang og slem vægtes højt.
+**Forklaring:** Fire spiller ad gangen, og holdets to par sidder i hver sin retning ved kampens to spilleborde. Forskellen på spillene regnes i imp, så udgang og slem tæller tungt.
 
 ### Howell-skifte
 **ID:** `howell-skifte`
@@ -3319,7 +3319,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 **Kategori:** Turnering og organisering
 **Kort definition:** En bevægelsesform hvor alle par spiller mod hinanden i en sektion.
 
-**Forklaring:** Howell-skiftet bruges til små turneringer, hvor alle par skal møde hinanden, og parrene skifter både spillebord og retning undervejs. Med mange par bliver det for langt, og så bruges et Mitchell-skifte.
+**Forklaring:** Howell-skiftet bruges til små turneringer, hvor alle par skal møde hinanden, og parrene skifter både spillebord og retning undervejs. Med mange par bliver det for langt, og så bruges et Mitchell-skifte. I et ¾ Howell møder ikke alle par hinanden.
 
 ### Kamp
 **ID:** `kamp`
@@ -3417,7 +3417,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 **Engelsk:** Pair game
 **Niveau:** let øvet
 **Kategori:** Turnering og organisering
-**Kort definition:** En parturnering hvor to spillere danner et par.
+**Kort definition:** En turnering, hvor to spillere danner et par, og parret sammenlignes med de andre par.
 
 **Forklaring:** Turneringsform, hvor man sammenlignes med alle andre par, der spiller samme spil. Overstik tæller meget.
 
@@ -3488,6 +3488,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 ### Schweizerturnering
 **ID:** `schweizerturnering`
 **Engelsk:** Swiss teams, Swiss pairs
+**Alternative termer:** Monrad
 **Niveau:** øvet
 **Kategori:** Turnering og organisering
 **Kort definition:** En turnering, hvor hold eller par efter hver kamp møder modstandere med omtrent samme score.
@@ -3604,6 +3605,119 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 **Kort definition:** Det rum i holdkampe hvor tilskuere kan følge spillet.
 
 **Forklaring:** I det åbne rum kan tilskuere følge spillet, ofte også på storskærm eller i en onlineudsendelse. Opslaget Lukket rum forklarer det andet rum.
+
+### Pilskifte
+**ID:** `pilskifte`
+**Engelsk:** Arrow-switch
+**Niveau:** øvet
+**Kategori:** Turnering og organisering
+**Kort definition:** Når Nord–Syd og Øst–Vest bytter kort i en eller to runder af et Mitchell-skifte, så der kan kåres én samlet vinder.
+
+**Forklaring:** Skiftet ligger som regel i sidste runde, og ved mere end 11 runder i de sidste to. Det siges højt, før runden begynder, og turneringsprogrammet skal vide, hvilke runder der er skiftet.
+**Relaterede begreber:** mitchell-skifte
+
+### Hesitation Mitchell
+**ID:** `hesitation-mitchell`
+**Engelsk:** Hesitation Mitchell
+**Niveau:** avanceret
+**Kategori:** Turnering og organisering
+**Kort definition:** Et Mitchell-skifte med en runde mere, end der er spilleborde.
+
+**Forklaring:** Øst–Vest ved det højeste bordnummer bliver en runde og sidder Nord–Syd, før de går til bord 1. Ved lige antal spilleborde skal der deles spil.
+**Relaterede begreber:** mitchell-skifte, delebord
+
+### Skip Mitchell
+**ID:** `skip-mitchell`
+**Engelsk:** Skip Mitchell
+**Niveau:** øvet
+**Kategori:** Turnering og organisering
+**Kort definition:** Et Mitchell-skifte, hvor Øst–Vest efter halvdelen af runderne springer et spillebord over.
+
+**Forklaring:** Springet bruges ved lige antal spilleborde. Der skal være mindst ét spillebord mere, end der spilles runder, ellers møder et par de samme modstandere igen.
+**Relaterede begreber:** mitchell-skifte
+
+### Web Mitchell
+**ID:** `web-mitchell`
+**Engelsk:** Web Mitchell
+**Niveau:** avanceret
+**Kategori:** Turnering og organisering
+**Kort definition:** Et Mitchell-skifte til store felter, hvor spillene fordeles på kryds mellem spillebordene.
+
+**Forklaring:** Skiftet bruges fra omkring 14 spilleborde og kræver to og nogle gange tre ens sæt dublerede spil.
+**Relaterede begreber:** mitchell-skifte
+
+### Delebord
+**ID:** `delebord`
+**Engelsk:** Share
+**Niveau:** øvet
+**Kategori:** Turnering og organisering
+**Kort definition:** Når to spilleborde deler de samme spil i en runde.
+
+**Forklaring:** Delebord bruges bl.a. i Mitchell-skifte ved lige antal spilleborde. Med kun to spil pr. runde giver deling ventetid, medmindre der er to sæt spil.
+**Relaterede begreber:** relaebord, mitchell-skifte
+
+### Relæbord
+**ID:** `relaebord`
+**Engelsk:** Relay
+**Alternative termer:** Relæ
+**Niveau:** øvet
+**Kategori:** Turnering og organisering
+**Kort definition:** Et tomt spillebord, hvor et sæt spil venter en runde.
+
+**Forklaring:** Relæbordet står typisk midtvejs i et Mitchell-skifte med delebord, så Øst–Vest ikke møder de samme spil igen.
+**Relaterede begreber:** delebord, mitchell-skifte
+
+### Handicapturnering
+**ID:** `handicapturnering`
+**Engelsk:** Handicap event
+**Niveau:** let øvet
+**Kategori:** Turnering og organisering
+**Kort definition:** En turnering, hvor resultatet justeres efter spillernes handicap.
+
+**Forklaring:** Justeringen gør, at par med forskellig styrke kan konkurrere i samme række. Reglen for justeringen oplyses, før turneringen begynder.
+**Relaterede begreber:** handicap, parturnering
+
+### Stratificeret turnering
+**ID:** `stratificeret-turnering`
+**Engelsk:** Stratified pairs
+**Niveau:** øvet
+**Kategori:** Turnering og organisering
+**Kort definition:** En turnering, hvor alle spiller i samme felt, men parrene stilles op i grupper efter styrke.
+
+**Forklaring:** Et par i den laveste gruppe kan også vinde i de højere. Formen bruges især i USA; i en opdelt turnering (flighted) spiller grupperne derimod hver for sig.
+**Relaterede begreber:** parturnering
+
+### Pro-Am-turnering
+**ID:** `pro-am-turnering`
+**Engelsk:** Pro-Am
+**Alternative termer:** Pro-Am
+**Niveau:** let øvet
+**Kategori:** Turnering og organisering
+**Kort definition:** En turnering, hvor øvede spillere spiller sammen med nye.
+
+**Forklaring:** Navnet kommer fra golf. Der trækkes ofte lod om makkerne, og alle spiller et enkelt system.
+**Relaterede begreber:** parturnering
+
+### Enkeltmandsturnering
+**ID:** `enkeltmandsturnering`
+**Engelsk:** Individual event
+**Alternative termer:** Individuel turnering
+**Niveau:** let øvet
+**Kategori:** Turnering og organisering
+**Kort definition:** En turnering uden faste par, hvor man skifter makker undervejs.
+
+**Forklaring:** Alle spiller det samme enkle system. DBf tillader ikke højkunstige systemer i enkeltmandsturneringer.
+**Relaterede begreber:** parturnering
+
+### Klubsølv
+**ID:** `klubsoelv`
+**Engelsk:** 
+**Niveau:** let øvet
+**Kategori:** Turnering og organisering
+**Kort definition:** En landsdækkende parturnering i en uge, som DBf fastsætter.
+
+**Forklaring:** Alle klubber spiller de samme kort. En klub kan også holde en alternativ Klubsølv-turnering i sit eget format (DBf’s turneringsbestemmelser § 371).
+**Relaterede begreber:** parturnering, mesterpoint
 
 ## Love, etik og procedure
 
@@ -4246,6 +4360,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 - **Alert (! / *)** → [Alertering](#alertering)
 - **Alert card** → [Alertkort](#alertkort)
 - **Appeal** → [Appel](#appel)
+- **Arrow-switch** → [Pilskifte](#pilskifte)
 - **Artificial call** → [Kunstig melding](#kunstig-melding)
 - **Asking bid** → [Spørgemelding](#spoergemelding)
 - **Attitude signal** → [Kald-afvisning](#kald-afvisning)
@@ -4392,8 +4507,10 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 - **Guide card** → [Skifteplan](#skifteplan)
 - **Hand** → [Hånd](#haand)
 - **Handicap** → [Handicap](#handicap)
+- **Handicap event** → [Handicapturnering](#handicapturnering)
 - **Heart** → [Hjerter](#hjerter)
 - **Hesitation** → [Tøven](#toeven)
+- **Hesitation Mitchell** → [Hesitation Mitchell](#hesitation-mitchell)
 - **High card** → [Højt kort](#hoejt-kort)
 - **High-card points** → [Honnørpoint](#honnoerpoint)
 - **Hold-up play** → [Hold-up](#hold-up)
@@ -4402,6 +4519,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 - **Howell movement** → [Howell-skifte](#howell-skifte)
 - **Huddle** → [Lang tænkepause](#lang-taenkepause)
 - **Illegal** → [Ulovlig](#ulovlig)
+- **Individual event** → [Enkeltmandsturnering](#enkeltmandsturnering)
 - **Infraction** → [Lovbrud](#lovbrud)
 - **Insufficient bid** → [Utilstrækkeligt bud](#utilstraekkeligt-bud)
 - **Interference** → [Indblanding](#indblanding)
@@ -4520,6 +4638,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 - **Preference / Correct** → [Præference](#praeference)
 - **Premium points** → [Bonuspoint](#bonuspoint)
 - **Principle of restricted choice** → [Begrænset valg](#begraenset-valg)
+- **Pro-Am** → [Pro-Am-turnering](#pro-am-turnering)
 - **Psychic call** → [Psykisk melding](#psykisk-melding)
 - **Puppet Stayman** → [Puppet Stayman](#puppet-stayman)
 - **Qualification** → [Kvalifikation](#kvalifikation)
@@ -4535,6 +4654,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 - **Redoubled contract** → [Redoblet kontrakt](#redoblet-kontrakt)
 - **Reject** → [Afslå](#afslaa)
 - **Relay** → [Relæmelding](#relaemelding)
+- **Relay** → [Relæbord](#relaebord)
 - **Reopen** → [Genåbning](#genaabning)
 - **Rescue** → [Redningsmelding](#redningsmelding)
 - **Responder** → [Svarer](#svarer)
@@ -4571,6 +4691,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 - **Semi‑forcing notrump** → [Halvkrav 1NT](#halvkrav-1nt)
 - **Session** → [Afdeling](#afdeling)
 - **Seven (7)** → [Syver (7)](#syver-7)
+- **Share** → [Delebord](#delebord)
 - **Short suit** → [Korthed](#korthed)
 - **Shortness** → [Korthed](#korthed)
 - **Shuffle** → [Blande](#blande)
@@ -4582,6 +4703,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 - **Singleton** → [Singleton](#singleton)
 - **Sitout** → [Oversidder](#oversidder)
 - **Six (6)** → [Sekser (6)](#sekser-6)
+- **Skip Mitchell** → [Skip Mitchell](#skip-mitchell)
 - **Skip-bid** → [Springmelding](#springmelding)
 - **Slam** → [Slem](#slem)
 - **Slam-try** → [Slemforsøg](#slemforsoeg)
@@ -4597,6 +4719,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 - **Stayman** → [Stayman](#stayman)
 - **Stop card** → [Stopkort](#stopkort)
 - **Stopper** → [Hold (stopper)](#hold-stopper)
+- **Stratified pairs** → [Stratificeret turnering](#stratificeret-turnering)
 - **Strength** → [Håndstyrke](#haandstyrke)
 - **Strip-squeeze** → [Strip-squeeze](#strip-squeeze)
 - **Strong** → [Stærk melding](#staerk-melding)
@@ -4668,6 +4791,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 - **Weak jump raise** → [Svag springstøtte](#svag-springstoette)
 - **Weak jump shift** → [Svagt spring i ny farve](#svagt-spring-i-ny-farve)
 - **Weak two** → [Svag 2-åbning](#svag-2-aabning)
+- **Web Mitchell** → [Web Mitchell](#web-mitchell)
 - **West (W)** → [Vest (V)](#vest-v)
 - **Winner** → [Vinderkort](#vinderkort)
 - **Winner count** → [Vindertælling](#vindertælling)
@@ -4722,6 +4846,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 - **Dame** → Queen
 - **Datum** → Datum score
 - **Defensiven** → Defending side
+- **Delebord** → Share
 - **Delkontrakt** → Part-score
 - **Deltager** → Contestant(s)
 - **Dobbelt knibning** → Double finesse
@@ -4733,6 +4858,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 - **Dyk** → Duck
 - **"Eight ever, nine never"** → Eight ever, nine never
 - **Eliminering** → Elimination
+- **Enkeltmandsturnering** → Individual event
 - **Enkeltstøtte** → Single raise
 - **Es** → Ace
 - **Etablering** → Establish; develop
@@ -4775,6 +4901,8 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 - **Gående farve** → Solid suit
 - **Halvkrav 1NT** → Semi‑forcing notrump
 - **Handicap** → Handicap
+- **Handicapturnering** → Handicap event
+- **Hesitation Mitchell** → Hesitation Mitchell
 - **Hjerter** → Heart
 - **Hold (spillere)** → Team
 - **Hold (stopper)** → Stopper
@@ -4921,11 +5049,13 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 - **Pas** → Pass
 - **Pas eller ret** → Pass or correct
 - **Passet hånd** → Passed hand
+- **Pilskifte** → Arrow-switch
 - **Pivot** → Pivot
 - **Plads** → Seat
 - **Pointvurdering** → Point count
 - **Pokeransigt** → Poker face
 - **Privat regnskabskort** → Personal score sheet
+- **Pro-Am-turnering** → Pro-Am
 - **Procentscore** → Percentage score
 - **Procentspil** → Percentage play
 - **Præference** → Preference / Correct
@@ -4939,6 +5069,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 - **Regel 11** → Rule of eleven
 - **Regnskabskort** → Score sheet
 - **Rejseregnskab** → Travelling scoresheet
+- **Relæbord** → Relay
 - **Relæmelding** → Relay
 - **Renonce** → Void
 - **Reserve** → Substitute
@@ -4968,6 +5099,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 - **Sikkerhedsspil** → Safety play
 - **Singleton** → Singleton
 - **Skifteplan** → Movement
+- **Skip Mitchell** → Skip Mitchell
 - **Skvis** → Squeeze
 - **Skærm** → Screen
 - **Skæv hånd** → Unbalanced hand
@@ -5006,6 +5138,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 - **Strafdobling** → Penalty double
 - **Strafkort** → Penalty card
 - **Strafpas** → Penalty pass
+- **Stratificeret turnering** → Stratified pairs
 - **Strip-squeeze** → Strip-squeeze
 - **Stærk 2♣-åbning** → Strong 2 clubs
 - **Stærk melding** → Strong
@@ -5081,6 +5214,7 @@ _Version 1.3. Ordbogen indeholder 438 kanoniske opslag._
 - **Vindertælling** → Winner count
 - **VP-skala** → VP scale
 - **Værdi** → Value
+- **Web Mitchell** → Web Mitchell
 - **Zonestilling** → Vulnerability
 - **Øst (Ø)** → East (E)
 - **Øverst fra sekvens** → Top of sequence

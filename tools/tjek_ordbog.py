@@ -86,8 +86,8 @@ class Ordbogssiden(unittest.TestCase):
     def test_438_opslag_og_tallet_i_underteksten(self):
         # Version 1.3 (SPEC-ordbog-kategorier): 387 − 1 sammenlagt + 51 nye; portion 9 (SPEC-ordbog-forklaringer-9.md):
         # Norsk fordeling ud, MUD og Aktivt udspil ind; portion 11 (SPEC-ordbog-forklaringer-11.md): Pivotbord ud, RealBridge ind
-        self.assertEqual(len(self.side.opslag), 438)
-        self.assertIn('438 bridgeord på dansk med engelsk oversættelse.', self.html)
+        self.assertEqual(len(self.side.opslag), 449)
+        self.assertIn('449 bridgeord på dansk med engelsk oversættelse.', self.html)
 
     def test_finesse_knibning_og_kipning_finder_kipning(self):
         for q in ('finesse', 'knibning', 'kipning', 'Knibning'):
@@ -124,7 +124,7 @@ class Ordbogssiden(unittest.TestCase):
             else:
                 forskellige += 1
                 self.assertIn('expl', p, navn)
-        self.assertEqual(ens + forskellige, 438)
+        self.assertEqual(ens + forskellige, 449)
         # Efter portion 11 (SPEC-ordbog-forklaringer-11.md) har alle opslag deres egen forklaring, så reglen om, at en
         # forklaring, der gentager definitionen, ikke vises, tjekkes på en kilde, hvor Afkast gentager sin definition.
         self.assertEqual(ens, 0)
@@ -209,9 +209,9 @@ class KategorierOgNiveauer(unittest.TestCase):
     # (begynder) er nyt under Onlinebridge og digitale turneringer (3 → 4).
     PR_KATEGORI = {'Grundlæggende begreber': 98, 'Meldinger og meldeforløb': 60, 'Meldesystemer og konventioner': 43,
                    'Konkurrencemeldinger': 33, 'Spilføring': 44, 'Modspil, udspil og signaler': 28, 'Score og beregning': 29,
-                   'Turnering og organisering': 42, 'Love, etik og procedure': 36, 'Onlinebridge og digitale turneringer': 4,
+                   'Turnering og organisering': 53, 'Love, etik og procedure': 36, 'Onlinebridge og digitale turneringer': 4,
                    'Avancerede teknikker': 12, 'Talemåder og bridgeslang': 9}
-    PR_NIVEAU = {'begynder': 191, 'let øvet': 136, 'øvet': 93, 'avanceret': 18}
+    PR_NIVEAU = {'begynder': 191, 'let øvet': 140, 'øvet': 98, 'avanceret': 20}
     NYE = ['Baghånd', 'Forhånd', 'Honnørsekvens', 'Lavhonnør', 'Mellemhånd', 'Mellemkort', 'Nabohonnører',
            'Selvspillende farve', 'Spillestærk hånd', 'Toptaber', '3-trinsraketten', 'Åbningsfarve', 'Bogmelding',
            'Dobbeltspring', 'Enkeltstøtte', 'Melderunde', 'Misfit', 'Nødmelding / nødsans', 'Overmelding', 'Rundekrav',
@@ -235,8 +235,8 @@ class KategorierOgNiveauer(unittest.TestCase):
         cls.html = SIDE.read_text(encoding='utf-8')
 
     def test_version_13_med_438_opslag(self):
-        self.assertIn('_Version 1.3. Ordbogen indeholder 438 kanoniske opslag._', self.kilde)
-        self.assertEqual(len(self.opslag), 438)
+        self.assertIn('_Version 1.3. Ordbogen indeholder 449 kanoniske opslag._', self.kilde)
+        self.assertEqual(len(self.opslag), 449)
 
     def test_tolv_kategorier_og_talemaader_i_filteret(self):
         self.assertEqual([k for k in hent_bygger().parse(self.kilde)['kategorier']], self.KATEGORIER)

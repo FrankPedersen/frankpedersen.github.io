@@ -72,7 +72,8 @@ Et bord med flere hænder bygges som Spilplan-mockuppen (Claude Design, "Spilpla
 
 - **Placering:** Nord øverst, Syd nederst, Vest til venstre og Øst til højre om et grønt felt (`--sg-table`) med N, S, V og Ø. Nord og Syd må gå over hele bredden.
 - **Navne:** Verdenshjørnet står over hånden ved Nord, Vest og Øst og **under** hånden ved Syd, eventuelt med rolle og hp ("Syd · dig", "Syd · 11 hp · spilfører"; i Farvebehandling og forsidens øvelse "Syd · hånden").
-- **Hånden:** fire linjer i rækkefølgen ♠ ♥ ♦ ♣. Linjerne er venstrestillet, så farvetegnene flugter, også hos Øst. Hånden som helhed er midtstillet på sin plads, og navnet er midtstillet for sig, så et langt navn ikke flytter kortene.
+- **Hånden:** fire linjer i rækkefølgen ♠ ♥ ♦ ♣. Linjerne er venstrestillet, så farvetegnene flugter, også hos Øst. Hos Vest og Øst er hånden og navnet midtstillet på pladsen.
+- **Symmetri:** Nords og Syds navne og hænder begynder alle på samme lodrette linje, og de to udgør én blok, der står midt over feltet. Feltet står midt på bordet, og Vest og Øst har lige brede pladser på hver side af det. Franks valg 28. december 2026.
 - **Midten:** bogstaverne og eventuelt kontrakt, udspil, stikket eller de kort, der mangler.
 - **Mobil:** samme opstilling; intet når ud over kortet ved 320 px.
 - Et bord med kun én farve skriver hånden på én linje. En enkelt hånd uden bord er ikke omfattet.

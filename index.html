@@ -92,13 +92,13 @@ h2,h3,p,ul,figure{ margin:0; }
 .demo{ display:flex; flex-direction:column; gap:var(--sg-space-lg); padding:var(--sg-space-xl); background:var(--canvas); border-radius:20px; color:var(--ink); box-shadow:0 24px 48px -24px rgba(0,0,0,.6); }
 .demo-top{ display:flex; justify-content:space-between; align-items:center; font-size:14px; line-height:20px; color:var(--body); }
 .demo-top b{ font-weight:600; color:var(--ink); }
-.bord{ display:grid; grid-template-columns:auto auto auto; justify-content:space-between; align-items:center; justify-items:center; row-gap:var(--sg-space-sm); padding:var(--sg-space-lg); background:var(--canvas-soft); border-radius:var(--r-lg); }
+.bord{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; justify-items:center; row-gap:var(--sg-space-sm); padding:var(--sg-space-lg); background:var(--canvas-soft); border-radius:var(--r-lg); }
 .bord-n{ grid-column:2; grid-row:1; } .bord-s{ grid-column:2; grid-row:3; }
-.bord-n, .bord-s{ display:flex; flex-direction:column; align-items:center; gap:var(--sg-space-xxs); }
-.bord-v{ grid-column:1; grid-row:2; } .bord-o{ grid-column:3; grid-row:2; }
+.bord-n, .bord-s{ display:flex; flex-direction:column; align-items:flex-start; gap:var(--sg-space-xxs); }
+.bord-v, .bord-o, .bord-midt{ grid-column:1 / -1; grid-row:2; } .bord-v{ justify-self:start; } .bord-o{ justify-self:end; }
 .bord-side{ font-size:14px; font-weight:600; letter-spacing:.02em; line-height:16px; color:var(--body); }
 .bord-hand{ font-size:18px; font-weight:600; line-height:23px; }
-.bord-midt{ grid-column:2; grid-row:2; display:flex; align-items:center; justify-content:center; width:132px; height:84px; padding:0 var(--sg-space-sm); border-radius:10px; background:var(--table); color:var(--table-text); font-size:14px; font-weight:600; line-height:1.25; text-align:center; }
+.bord-midt{ display:flex; align-items:center; justify-content:center; width:132px; height:84px; padding:0 var(--sg-space-sm); border-radius:10px; background:var(--table); color:var(--table-text); font-size:14px; font-weight:600; line-height:1.25; text-align:center; }
 .demo-mål{ font:800 22px/1.1 var(--display); }
 
 .demo-spoerg{ font-size:14px; line-height:20px; font-weight:600; }
@@ -108,7 +108,6 @@ h2,h3,p,ul,figure{ margin:0; }
 /* Farvetegnene har samme bredde, og Nords og Syds hænder begynder ved midterspaltens kant, så tegn og kort flugter. */
 .dg-linje .su{ display:inline-block; width:1.2em; }
 .bord-n, .bord-s{ justify-self:stretch; }
-.bord-n .bord-hand, .bord-s .bord-hand{ align-self:stretch; padding-left:var(--sg-space-lg); }
 
 /* bjælken for den tilbagevendende bruger (kun med gemt fremgang) */
 .bruger{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--sg-space-xs) var(--sg-space-xl); padding:var(--sg-space-xs) var(--sg-space-xl); background:var(--canvas); border-radius:var(--r-lg); font-size:15px; line-height:22px; }
@@ -207,7 +206,6 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
   .hero-grid{ display:block; }
   .demo{ margin-top:var(--sg-space-xl); padding:var(--sg-space-lg); gap:var(--sg-space-md); border-radius:18px; }
   .bord{ padding:var(--sg-space-sm) var(--sg-space-md); }
-  .bord-n .bord-hand, .bord-s .bord-hand{ padding-left:0; }
   .bord-midt{ width:96px; height:70px; font-size:14px; line-height:1.2; }
   .hero-body{ gap:var(--sg-space-lg); }
   .eyebrow{ padding:var(--sg-space-xs) var(--sg-space-md); font-size:14px; }

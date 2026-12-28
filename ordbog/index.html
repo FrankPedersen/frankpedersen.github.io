@@ -131,11 +131,20 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   .footer-col ul{ padding-bottom:var(--sg-space-sm); }
 }
 
+/* trykflader mindst 44 px på mobil og tablet (docs/DESIGN.md) */
+@media (max-width:999px){
+  .filter{ min-height:44px; }
+  .az a, .az span{ min-width:44px; min-height:44px; }
+  .idx{ padding-top:var(--sg-space-sm); padding-bottom:var(--sg-space-sm); }
+  .idx summary{ padding:var(--sg-space-sm) 0; }
+}
+
 @media (max-width:760px){
   .ord{ padding-top:var(--sg-space-2xl); gap:var(--sg-space-2xl); }
   .ord-lead{ font-size:17px; line-height:27px; }
   .tools{ padding:var(--sg-space-lg) var(--sg-space-lg); }
-  .entry, .idx{ padding:var(--sg-space-lg) var(--sg-space-lg); }
+  .entry{ padding:var(--sg-space-lg) var(--sg-space-lg); }
+  .idx{ padding-left:var(--sg-space-lg); padding-right:var(--sg-space-lg); }
 }
 </style>
 </head>

@@ -1,1 +1,9 @@
-{}
+{
+  "tilstande": [
+    {"navn": "menuen åben", "sti": "", "klik": ["button.tb-burger"], "vent": "#tb-luk", "bredder": [390]},
+    {"navn": "Bridgelove, en opgave", "sti": "bridgelove/", "klik": [{"klik": "button.emnekort", "tekst": "Blandet"}], "vent": ".valg button"},
+    {"navn": "Bridgelove, facit", "sti": "bridgelove/", "klik": [{"klik": "button.emnekort", "tekst": "Blandet"}, ".valg button"], "vent": ".facit"},
+    {"navn": "Scoring, en beregner udfyldt", "sti": "scoring/", "klik": [{"skriv": "input#mp-1", "vaerdi": "620"}, {"klik": "button[aria-label^=\"Vis regnestykket\"]"}]},
+    {"navn": "ordbogen efter en søgning", "sti": "ordbog/", "klik": [{"skriv": "input#q", "vaerdi": "trumf"}]}
+  ]
+}

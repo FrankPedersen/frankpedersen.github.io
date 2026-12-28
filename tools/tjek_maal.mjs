@@ -32,12 +32,17 @@ const json = (fil, ellers) => {
 // ---------------------------------------------------------------- reglerne (kører inde i siden)
 function MAAL(godkendtRoed) {
   const d = document.documentElement, fund = [], steder = [];
+  // Også indholdet i åbne shadow roots (konventionskortet) måles.
+  const rødder = [document.body];
+  for (let i = 0; i < rødder.length; i++) for (const x of rødder[i].querySelectorAll('*')) if (x.shadowRoot) rødder.push(x.shadowRoot);
+  const alle = (v) => rødder.flatMap((r) => [...r.querySelectorAll(v)]);
   const vis = (e) => e.getClientRects().length > 0 && e.checkVisibility({ visibilityProperty: true, opacityProperty: true });
   const led = (e) => e.tagName.toLowerCase() + (e.classList[0] ? `.${e.classList[0]}` : '');
   // Kendetegn: nærmeste forælder med klasse eller id og elementet selv. Tal i id'er bliver til N.
   const kende = (e) => {
-    let p = e.parentElement;
-    while (p && p !== document.body && !p.classList[0] && !p.id) p = p.parentElement;
+    const op = (x) => x.parentElement ?? x.getRootNode().host ?? null;
+    let p = op(e);
+    while (p && p !== document.body && !p.classList[0] && !p.id) p = op(p);
     const forælder = p && p !== document.body ? (p.classList[0] ? led(p) : `${p.tagName.toLowerCase()}#${p.id.replace(/\d+/g, 'N')}`) : 'body';
     return `${forælder} > ${led(e)}`;
   };
@@ -45,7 +50,7 @@ function MAAL(godkendtRoed) {
   const ny = (regel, e, tekst, maal) => { fund.push({ regel, element: kende(e), tekst, maal }); steder.push(e); };
 
   if (d.scrollWidth > d.clientWidth) {
-    const ud = [...document.querySelectorAll('body *')].filter((e) => vis(e) && e.getBoundingClientRect().right > d.clientWidth + 0.5);
+    const ud = alle('*').filter((e) => vis(e) && e.getBoundingClientRect().right > d.clientWidth + 0.5);
     ny('rulning', ud.at(-1) ?? document.body, navn(ud.at(-1) ?? document.body), `${d.scrollWidth - d.clientWidth} px for bred`);
   }
 
@@ -53,12 +58,12 @@ function MAAL(godkendtRoed) {
   const ramt = (e, r) => {
     e.scrollIntoView({ block: 'center', inline: 'nearest' });
     const q = e.getBoundingClientRect(), cx = q.left + q.width / 2, cy = q.top + q.height / 2;
-    const hit = (x, y) => { const t = document.elementFromPoint(x, y); return !!t && (t === e || e.contains(t)); };
+    const hit = (x, y) => { const t = e.getRootNode().elementFromPoint(x, y); return !!t && (t === e || e.contains(t)); };
     if (!hit(cx, cy)) return r;
     const gaa = (dx, dy) => { let n = 0; while (n < 22 && hit(cx + dx * (n + 1), cy + dy * (n + 1))) n++; return n; };
     return { width: Math.max(r.width, gaa(-1, 0) + gaa(1, 0) + 1), height: Math.max(r.height, gaa(0, -1) + gaa(0, 1) + 1) };
   };
-  for (const e of document.querySelectorAll('a[href],button,summary,select,textarea,input:not([type=hidden]),[role=button]')) {
+  for (const e of alle('a[href],button,summary,select,textarea,input:not([type=hidden]),[role=button]')) {
     if (!vis(e) || e.disabled || e.closest('[aria-hidden=true],[inert]') || getComputedStyle(e).pointerEvents === 'none') continue;
     let r = e.getBoundingClientRect();
     if (r.width <= 1 || r.height <= 1 || r.right < 0) continue;
@@ -82,10 +87,10 @@ function MAAL(godkendtRoed) {
   if (!røde.size) røde.add('rgb(198, 40, 40)');
   for (const v of godkendtRoed) røde.add(farve(v));
   prøve.remove();
-  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  for (let n = w.nextNode(); n; n = w.nextNode()) {
+  const tekster = rødder.flatMap((r) => { const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT), l = []; while (w.nextNode()) l.push(w.currentNode); return l; });
+  for (const n of tekster) {
     const p = n.parentElement;
-    if (!/[♠♥♦♣]/.test(n.data) || p.closest('script,style,option,noscript,template,[data-maal-ren-tekst]') || !vis(p)) continue;
+    if (!p || !/[♠♥♦♣]/.test(n.data) || p.closest('script,style,option,noscript,template,[data-maal-ren-tekst]') || !vis(p)) continue;
     const c = getComputedStyle(p).color, t = n.data.trim().replace(/\s+/g, ' ').slice(0, 40);
     if (/[♥♦]/.test(n.data) && !røde.has(c)) ny('rød kulør', p, t, c);
     if (/[♠♣]/.test(n.data) && røde.has(c)) ny('sort kulør', p, t, c);
@@ -180,14 +185,28 @@ const send = (metode, params = {}, sessionId) => new Promise((ok, nej) => {
 });
 
 // Post Mortems testsvar lægges i sessionStorage som efter en analyse.
-function testsvar(adresse) {
+function testsvar(adresse, gemtEkstra = {}) {
   const navn = adresse.match(/[?&]testsvar=([\w-]+)/)?.[1];
   if (!navn || !opsaetning.testsvar) return '';
   const data = (n) => json(path.join(ROD, opsaetning.testsvar, `${n}.json`), null);
   const eget = data(navn) ?? stop(`testsvaret ${navn} findes ikke i ${opsaetning.testsvar}`);
   const url = 'https://resultater.bridge.dk/';
   const gemt = navn.endsWith('-vaelg') ? { url, vaelg: eget } : { url, svar: eget, vaelg: data(`${navn}-vaelg`) ?? undefined };
+  // En tilstand kan lægge mere i det gemte, fx { "kort": "src/test/data/kort-452.json" }.
+  for (const [n, fil] of Object.entries(gemtEkstra)) gemt[n] = json(path.join(ROD, fil));
   return `sessionStorage.setItem('postmortem', ${JSON.stringify(JSON.stringify(gemt))});`;
+}
+
+// Faste svar på kald til Azure-funktionen, så intet hentes udefra: { "<del af adressen>": { "fil": …, "noegle": … } }.
+function faste() {
+  const svar = Object.entries(opsaetning.api ?? {}).map(([del, { fil, noegle }]) => {
+    const data = json(path.join(ROD, fil));
+    return [del, JSON.stringify(noegle === undefined ? data : data[noegle])];
+  });
+  if (!svar.length) return '';
+  return `{ const faste = ${JSON.stringify(svar)}, ægte = window.fetch.bind(window);
+    window.fetch = (u, o) => { const f = faste.find(([del]) => String(u.url ?? u).includes(del));
+      return f ? Promise.resolve(new Response(f[1], { status: 200, headers: { 'Content-Type': 'application/json' } })) : ægte(u, o); }; }`;
 }
 
 async function maal(job) {
@@ -206,9 +225,14 @@ async function maal(job) {
     await s('Network.setBypassServiceWorker', { bypass: true });
     await s('Emulation.setDeviceMetricsOverride', { width: job.bredde, height: 900, deviceScaleFactor: 1, mobile: false });
     await s('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: job.tema }, { name: 'prefers-reduced-motion', value: 'reduce' }] });
-    // Samme opgaver hver gang.
-    await s('Page.addScriptToEvaluateOnNewDocument', { source: `{ let a = 1; Math.random = () => { a = (a * 16807) % 2147483647; return a / 2147483647; }; }
-      try { navigator.serviceWorker.register = () => new Promise(() => {}); ${testsvar(job.adresse)} } catch {}` });
+    // Samme opgaver hver gang: låst tilfældighed og låst ur (dagens opgaver og sessioner vælges efter dato og klokkeslæt).
+    await s('Page.addScriptToEvaluateOnNewDocument', { source: `{ let a = 1; const naeste = () => (a = (a * 16807) % 2147483647);
+      Math.random = () => naeste() / 2147483647;
+      crypto.getRandomValues = (l) => { for (let i = 0; i < l.length; i++) l[i] = naeste(); return l; }; }
+      { const D = Date, t = D.UTC(2026, 11, 28, 11);
+        globalThis.Date = class extends D { constructor(...x) { if (x.length) super(...x); else super(t); } static now() { return t; } }; }
+      try { navigator.serviceWorker.register = () => new Promise(() => {}); ${testsvar(job.adresse, job.gemt)} } catch {}
+      ${faste()}` });
     await s('Page.navigate', { url: BASE + job.adresse });
     const klar = async () => {
       for (let i = 0; i < 100; i++) {
@@ -219,22 +243,30 @@ async function maal(job) {
     };
     await klar();
     // Vent, til siden har holdt sig i ro i 400 ms (scripts, der henter data, når at tegne).
+    // Elementer, også i åbne shadow roots.
+    const ALLE = `((v) => { const r = [document]; for (let i = 0; i < r.length; i++) for (const x of r[i].querySelectorAll('*')) if (x.shadowRoot) r.push(x.shadowRoot); return r.flatMap((y) => [...y.querySelectorAll(v)]); })`;
     const ro = () => kør(`new Promise((ok) => { let ur, loft; const slut = () => { m.disconnect(); clearTimeout(ur); clearTimeout(loft); ok(true); };
       const m = new MutationObserver(() => { clearTimeout(ur); ur = setTimeout(slut, 400); });
-      m.observe(document, { subtree: true, childList: true, attributes: true, characterData: true }); ur = setTimeout(slut, 400); loft = setTimeout(slut, 4000); })`);
+      const hvad = { subtree: true, childList: true, attributes: true, characterData: true };
+      m.observe(document, hvad); for (const x of document.querySelectorAll('*')) if (x.shadowRoot) m.observe(x.shadowRoot, hvad); ur = setTimeout(slut, 400); loft = setTimeout(slut, 4000); })`);
     await ro();
 
     const findes = async (vaelger, tekst, hvad) => {
-      const udtryk = `[...document.querySelectorAll(${JSON.stringify(vaelger)})].find((e) => e.getClientRects().length && e.checkVisibility({ visibilityProperty: true })${tekst ? ` && e.textContent.trim().includes(${JSON.stringify(tekst)})` : ''})`;
-      for (let i = 0; i < 50; i++) {
+      const udtryk = `${ALLE}(${JSON.stringify(vaelger)}).find((e) => e.getClientRects().length && e.checkVisibility({ visibilityProperty: true })${tekst ? ` && e.textContent.trim().includes(${JSON.stringify(tekst)})` : ''})`;
+      // Et vent må tage tid (beregninger); et klikmål skal findes med det samme.
+      for (let i = 0; i < (hvad === 'vent' ? 400 : 100); i++) {
         if (await kør(`!!${udtryk}`)) return udtryk;
         await vent(100);
       }
+      if (process.env.MAAL_DEBUG) console.log(await kør(`document.querySelector('main')?.innerText.slice(-500)`));
       throw new Error(`${hvad} findes ikke: ${vaelger}${tekst ? ` med teksten "${tekst}"` : ''}`);
     };
-    // Et trin er en vælger (klik), { klik, tekst }, { skriv: vælger, vaerdi } eller { vent: vælger }.
+    // Et trin er en vælger (klik), { klik, tekst }, { skriv: vælger, vaerdi } (også en select) eller { vent: vælger }.
+    // { klik, valgfri: true } springes over, hvis målet ikke findes.
     for (const trin of job.klik ?? []) {
       const t = typeof trin === 'string' ? { klik: trin } : trin;
+      // Et valgfrit trin springes over, når målet ikke findes (fx en opgavetype uden linjevalg).
+      if (t.valgfri && !(await kør(`${ALLE}(${JSON.stringify(t.klik)}).some((e) => e.getClientRects().length > 0 && e.textContent.includes(${JSON.stringify(t.tekst ?? '')}))`))) continue;
       if (t.vent) { await findes(t.vent, t.tekst, 'vent'); continue; }
       if (t.skriv) {
         const e = await findes(t.skriv, null, 'felt');

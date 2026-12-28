@@ -5,7 +5,10 @@
     {"side":"/ordbog/","element":"nav.az > a","bredder":[1280]},
     {"side":"/ordbog/","element":"p.rel > a","bredder":[320,390,768,1280]},
     {"side":"/ordbog/","element":"p.scoring > a","bredder":[320,390,768,1280]},
-    {"side":"/scoring/","element":"ul.toc-liste > a","bredder":[1280]}
+    {"side":"/ordbog/ (ordbogen efter en søgning)","element":"fieldset.filter-row > button.filter","bredder":[1280]},
+    {"side":"/ordbog/ (ordbogen efter en søgning)","element":"nav.az > a","bredder":[1280]},
+    {"side":"/scoring/","element":"ul.toc-liste > a","bredder":[1280]},
+    {"side":"/scoring/ (Scoring, en beregner udfyldt)","element":"ul.toc-liste > a","bredder":[1280]}
   ],
   "kulør": []
 }

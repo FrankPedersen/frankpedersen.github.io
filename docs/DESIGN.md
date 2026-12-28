@@ -71,8 +71,8 @@ Sidefoden er ens på alle sider: logo, "Om mig og kontakt", fire grupper efter e
 Et bord med flere hænder bygges som Spilplan-mockuppen (Claude Design, "Spilplan – mockup"; kopi i `Fordelingstræneren/docs/specs/design/spilplan/`). Franks valg 22. december 2026.
 
 - **Placering:** Nord øverst, Syd nederst, Vest til venstre og Øst til højre om et grønt felt (`--sg-table`) med N, S, V og Ø. Nord og Syd må gå over hele bredden.
-- **Navne:** Verdenshjørnet står over hånden ved Nord, Vest og Øst og **under** hånden ved Syd, eventuelt med rolle og hp ("Syd · dig", "Syd · 11 hp · spilfører"; i Farvebehandling og forsidens øvelse "Syd · hånden").
-- **Hånden:** fire linjer i rækkefølgen ♠ ♥ ♦ ♣. Linjerne er venstrestillet, så farvetegnene flugter, også hos Øst. Hos Vest og Øst er hånden og navnet midtstillet på pladsen.
+- **Navne:** Verdenshjørnet står over hånden ved Nord, Vest og Øst og **under** hånden ved Syd, eventuelt med rolle og hp ("Syd · dig"; i Farvebehandling og forsidens øvelse "Syd · hånden"). Vises hp, står de på linjen under verdenshjørnet ved alle fire hænder ("Syd", derunder "11 hp · spilfører"; Franks ønske 28. december 2026).
+- **Hånden:** fire linjer i rækkefølgen ♠ ♥ ♦ ♣. Linjerne er venstrestillet, så farvetegnene flugter, også hos Øst. Navnet begynder ved farvetegnene, og hos Vest og Øst er navn og hånd tilsammen midtstillet på pladsen.
 - **Symmetri:** Nords og Syds navne og hænder begynder alle på samme lodrette linje, og de to udgør én blok, der står midt over feltet. Feltet står midt på bordet, og Vest og Øst har lige brede pladser på hver side af det. Franks valg 28. december 2026.
 - **Midten:** bogstaverne og eventuelt kontrakt, udspil, stikket eller de kort, der mangler.
 - **Mobil:** samme opstilling; intet når ud over kortet ved 320 px.

@@ -93,10 +93,10 @@ a.tile:hover{ box-shadow:inset 0 0 0 1px var(--sg-ink); color:var(--sg-ink); }
 .senest{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--sg-space-sm) var(--sg-space-md); padding:var(--sg-space-xl);
   background:var(--sg-primary-pale); border-radius:var(--sg-radius-xl); }
 .senest h2{ margin:0 var(--sg-space-xs) 0 0; font:600 .875rem/1.25rem var(--sg-sans); letter-spacing:0; }
-.gaatil{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--sg-space-xs) 6px; }
-.gaatil > span{ font-size:.875rem; line-height:1.25rem; color:var(--sg-body); margin-right:6px; }
-.gaatil .pills{ gap:var(--sg-space-xs) 6px; }
-.gaatil .pill{ padding:0 14px; }
+.gaatil{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--sg-space-xs) var(--sg-space-sm); }
+.gaatil > span{ font-size:.875rem; line-height:1.25rem; color:var(--sg-body); margin-right:var(--sg-space-sm); }
+.gaatil .pills{ gap:var(--sg-space-xs) var(--sg-space-sm); }
+.gaatil .pill{ padding:0 var(--sg-space-lg); }
 /* Computer: knapperne flyder på linje med "Gå til" og "Senest trænet"; på mobil er rækken en vandret rulleliste */
 @media (min-width:601px){ .gaatil .pills, .senest .pills{ display:contents; } }
 .tomt{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:var(--sg-space-lg); padding:var(--sg-space-3xl) var(--sg-space-xl);
@@ -129,7 +129,7 @@ a.kort:hover{ box-shadow:inset 0 0 0 1px var(--sg-ink); color:var(--sg-ink); tex
 .kort.kommer .kort-cta{ font-weight:400; }
 
 @media (max-width:600px){
-  .forside{ gap:20px; }
+  .forside{ gap:var(--sg-space-xl); }
   .forside .hero{ padding-top:var(--sg-space-lg); }
   .forside .hero .deck{ font-size:1rem; line-height:1.5rem; }
   .find{ flex-direction:column; align-items:stretch; flex-wrap:nowrap; gap:var(--sg-space-md); padding:var(--sg-space-lg); }
@@ -142,15 +142,15 @@ a.kort:hover{ box-shadow:inset 0 0 0 1px var(--sg-ink); color:var(--sg-ink); tex
   .gaatil{ flex-wrap:nowrap; }
   .gaatil > span{ display:none; }
   .gaatil .pills{ flex:1 1 auto; min-width:0; }
-  .del{ gap:20px; padding-top:var(--sg-space-sm); }
+  .del{ gap:var(--sg-space-xl); padding-top:var(--sg-space-sm); }
   .del-head h2{ font-size:1.75rem; line-height:1.05; margin-bottom:var(--sg-space-xs); }
   .del-head p{ font-size:.875rem; line-height:1.25rem; }
-  .emne{ gap:10px; }
+  .emne{ gap:var(--sg-space-md); }
   .emne-head h3{ font-size:1.125rem; line-height:1.5rem; }
   /* Mobil: kortene som rækker i én hvid boks */
-  .kortgrid{ display:flex; flex-direction:column; gap:var(--sg-space-xxs); padding:6px; background:var(--sg-canvas); border-radius:var(--sg-radius-xl); }
+  .kortgrid{ display:flex; flex-direction:column; gap:var(--sg-space-xxs); padding:var(--sg-space-sm); background:var(--sg-canvas); border-radius:var(--sg-radius-xl); }
   .kort{ grid-template-columns:1fr auto; grid-template-rows:auto auto; grid-template-areas:"titel cta" "roller cta";
-    align-items:center; gap:6px; padding:var(--sg-space-md); border-radius:var(--sg-radius-lg); background:transparent; box-shadow:none; }
+    align-items:center; gap:var(--sg-space-sm); padding:var(--sg-space-md); border-radius:var(--sg-radius-lg); background:transparent; box-shadow:none; }
   a.kort:hover{ box-shadow:none; background:var(--sg-canvas-soft); }
   .kort.kommer{ box-shadow:none; }
   .kort-titel{ font-size:1rem; line-height:1.375rem; }

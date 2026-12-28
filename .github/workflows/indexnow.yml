@@ -1,0 +1,40 @@
+# Besked til søgemaskinerne (IndexNow) om nye og ændrede sider (tools/indexnow.mjs). De tre andre repoer kalder
+# samme workflow. Manuelt: "Run workflow" sender hele sitemappet.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      rod:
+        type: string
+        required: true
+      app:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v7
+        with:
+          repository: FrankPedersen/frankpedersen.github.io
+          path: _forside
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Send adresserne
+        env:
+          ROD: ${{ inputs.rod || '/' }}
+          FRA: ${{ github.event.before }}
+          VALG: ${{ inputs.app && '--app' || '' }} ${{ github.event_name == 'workflow_dispatch' && '--alle' || '' }}
+        run: node _forside/tools/indexnow.mjs "--rod=$ROD" "--fra=$FRA" $VALG

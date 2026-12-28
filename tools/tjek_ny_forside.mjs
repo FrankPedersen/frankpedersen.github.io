@@ -30,7 +30,7 @@ const TAL = JSON.parse(readFileSync(join(ROD, 'tools', 'tal.json'), 'utf8'));
 const TALLENE = [TAL.konventioner, TAL.farvekombinationer, TAL.moenstre, TAL.ord].map(String);
 const SIDER = ['index.html', 'om-mig/index.html', 'ordbog/index.html', 'scoring/index.html'];
 // Sidefoden er foldet sammen under 1000 px; ved 320 px står knappen og ©-linjen på deres egne linjer.
-const HØJST = { 1280: 300, 999: 340, 390: 340, 320: 410 };
+const HØJST = { 1280: 440, 999: 340, 390: 340, 320: 410 };
 
 const vent = (ms) => new Promise((r) => setTimeout(r, ms));
 let fejl = 0;

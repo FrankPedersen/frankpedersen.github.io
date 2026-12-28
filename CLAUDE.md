@@ -37,3 +37,5 @@ Det, der gælder alle repoer – arbejdsgangen, husets ord, hemmeligheder og sys
 ## Designskabelon
 
 Læs `docs/DESIGN.md`, før en side oprettes eller ændres. Fælles farver og mål står i `tokens.css` (kilden i Forside). Kør `node tools/tjek_design.mjs` efter ændringer i stilark; den fejler ved nye løse afstande og farver.
+
+`node tools/tjek_maal.mjs` køres efter ændringer i layout, knapper eller tekst med kulører. En ny øvelse eller skærm får en tilstand i `tools/maal-sider.json`.

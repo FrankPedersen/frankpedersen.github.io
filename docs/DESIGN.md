@@ -100,6 +100,7 @@ Franks valg 23. december 2026. Bevægelse viser, hvad der sker, og må aldrig ko
 - Nye sider skifter layout ved 600 px (tablet) og 1000 px (pc). `@media` kan ikke læse variabler, så tallene skrives direkte.
 - Trykflader er mindst 44 × 44 px ([WCAG 2.5.5](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html); niveau AA kræver 24 × 24).
 - Fokus er tydeligt (`:focus-visible`).
+- `node tools/tjek_maal.mjs` måler siderne i en browser og fejler i CI ved vandret rulning, trykflader under 44 × 44 px og ♥ eller ♦, der ikke er røde. Kendte steder står i `tools/maal-loft.json`, der kun kan blive kortere. Links midt i en sætning er undtaget.
 
 ## Endnu ikke besluttet
 

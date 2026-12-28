@@ -251,7 +251,7 @@ const byg = (md, en = MD_EN) => {
     tjek(/<a href="\/ordbog\/"[^>]*>Bridgeordbog<\/a><\/li>\s*<li><a href="\/scoring\/" data-en="Scoring in bridge">Scoring i bridge<\/a>/.test(opslag),
       `sidefoden på ${sti} har Scoring i bridge under Opslag, på dansk og engelsk`);
   }
-  tjek(læsFil('sitemap.xml').includes('<loc>https://www.kontraktbridge.dk/scoring/</loc>'), '/scoring/ står i sitemap');
+  tjek(læsFil('sitemap-sider.xml').includes('<loc>https://www.kontraktbridge.dk/scoring/</loc>'), '/scoring/ står i sitemap-sider.xml');
 }
 
 // Siden i en rigtig browser (Chrome eller Edge via DevTools-protokollen); springes over, hvis ingen browser findes

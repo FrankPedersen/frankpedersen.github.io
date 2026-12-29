@@ -325,7 +325,7 @@ const MENUEN = `(() => {
 /** Sidefodens to lister: titel og links (tekst og adresse). */
 const SIDEFODEN = `(() => {
   const tekst = (e) => (e ? e.textContent.replace(/\\s+/g, ' ').trim() : null);
-  const f = document.querySelector('footer');
+  const f = document.querySelector('#sidefod') || document.querySelector('footer'); // en side kan have sin egen footer før sitets
   if (!f) return null;
   return [...f.querySelectorAll('nav')].map((n) => ({ titel: tekst(n.querySelector('h2, h3, .footer-title, .foot-title')), links: [...n.querySelectorAll('a')].map((a) => [tekst(a), a.getAttribute('href')]) }));
 })()`;

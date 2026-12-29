@@ -34,6 +34,11 @@ Det, der gælder alle repoer – arbejdsgangen, husets ord, hemmeligheder og sys
 * Foreslå højst én ad gangen, og ingen ved små rettelser.
 * Ved uenighed mellem en skill og husreglerne gælder husreglerne.
 
+## Tjek før fletning
+
+- **Telefontest:** Er noget synligt eller trykbart ændret, testes siden med Playwright som iPhone, før den går live: 320, 375 og 390 px med `hasTouch` og rigtige tryk (`tap`, ikke `click`), og hvert tryk skal ramme det element, fingeren står på. Skyen har kun Chromium, så Safari og en rigtig iPhone er ikke dækket; det skrives i afslutningen.
+- **/code-review:** Køres før fletning af større kodeændringer, ikke ved små tekstrettelser.
+
 ## Designskabelon
 
 Læs `docs/DESIGN.md`, før en side oprettes eller ændres. Fælles farver og mål står i `tokens.css` (kilden i Forside). Kør `node tools/tjek_design.mjs` efter ændringer i stilark; den fejler ved nye løse afstande og farver.

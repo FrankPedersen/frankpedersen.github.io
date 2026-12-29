@@ -78,7 +78,7 @@ Et bord med flere hænder bygges som Spilplan-mockuppen (Claude Design, "Spilpla
 - **Mobil:** samme opstilling; intet når ud over kortet ved 320 px.
 - Et bord med kun én farve skriver hånden på én linje. En enkelt hånd uden bord er ikke omfattet.
 - Alle fire farver vises i hver hånd; en tom farve står som en streg.
-- Kun ♥ og ♦ er røde.
+- Kun ♥ og ♦ er røde. To steder bruger en lysere rød, fordi den normale ikke kan læses: `#ff6b6b` i den sorte topbjælke og `#ffb4b4` i Post Mortems grønne kompas. Store pyntetegn er undtaget.
 - Opgavetekster begynder med stort bogstav.
 
 ## Meldeforløb

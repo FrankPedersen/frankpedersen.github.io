@@ -31,6 +31,7 @@
 #topbjaelke .tb-sektion{ display:block; min-width:0; overflow:hidden; color:#f2f3f4; white-space:nowrap; text-overflow:ellipsis; }
 #topbjaelke a.tb-sektion{ min-height:44px; padding:0 8px; margin-left:-8px; border-radius:9999px; line-height:44px; text-decoration:none; }
 #topbjaelke span.tb-sektion[aria-current]{ color:#fff; }
+#topbjaelke .tb-rod{ color:#ff6b6b; }
 #topbjaelke a.tb-sektion:hover{ background:rgba(255,255,255,.08); color:#fff; }
 
 /* Trænere ▾, Opslag ▾, Om mig og kontakt og sprogknappen som piller. Den aktive gruppe og Om mig på sin egen side har

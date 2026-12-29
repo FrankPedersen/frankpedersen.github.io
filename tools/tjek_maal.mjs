@@ -80,6 +80,7 @@ function MAAL(godkendtRoed) {
   scrollTo(0, 0);
 
   const prøve = document.createElement('i');
+  prøve.style.setProperty('transition', 'none', 'important'); // ellers kan siden give den forrige farve tilbage
   document.body.append(prøve);
   const farve = (v) => { prøve.style.color = ''; prøve.style.color = v; return getComputedStyle(prøve).color; };
   // Kun de fælles kulørfarver og dem, maal-sider.json godkender, tæller som rød.

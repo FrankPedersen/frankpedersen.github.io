@@ -62,14 +62,16 @@
     var nu = sektion.navn ? t(sektion.navn) : '';
     if (under && sideNavn) { foraelder = sektion; nu = sideNavn; }
     else if (sektion.foraelder) foraelder = DATA.sektioner[sektion.foraelder];
+    // ♥ og ♦ i sidens navn er røde, i den lyse røde fra mørk tilstand, så de kan læses på sort.
+    function kulør(s) { return esc(s).replace(/[♥♦]/g, '<span class="tb-rod">$&</span>'); }
     var venstre = '<li class="tb-led">' + BRAND + '</li>';
     if (foraelder) {
       venstre += '<li class="tb-led tb-led-foraelder"><span class="tb-skille" aria-hidden="true">/</span>'
-        + '<a class="tb-sektion" href="' + esc(foraelder.href) + '">' + esc(t(foraelder.navn)) + '</a></li>';
+        + '<a class="tb-sektion" href="' + esc(foraelder.href) + '">' + kulør(t(foraelder.navn)) + '</a></li>';
     }
     if (nu) {
       venstre += '<li class="tb-led tb-led-nu"><span class="tb-skille" aria-hidden="true">/</span>'
-        + '<span class="tb-sektion" aria-current="page">' + esc(nu) + '</span></li>';
+        + '<span class="tb-sektion" aria-current="page">' + kulør(nu) + '</span></li>';
     }
     // Trænerne står efter emne (omraader i topbjaelke.json), hvert med sin overskrift.
     function iOmraade(o) { return DATA.traenere.filter(function (p) { return p.omraade === o.id; }); }

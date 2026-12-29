@@ -381,12 +381,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .filters{ display:flex; flex-direction:column; gap:var(--sg-space-sm); }
 .filter-row{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--sg-space-sm); margin:0; padding:0; border:0; }
 .filter-row legend{ float:left; margin-right:var(--sg-space-xs); font-size:14px; font-weight:600; color:var(--body); }
-.filter{ min-height:40px; padding:var(--sg-space-sm) var(--sg-space-lg); border:0; border-radius:var(--r-pill); background:var(--canvas-soft); color:var(--ink);
+.filter{ min-height:44px; padding:var(--sg-space-sm) var(--sg-space-lg); border:0; border-radius:var(--r-pill); background:var(--canvas-soft); color:var(--ink);
   box-shadow:inset 0 0 0 1px var(--line); font:600 14px/20px var(--sans); cursor:pointer; text-align:left; }
 .filter .n{ font-weight:400; color:var(--muted); }
 .filter[aria-pressed="true"]{ background:var(--primary-pale); box-shadow:inset 0 0 0 2px var(--ink); }
 .az{ display:flex; flex-wrap:wrap; gap:var(--sg-space-xs); font-weight:600; }
-.az a, .az span{ display:inline-flex; align-items:center; justify-content:center; min-width:36px; min-height:36px; border-radius:var(--r-md); }
+.az a, .az span{ display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; border-radius:var(--r-md); }
 .az a{ text-decoration:none; background:var(--canvas-soft); }
 .az a:hover{ background:var(--primary-pale); }
 .az span{ color:var(--grey); }
@@ -409,8 +409,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .empty{ margin:0; padding:var(--sg-space-xl); border-radius:var(--r-xl); background:var(--canvas); font-weight:600; }
 
 /* indekset */
-.idx{ padding:var(--sg-space-lg) var(--sg-space-xl); border-radius:var(--r-xl); background:var(--canvas); box-shadow:inset 0 0 0 1px var(--line); }
-.idx summary{ cursor:pointer; font:800 24px/1.2 var(--display); }
+.idx{ padding:var(--sg-space-sm) var(--sg-space-xl); border-radius:var(--r-xl); background:var(--canvas); box-shadow:inset 0 0 0 1px var(--line); }
+.idx summary{ padding:var(--sg-space-sm) 0; cursor:pointer; font:800 24px/1.2 var(--display); }
 .idx ul{ columns:2 260px; gap:var(--sg-space-2xl); margin:var(--sg-space-lg) 0 0; padding:0; list-style:none; font-size:15px; line-height:24px; overflow-wrap:anywhere; }
 .idx li{ break-inside:avoid; }
 
@@ -448,13 +448,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   .footer-col ul{ padding-bottom:var(--sg-space-sm); }
 }
 
-/* trykflader mindst 44 px på mobil og tablet (docs/DESIGN.md) */
-@media (max-width:999px){
-  .filter{ min-height:44px; }
-  .az a, .az span{ min-width:44px; min-height:44px; }
-  .idx{ padding-top:var(--sg-space-sm); padding-bottom:var(--sg-space-sm); }
-  .idx summary{ padding:var(--sg-space-sm) 0; }
-}
 
 @media (max-width:760px){
   .ord{ padding-top:var(--sg-space-2xl); gap:var(--sg-space-2xl); }

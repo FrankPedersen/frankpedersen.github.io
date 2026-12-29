@@ -405,6 +405,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .entry .def{ color:var(--ink); }
 .entry .expl{ color:var(--body); }
 .entry .rel, .entry .scoring{ font-size:14px; color:var(--body); }
+.entry .rel a, .entry .scoring a{ display:inline-flex; align-items:center; min-width:44px; min-height:44px; }
 .empty{ margin:0; padding:var(--sg-space-xl); border-radius:var(--r-xl); background:var(--canvas); font-weight:600; }
 
 /* indekset */

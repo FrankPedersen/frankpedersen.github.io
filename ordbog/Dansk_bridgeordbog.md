@@ -1,6 +1,6 @@
 # Dansk bridgeordbog
 
-_Version 1.3. Ordbogen indeholder 449 kanoniske opslag._
+_Version 1.3. Ordbogen indeholder 455 kanoniske opslag._
 
 ## Grundlæggende begreber
 
@@ -2260,7 +2260,7 @@ _Version 1.3. Ordbogen indeholder 449 kanoniske opslag._
 **Kategori:** Spilføring
 **Kort definition:** At afblokere en farve ved at spille høje kort i den rigtige rækkefølge.
 
-**Forklaring:** Reglen er høje kort fra den korte hånd først. Med D 2 over for E K 5 4 3 indkasseres damen først; ellers står den alene tilbage og blokerer farven.
+**Forklaring:** Reglen er høje kort fra den korte hånd først. Med D 2 over for E K 5 4 3 indkasseres damen først; ellers står den alene tilbage og blokerer farven. Modspillerne gør det samme: spiller makker damen ud fra D B 10 9 4, lægges kongen på fra K 2, så farven kan fortsættes med det lille kort.
 
 ### Badekup (Bath Coup)
 **ID:** `badekup-bath-coup`
@@ -2409,7 +2409,7 @@ _Version 1.3. Ordbogen indeholder 449 kanoniske opslag._
 **Kategori:** Spilføring
 **Kort definition:** At lade modspillet vinde stik for at afskære forbindelser.
 
-**Forklaring:** I sans holder spilfører esset tilbage, til den ene modspiller ikke har flere kort i farven; så kan den ikke nå sin makker, når den kommer ind. Med E x x i modpartens farve tages esset i tredje runde.
+**Forklaring:** I sans holder spilfører esset tilbage, til den ene modspiller ikke har flere kort i farven; så kan den ikke nå sin makker, når den kommer ind. Med E x x i modpartens farve tages esset i tredje runde. I modspil holdes et es tilbage, når bordet har en lang farve uden anden indgang: esset tages først, når spilfører ikke har flere kort i farven.
 
 ### Indgang
 **ID:** `indgang`
@@ -2690,6 +2690,17 @@ _Version 1.3. Ordbogen indeholder 449 kanoniske opslag._
 
 **Relaterede begreber:** neutralt-udspil
 
+### Deschapelles-kup
+**ID:** `deschapelles-kup`
+**Engelsk:** Deschapelles coup
+**Niveau:** avanceret
+**Kategori:** Modspil, udspil og signaler
+**Kort definition:** At en modspiller ofrer en honnør, så makker får en indgang til sine høje kort.
+
+**Forklaring:** Modspilleren spiller typisk kongen eller damen ud uden at have den næste honnør i farven. Eksempel mod sans: Vest har en høj hjerterfarve, men kun ♠D 7 3 som mulig indgang. Øst har ♠K 8 4, bordet ♠E 5 og spilfører ♠B 10 9 6 2. Spiller Øst ♠K, må bordet bruge esset for at vinde stikket, og ♠D er bagefter Vests indgang. Spiller Øst en lille spar, tvinger Vests dame esset frem, og kun Øst har en høj spar tilbage. I Merrimac-kuppet ofres honnøren for det modsatte: at fjerne en indgang hos modparten. Navnet kommer fra den franske skak- og whistspiller Deschapelles.
+
+**Relaterede begreber:** merrimac-kup, indgang
+
 ### Farvepræferencesignal
 **ID:** `farvepraeferencesignal`
 **Engelsk:** Suit-preference signal
@@ -2719,6 +2730,17 @@ _Version 1.3. Ordbogen indeholder 449 kanoniske opslag._
 **Kort definition:** Et signal der viser længde (lige/ulige antal kort).
 
 **Forklaring:** Signalet er vigtigst, når spilfører spiller en lang farve på bordet uden sideindgang, og makker skal vide, hvornår esset skal tages. Med K D B 10 x på bordet og E x x hos modspilleren er de fem sidste kort hos makker og spilfører: viser makker to, har spilfører tre, og esset holdes til tredje runde; viser makker tre, tages det i anden. Internationalt viser højt-lavt et lige antal og lavt-højt et ulige. Begge husets systemer spiller det omvendt: lavt kort = lige antal og højt kort = ulige (Malmømarkeringer). Bridgesystem bruger antal, når spilfører spiller en ny farve, og efter makkers konge-udspil, og 2 over 1 – Moderne majorstøtte, når attitude er kendt, eller spilfører angriber farven.
+
+### Garde
+**ID:** `garde`
+**Engelsk:** Guard
+**Niveau:** øvet
+**Kategori:** Modspil, udspil og signaler
+**Kort definition:** De kort, en modspiller beholder i en farve, så et kort hos modparten ikke bliver et stik.
+
+**Forklaring:** Har spilfører ♥E D, er ♥K 8 en garde: esset tager det lille kort, og kongen er bagefter højere end damen. En blank konge er ikke en garde, for den falder under esset. Når der kastes af, deler modspillerne farverne: den, der alene kan holde en farve, beholder den, og makker passer på de andre. Skal én modspiller holde to farver alene, kan spilføreren tage en skvis.
+
+**Relaterede begreber:** skvis
 
 ### Gennemspil
 **ID:** `gennemspil`
@@ -2777,6 +2799,17 @@ _Version 1.3. Ordbogen indeholder 449 kanoniske opslag._
 
 **Forklaring:** Signalet gives især på makkers udspil og ved afkast. Der kaldes med en honnør, der passer til makkers, fx damen, når makker spiller esset ud fra es-konge, og mod farvekontrakt også med en doubleton, når en trumfning er mulig. Internationalt er et højt kort kald og et lavt afvisning; i Danmark er det udbredt at vende det om, så de høje kort spares. Begge husets systemer spiller lavt kort = kald og højt = afvisning: Bridgesystem efter es-udspil, når makker skifter farve, og ved første afkast mod farvekontrakt, og 2 over 1 – Moderne majorstøtte på makkers udspil mod både farve og sans. Kompendium over modspilsaftaler foreslår romersk kald mod farvekontrakt: et ulige kort kalder, og et lige kort foreslår et farveskifte, et lavt lige til den laveste farve og et højt lige til den højeste.
 
+### Krokodillekup
+**ID:** `krokodillekup`
+**Engelsk:** Crocodile coup
+**Niveau:** avanceret
+**Kategori:** Modspil, udspil og signaler
+**Kort definition:** At en modspiller overtager makkers høje kort, så makker ikke kommer ind og må spille ud til spilførers fordel.
+
+**Forklaring:** Eksempel mod sans: Øst spiller sin sidste hjerter, ♥10, og har ellers kun ♦K 4 tilbage. Bordet har ♦E D. Vinder ♥10, må Øst spille ruder op i bordets gaffel. Vest har ♥K 9 og tager derfor stikket med kongen, og ♥9 er også høj. Kuppet er et forsvar mod et indspil og kræver, at makkers sidste kort er talt op.
+
+**Relaterede begreber:** indspil, udgangskort
+
 ### Lavinthal-signal
 **ID:** `lavinthal-signal`
 **Engelsk:** Lavinthal
@@ -2814,6 +2847,17 @@ _Version 1.3. Ordbogen indeholder 449 kanoniske opslag._
 **Kort definition:** Et fordelingssignal, hvor et lavt kort viser et lige antal og et højt kort et ulige.
 
 **Forklaring:** Signalet er det omvendte af det internationale, hvor højt-lavt viser et lige antal. Bridgesystem bruger Malmømarkeringer, når spilfører spiller en ny farve, og efter makkers konge-udspil: fra to eller fire kort lægges det laveste, fra tre eller fem det højeste, man har råd til. 2 over 1 – Moderne majorstøtte viser også lige antal med lavt kort, når attitude er kendt, eller spilfører angriber farven.
+
+### Merrimac-kup
+**ID:** `merrimac-kup`
+**Engelsk:** Merrimac coup
+**Niveau:** avanceret
+**Kategori:** Modspil, udspil og signaler
+**Kort definition:** At en modspiller ofrer en honnør for at fjerne modpartens indgang til en lang farve.
+
+**Forklaring:** Eksempel mod 3NT: bordet har ♦E 2 og ♣K D 10 8 6 3, og Øst har ♦K 10 9 4 og ♣E 5 2. Øst spiller ♦K. Tager bordet den med esset, holder Øst ♣E tilbage, til spilfører ikke har flere klør, og resten af bordets klør kan ikke nås. Får kongen lov at vinde, fortsætter Øst med ruder. Offeret virker kun, når bordet ikke har en indgang mere. Navnet kommer fra skibet Merrimac, som amerikanerne sænkede i 1898 for at spærre havnen i Santiago de Cuba.
+
+**Relaterede begreber:** deschapelles-kup, hold-up, indgang
 
 ### Modspil
 **ID:** `modspil`
@@ -2892,6 +2936,18 @@ _Version 1.3. Ordbogen indeholder 449 kanoniske opslag._
 
 **Forklaring:** Lovbogen taler om ud- og tilspil: udspillet er det første kort i stikket, og de tre andre kort er tilspil. Ved tilspil skal der bekendes, hvis det er muligt (§ 44C). I modspillet bærer tilspillet signalerne: tredje hånds kort på makkers udspil viser kald eller afvisning eller er det høje kort, der skal tvinge en honnør ud, og anden hånd lægger normalt lavt.
 
+### Trumfforfremmelse
+**ID:** `trumfforfremmelse`
+**Engelsk:** Trump promotion; uppercut
+**Alternative termer:** Uppercut
+**Niveau:** øvet
+**Kategori:** Modspil, udspil og signaler
+**Kort definition:** At et trumfkort hos modspillet bliver et stik, fordi spilførersiden må bruge en højere trumf.
+
+**Forklaring:** Eksempel med spar som trumf: Syd har ♠E K D 9 7, bordet ♠6 5 4, Vest ♠B 8 2 og Øst ♠10 3. Trækker Syd trumf, falder ♠B under de tre honnører. Spiller Vest en farve, som Øst og Syd ikke har, trumfer Øst med ♠10. Syd må bruge ♠D for at vinde stikket, og ♠B er bagefter høj i tredje trumfrunde. At trumfe højt for at tvinge en honnør frem kaldes også en uppercut. En modspiller, der kan trumfe højere end spilfører, kan ofte vinde mere ved at kaste af, så ens egne trumfer bliver højere.
+
+**Relaterede begreber:** trumfpres-paa-spilfoerer
+
 ### Trumfpres på spilfører
 **ID:** `trumfpres-paa-spilfoerer`
 **Engelsk:** Force declarer
@@ -2900,6 +2956,17 @@ _Version 1.3. Ordbogen indeholder 449 kanoniske opslag._
 **Kort definition:** At spille en farve, spilfører må trumfe på hånden, igen og igen, så spilfører til sidst har færre trumfer end en modspiller.
 
 **Forklaring:** Modspillet lykkes typisk, når en modspiller har fire trumfer, og parret har en lang, stærk farve: den spilles ud og fortsættes, hver gang modspillet er inde. Har spilfører fem trumfer mod modspillerens fire og må trumfe to gange på hånden, er der tre tilbage mod fire, og spilfører kan ikke længere trække trumferne uden at miste trumfkontrollen. Trumfninger på bordet, den korte trumfhånd, skader ikke spilfører. Med fire trumfer spilles derfor den lange farve ud og ikke en singleton.
+
+### Udgangskort
+**ID:** `udgangskort`
+**Engelsk:** Exit card
+**Niveau:** øvet
+**Kategori:** Modspil, udspil og signaler
+**Kort definition:** Et kort, en modspiller kan komme ud med uden at forære spilfører et stik.
+
+**Forklaring:** Spilfører fjerner modspillernes udgangskort med en eliminering, før et indspil. En modspiller, der kan se det komme, beholder derfor et lille kort i en farve, hvor makker har det høje, eller hvor intet står på spil. Eksempel mod sans: Øst har ♠E B og ♥8, bordet ♠K 10, og Vest har ♥K. Skal Øst kaste et kort, er det ♠B: ♠E tager sit stik, og ♥8 bringer Vest ind. Kastes ♥8, må Øst efter ♠E spille op til bordets ♠K.
+
+**Relaterede begreber:** indspil, eliminering
 
 ### Udspil
 **ID:** `udspil`
@@ -4429,6 +4496,7 @@ _Version 1.3. Ordbogen indeholder 449 kanoniske opslag._
 - **Count signal** → [Fordelingssignal](#fordelingssignal)
 - **Court cards; picture cards** → [Billedkort](#billedkort)
 - **Cover an honour with an honour** → [Honnør på honnør](#honnoer-paa-honnoer)
+- **Crocodile coup** → [Krokodillekup](#krokodillekup)
 - **Cross-IMP** → [Cross-IMP](#cross-imp)
 - **Cross-ruff** → [Krydstrumfning](#krydstrumfning)
 - **Cuebid** → [Cue-bid](#cue-bid)
@@ -4444,6 +4512,7 @@ _Version 1.3. Ordbogen indeholder 449 kanoniske opslag._
 - **Defending side** → [Defensiven](#defensiven)
 - **Denomination** → [Benævnelse](#benaevnelse)
 - **Deny** → [Benægte](#benaegte)
+- **Deschapelles coup** → [Deschapelles-kup](#deschapelles-kup)
 - **Diamond** → [Ruder](#ruder)
 - **Direction** → [Retning](#retning)
 - **Discard** → [Afkast](#afkast)
@@ -4475,6 +4544,7 @@ _Version 1.3. Ordbogen indeholder 449 kanoniske opslag._
 - **Establish; develop** → [Etablering](#etablering)
 - **Etiquette** → [Bridgeetik](#bridgeetik)
 - **Even** → [Lige antal](#lige-antal)
+- **Exit card** → [Udgangskort](#udgangskort)
 - **Explanation of call** → [Forklaring af melding](#forklaring)
 - **Face down** → [Med bagsiden opad](#med-bagsiden-opad)
 - **Face up / Faced card** → [Med forsiden opad](#med-forsiden-opad)
@@ -4504,6 +4574,7 @@ _Version 1.3. Ordbogen indeholder 449 kanoniske opslag._
 - **Goes down** → [Gå ned](#gaa-ned)
 - **Going down** → [Gå ned](#gaa-ned)
 - **Grand slam** → [Storeslem](#storeslem)
+- **Guard** → [Garde](#garde)
 - **Guide card** → [Skifteplan](#skifteplan)
 - **Hand** → [Hånd](#haand)
 - **Handicap** → [Handicap](#handicap)
@@ -4568,6 +4639,7 @@ _Version 1.3. Ordbogen indeholder 449 kanoniske opslag._
 - **Maximal double** → [Maksimaldobling](#maksimal-dobling)
 - **Maximum (max)** → [Maksimum](#maksimum)
 - **Mechanical error** → [Mekanisk fejl](#mekanisk-fejl)
+- **Merrimac coup** → [Merrimac-kup](#merrimac-kup)
 - **Michaels cuebid** → [Michaels cuebid](#michaels-cuebid)
 - **Minimum (min)** → [Minimum](#minimum)
 - **Minor** → [Minorfarve](#minorfarve)
@@ -4764,6 +4836,7 @@ _Version 1.3. Ordbogen indeholder 449 kanoniske opslag._
 - **Trump** → [Trumf](#trumf)
 - **Trump control** → [Trumfkontrol](#trumfkontrol)
 - **Trump management** → [Trumfbehandling](#trumfbehandling)
+- **Trump promotion** → [Trumfforfremmelse](#trumfforfremmelse)
 - **Trump queen** → [Trumfdame](#trumfdame)
 - **Turn** → [Tur](#tur)
 - **Two (2)** → [Toer (2)](#toer-2)
@@ -4779,6 +4852,7 @@ _Version 1.3. Ordbogen indeholder 449 kanoniske opslag._
 - **Unlimited** → [Ubegrænset melding](#ubegraenset-melding)
 - **Unusual** → [Usædvanlig melding](#usaedvanlig-melding)
 - **Unusual 2NT** → [Usædvanlig 2NT](#usaedvanlig-2nt)
+- **Uppercut** → [Trumfforfremmelse](#trumfforfremmelse)
 - **Upside-down count** → [Malmømarkering](#malmoemarkering)
 - **Value** → [Værdi](#vaerdi)
 - **Victory Points** → [Kamppoint](#kamppoint)
@@ -4849,6 +4923,7 @@ _Version 1.3. Ordbogen indeholder 449 kanoniske opslag._
 - **Delebord** → Share
 - **Delkontrakt** → Part-score
 - **Deltager** → Contestant(s)
+- **Deschapelles-kup** → Deschapelles coup
 - **Dobbelt knibning** → Double finesse
 - **Dobbeltspring** → Double jump
 - **Doblet kontrakt** → Doubled contract
@@ -4889,6 +4964,7 @@ _Version 1.3. Ordbogen indeholder 449 kanoniske opslag._
 - **Førsterundekontrol** → First-round control
 - **Gaffel** → Tenace
 - **Gambling 3NT** → Gambling 3NT
+- **Garde** → Guard
 - **Genmelding** → Rebid
 - **Gennemspil** → Leading through
 - **Genoverføring** → Retransfer
@@ -4961,6 +5037,7 @@ _Version 1.3. Ordbogen indeholder 449 kanoniske opslag._
 - **Kravmelding** → Forcing call
 - **Kravpas** → Forcing pass
 - **Kravsans** → Forcing notrump
+- **Krokodillekup** → Crocodile coup
 - **Krydstrumfning** → Cross-ruff
 - **Kulørsvigt** → Revoke
 - **Kunstig melding** → Artificial call
@@ -5005,6 +5082,7 @@ _Version 1.3. Ordbogen indeholder 449 kanoniske opslag._
 - **Meldingskort** → Bidding card
 - **Meldt og vundet** → Bid and made
 - **Mellemkort** → Intermediates
+- **Merrimac-kup** → Merrimac coup
 - **Mesterpoint** → Masterpoint / Master point (MP)
 - **Mesterskab** → Championship
 - **Michaels cuebid** → Michaels cuebid
@@ -5177,6 +5255,7 @@ _Version 1.3. Ordbogen indeholder 449 kanoniske opslag._
 - **Trumf** → Trump
 - **Trumfbehandling** → Trump management
 - **Trumfdame** → Trump queen
+- **Trumfforfremmelse** → Trump promotion; uppercut
 - **Trumfkontrol** → Trump control
 - **Trumfning** → Ruff
 - **Trumfpres på spilfører** → Force declarer
@@ -5193,6 +5272,7 @@ _Version 1.3. Ordbogen indeholder 449 kanoniske opslag._
 - **Udestående kort** → Outstanding card(s)
 - **Udgang** → Game
 - **Udgangsforsøg** → Game try; trial bid
+- **Udgangskort** → Exit card
 - **Udgangskrav** → Game forcing
 - **Udspil** → Lead
 - **Udspil uden for tur** → Lead out of turn

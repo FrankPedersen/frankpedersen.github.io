@@ -1,6 +1,6 @@
 // TabelLager mod Azurite (hentes med npx første gang).
 import assert from 'node:assert/strict'
-import { spawn } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
 import { after, before, test } from 'node:test'
 import { TabelLager } from '../src/lager.js'
 import { oversigt, ryd, tael } from '../src/tael.js'
@@ -19,7 +19,8 @@ before(async () => {
     }
   }
 })
-after(() => { process.platform === 'win32' ? azurite.kill() : process.kill(-azurite.pid) })
+// På Windows er azurite et barnebarn af skallen, så hele procestræet skal lukkes.
+after(() => { process.platform === 'win32' ? spawnSync('taskkill', ['/T', '/F', '/PID', String(azurite.pid)]) : process.kill(-azurite.pid) })
 
 test('tæller, holder loft og sletter', async () => {
   const igaar = new Date('2027-01-09T12:00:00Z'), nu = new Date('2027-01-10T12:00:00Z')

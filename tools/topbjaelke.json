@@ -33,6 +33,7 @@
   "omMig": { "id": "om-mig", "navn": { "da": "Om mig og kontakt", "en": "About me and contact" }, "href": "/om-mig/" },
   "sektioner": {
     "forside": { "navn": null, "href": "/", "gruppe": null, "punkt": null },
+    "besoegstal": { "navn": { "da": "Besøgstal", "en": "Visitor numbers" }, "href": "/admin/", "gruppe": null, "punkt": null },
     "om-mig": { "navn": { "da": "Om mig", "en": "About me" }, "href": "/om-mig/", "gruppe": null, "punkt": "om-mig" },
     "ordbog": { "navn": { "da": "Bridgeordbog", "en": "Bridge dictionary" }, "href": "/ordbog/", "gruppe": "opslag", "punkt": "ordbog" },
     "scoring": { "navn": { "da": "Scoring i bridge", "en": "Scoring in bridge" }, "href": "/scoring/", "gruppe": "opslag", "punkt": "scoring" },

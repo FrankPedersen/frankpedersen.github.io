@@ -1,0 +1,35 @@
+<div>
+  <h1>Besøgstal</h1>
+  <p class="note">Personer er et skøn pr. dag.</p>
+</div>
+<div class="seg" role="group" aria-label="Periode">
+  <button type="button" data-dage="7" aria-pressed="false">7 dage</button>
+  <button type="button" data-dage="30" aria-pressed="true">30 dage</button>
+  <button type="button" data-dage="365" aria-pressed="false">12 måneder</button>
+</div>
+<p class="note" id="status" role="status">Tallene hentes …</p>
+<div id="tal" hidden>
+  <div class="tiles">
+    <div class="card tile"><strong id="visninger"></strong><span>sidevisninger</span></div>
+    <div class="card tile"><strong id="gennemsnit"></strong><span>personer pr. dag</span></div>
+    <div class="card tile"><strong id="igaar"></strong><span>personer i går</span></div>
+  </div>
+  <section class="card">
+    <h2 id="graf-titel">Personer pr. dag</h2>
+    <div class="chart" id="graf" role="img"></div>
+    <div class="axis"><span id="graf-fra"></span><span id="graf-top"></span><span id="graf-til"></span></div>
+    <p class="note" id="graf-valg"></p>
+  </section>
+  <div class="to">
+    <section class="card"><h2>Mest brugte sider</h2><ul id="sider"></ul></section>
+    <div class="stak">
+      <section class="card">
+        <h2>Mobil og computer</h2>
+        <div class="split"><i id="bar-mobil"></i><i id="bar-computer"></i></div>
+        <div class="axis"><span id="mobil"></span><span id="computer"></span></div>
+      </section>
+      <section class="card"><h2>Hvor de kom fra</h2><ul id="fra"></ul></section>
+    </div>
+  </div>
+</div>
+<p><a class="knap" href="/.auth/logout?post_logout_redirect_uri=%2Foversigt">Log ud</a></p>

@@ -1,5 +1,6 @@
 {
   "tilstande": [
+    {"navn": "admin", "sti": "admin/", "bredder": [320, 390, 1280]},
     {"navn": "menuen åben", "sti": "", "klik": ["button.tb-burger"], "vent": "#tb-luk", "bredder": [390]},
     {"navn": "Bridgelove, en opgave", "sti": "bridgelove/", "klik": [{"klik": "button.emnekort", "tekst": "Blandet"}], "vent": ".valg button"},
     {"navn": "Bridgelove, facit", "sti": "bridgelove/", "klik": [{"klik": "button.emnekort", "tekst": "Blandet"}, ".valg button"], "vent": ".facit"},

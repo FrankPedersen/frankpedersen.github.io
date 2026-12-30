@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-H6oGa975jbF051h2B0lVgrYK5cyUN2N0dppQQSQ76nU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://kontraktbridge-tal.azurewebsites.net; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin – Kontraktbridge</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1a1a1a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="stylesheet" href="../fonts/tekst.css">
+<link rel="stylesheet" href="../fonts/symboler.css">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/topbjaelke.css">
+<style>
+body{ margin:0; background:var(--sg-canvas-soft); color:var(--sg-ink); font:16px/1.5 var(--sg-sans); }
+main{ box-sizing:border-box; max-width:64rem; margin:0 auto; padding:var(--sg-space-xl) var(--sg-space-xl) 0; }
+h1{ margin:0 0 var(--sg-space-lg); font:800 var(--sg-h1-size)/var(--sg-h1-line) var(--sg-display); }
+.kort{ display:flex; flex-direction:column; align-items:flex-start; gap:var(--sg-space-lg); padding:var(--sg-space-xl); border-radius:var(--sg-radius-xl); background:var(--sg-canvas); }
+.kort p{ margin:0; color:var(--sg-body); }
+.knap{ display:inline-flex; align-items:center; min-height:48px; padding:0 var(--sg-space-xl); border-radius:var(--sg-radius-xl); background:var(--sg-primary); color:var(--sg-on-primary); font-weight:600; text-decoration:none; }
+.valg{ display:flex; align-items:center; gap:var(--sg-space-md); min-height:44px; cursor:pointer; }
+.valg input{ width:24px; height:24px; margin:0; accent-color:var(--sg-primary); }
+.knap:focus-visible, .valg input:focus-visible{ outline:2px solid var(--sg-ink); outline-offset:2px; }
+@media (max-width:599px){ main{ padding:var(--sg-space-lg) var(--sg-space-lg) 0; } .kort{ padding:var(--sg-space-lg); } }
+</style>
+</head>
+<body>
+<header id="topbjaelke" data-sektion="besoegstal" data-uden-tal></header>
+<main>
+  <h1>Admin</h1>
+  <div class="kort">
+    <p>Besøgstallene kræver login med en Microsoft-konto, der står på listen.</p>
+    <a class="knap" href="https://kontraktbridge-tal.azurewebsites.net/oversigt">Besøgstal</a>
+    <label class="valg"><input type="checkbox" id="uden"> Denne browser tælles ikke</label>
+  </div>
+</main>
+<footer id="sidefod"></footer>
+<script src="../assets/topbjaelke.js"></script>
+<script src="../assets/footer.js"></script>
+<script>
+(function () {
+  var felt = document.getElementById('uden');
+  try {
+    felt.checked = !!localStorage.getItem('tael:nej');
+    felt.addEventListener('change', function () {
+      if (felt.checked) localStorage.setItem('tael:nej', '1'); else localStorage.removeItem('tael:nej');
+    });
+  } catch (e) { felt.disabled = true; }
+})();
+</script>
+</body>
+</html>

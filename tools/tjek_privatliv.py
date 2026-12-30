@@ -233,5 +233,21 @@ class Reglen(unittest.TestCase):
             self.assertIn(HENVISNING, sti.read_text(encoding='utf-8'), repo)
 
 
+class Besoegstal(unittest.TestCase):
+    """Afsnittet om besøgstællingen (SPEC-besoegstal.md): ingen cookies, dagskoder og den dataansvarlige."""
+
+    def test_dansk_og_engelsk(self):
+        side = (ROD / 'om-mig' / 'index.html').read_text(encoding='utf-8')
+        m = re.search(r'<p class="om-privat om-privat-tal" data-en="([^"]*)">(.*?)</p>', side, re.S)
+        self.assertIsNotNone(m, 'mangler <p class="om-privat om-privat-tal">')
+        da, en = m.group(2), html.unescape(m.group(1))
+        self.assertTrue(da.startswith('<strong>Besøgstal.</strong>'))
+        self.assertTrue(en.startswith('<strong>Visitor numbers.</strong>'))
+        for tekst, krav in ((da, ('ingen cookies', 'skiftes hver dag', 'slettes efter døgnets udløb', 'Frank Pedersen')),
+                            (en, ('No cookies', 'changes every day', 'deleted after the day has ended', 'Frank Pedersen'))):
+            for ord_ in krav:
+                self.assertIn(ord_, tekst)
+
+
 if __name__ == '__main__':
     unittest.main()

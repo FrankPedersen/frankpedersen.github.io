@@ -93,6 +93,21 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--ink); outline-off
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.14); }
 @media (prefers-reduced-motion:reduce){ .om-pil{ transition:none; } }
 
+/* Ofte stillede spørgsmål (mock-up godkendt 30. december 2026): under indledningen, på mobil lige over formularen */
+.om-intro{ grid-template-areas:"tekst kontakt" "faq kontakt"; grid-template-rows:auto 1fr; }
+.om-tekst{ grid-area:tekst; }
+.om-faq{ grid-area:faq; display:flex; flex-direction:column; gap:var(--sg-space-sm); }
+.om-kontakt{ grid-area:kontakt; }
+.om .om-faq h2{ margin-bottom:var(--sg-space-sm); font-size:26px; }
+.om-faq details{ border-radius:var(--r-md); background:var(--canvas); box-shadow:inset 0 0 0 1px var(--line); }
+.om-faq summary{ display:flex; justify-content:space-between; align-items:center; gap:var(--sg-space-md); min-height:56px; padding:var(--sg-space-md) var(--sg-space-lg);
+  border-radius:var(--r-md); font-weight:600; cursor:pointer; list-style:none; }
+.om-faq summary::-webkit-details-marker{ display:none; }
+.om-faq summary::after{ content:""; flex:none; width:8px; height:8px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); }
+.om-faq details[open] summary::after{ transform:rotate(225deg); }
+.om-faq summary:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
+.om-faq p{ margin:0; padding:0 var(--sg-space-lg) var(--sg-space-lg); color:var(--body); }
+
 /* projekterne */
 .om-section{ display:flex; flex-direction:column; gap:var(--sg-space-lg); }
 .om-section > p{ margin:0; max-width:620px; color:#3a3a3a; }
@@ -143,6 +158,7 @@ a.om-card:hover{ box-shadow:inset 0 0 0 1px var(--ink); }
 @media (max-width:760px){
   .om{ padding-top:var(--sg-space-2xl); gap:var(--sg-space-2xl); }
   .om-intro, .om-grid{ grid-template-columns:1fr; }
+  .om-intro{ grid-template-areas:"tekst" "faq" "kontakt"; grid-template-rows:none; }
   .om-lead{ font-size:17px; line-height:27px; }
   .om-kontakt{ padding:var(--sg-space-xl) var(--sg-space-lg); }
 }
@@ -155,9 +171,36 @@ a.om-card:hover{ box-shadow:inset 0 0 0 1px var(--ink); }
 
 <main class="om">
   <section class="om-intro" aria-labelledby="om-h1">
-    <div>
+    <div class="om-tekst">
       <h1 id="om-h1" data-en="Hi, I&#39;m Frank">Hej, jeg hedder Frank</h1>
       <p class="om-lead" data-en="I&#x27;m a bridge enthusiast with a soft spot for the game&#x27;s mental challenges and the good company around the table. I love making and improving things – and with AI as a new partner, I have built a digital bridge universe that combines logic, learning and the joy of playing.">Jeg er bridgeentusiast med forkærlighed for spillets kognitive udfordringer og det gode fællesskab omkring bordet. Jeg elsker at skabe og forbedre ting – og med AI som ny medspiller har jeg bygget et digitalt bridge-univers, der kombinerer logik, læring og spilleglæde.</p>
+    </div>
+    <div class="om-faq">
+      <h2 data-en="Frequently asked questions">Ofte stillede spørgsmål</h2>
+      <details>
+        <summary data-en="Does it cost anything, and do I need an account?">Koster det noget, og skal der oprettes en konto?</summary>
+        <p data-en="No. Everything is free, and there is no account or login.">Nej. Alt er gratis, og der er hverken konto eller login.</p>
+      </details>
+      <details>
+        <summary data-en="Where do I start if I am new to bridge?">Hvor begynder man som ny i bridge?</summary>
+        <p data-en="Choose “New to bridge” on the front page. It recommends Hand evaluation first and then Point count and Distribution.">På forsiden vælges “Ny i bridge”. Så anbefales Håndevaluering først og derefter Pointregnskab og Fordeling.</p>
+      </details>
+      <details>
+        <summary data-en="Where is my progress saved, and does it follow me to another phone?">Hvor gemmes min fremgang, og følger den med til en anden telefon?</summary>
+        <p data-en="It is saved only in the browser on your own device and does not follow by itself. In Fordelingstræneren you can move it with “Export data” and “Import data” under Settings.">Den gemmes kun i browseren på din egen enhed og følger ikke selv med. I Fordelingstræneren kan den flyttes med “Eksportér data” og “Importér data” under Indstillinger.</p>
+      </details>
+      <details>
+        <summary data-en="How do I get my club evening into Post Mortem?">Hvordan får jeg min klubaften ind i Post Mortem?</summary>
+        <p data-en="Paste the link to the results page on resultater.bridge.dk into Post Mortem. You can also find the tournament with your DBf number.">Linket til resultatsiden på resultater.bridge.dk sættes ind i Post Mortem. Turneringen kan også findes med dit DBf-nummer.</p>
+      </details>
+      <details>
+        <summary data-en="Where do the answers come from, and what if I disagree?">Hvor kommer facit fra, og hvad hvis jeg er uenig?</summary>
+        <p data-en="Bidding answers follow the rules of the conventions. Play and defence are calculated with, among other things, double dummy, where all four hands are known. If you disagree, you can write to me with the name of the trainer and the problem.">Meldinger bygger på konventionernes regler. Spilføring og modspil regnes blandt andet med dobbeltdummy, hvor alle fire hænder er kendte. Er du uenig, kan du skrive til mig med trænerens navn og opgaven.</p>
+      </details>
+      <details>
+        <summary data-en="Can I put the site on my phone’s home screen?">Kan siden ligge på telefonens hjemmeskærm?</summary>
+        <p data-en="Yes. On iPhone, tap Share in Safari and then “Add to Home Screen”. On Android it is in the browser menu. The shortcut may have its own storage, so progress from the browser does not always come along.">Ja. På iPhone vælges Del i Safari og så “Føj til hjemmeskærm”. På Android ligger punktet i browserens menu. Genvejen kan have sin egen hukommelse, så fremgang fra browseren følger ikke altid med.</p>
+      </details>
     </div>
     <aside class="om-kontakt" id="kontakt" aria-labelledby="om-kontakt-h">
       <h2 id="om-kontakt-h" data-en="Contact">Kontakt</h2>

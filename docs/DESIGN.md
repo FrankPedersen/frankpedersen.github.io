@@ -102,6 +102,12 @@ Franks valg 23. december 2026. Bevægelse viser, hvad der sker, og må aldrig ko
 - Fokus er tydeligt (`:focus-visible`).
 - `node tools/tjek_maal.mjs` måler siderne i en browser og fejler i CI ved vandret rulning, trykflader under 44 × 44 px og ♥ eller ♦, der ikke er røde. Kendte steder står i `tools/maal-loft.json`, der kun kan blive kortere. Links midt i en sætning er undtaget.
 
+## Undtagelsen: bogen Planen der vinder
+
+`viden/planen-der-vinder.html` i Konventionstræner beholder bogens udseende (Franks valg 30. december 2026): egen skrift med seriffer, titelblad, egne farver og pyntede ♥ og ♦ på titelbladet. Reglerne er samlet under `.bog` i sidens eget stilark og bruges ikke på andre sider.
+
+Resten følger skabelonen: topbjælke, menu og sidefod er de fælles, ♥ og ♦ i teksten er røde, og målene for vandret rulning, trykflader og fokus gælder også her.
+
 ## Endnu ikke besluttet
 
 Faste indholdsbredder og mørk tilstand på alle sider eller ingen. Indtil da følges den færdige naboside i samme spor.

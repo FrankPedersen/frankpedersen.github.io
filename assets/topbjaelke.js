@@ -45,8 +45,19 @@
       + '<span class="tb-navn">Kontraktbridge</span></a>';
     var BURGER = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2f3f4" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
     var KRYDS = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    // Flaget på sprogknappen viser det sprog, der skiftes til: et delt amerikansk og britisk flag ved English og Dannebrog
+    // ved Dansk (Franks valg 30. december 2026). Tegnet som SVG, fordi flag-emojier vises som bogstaver i Windows.
+    var FLAG_US = '<rect width="60" height="40" fill="#fff"/><path fill="#B22234" d="M0 0.00h60v3.08H0zM0 6.15h60v3.08H0zM0 12.31h60v3.08H0zM0 18.46h60v3.08H0zM0 24.62h60v3.08H0zM0 30.77h60v3.08H0zM0 36.92h60v3.08H0z"/><rect width="30" height="21.54" fill="#3C3B6E"/><path stroke="#fff" stroke-width="2.6" stroke-linecap="round" d="M3 3h0M9 3h0M15 3h0M21 3h0M27 3h0M6 8.2h0M12 8.2h0M18 8.2h0M24 8.2h0M30 8.2h0M3 13.4h0M9 13.4h0M15 13.4h0M21 13.4h0M27 13.4h0M6 18.6h0M12 18.6h0M18 18.6h0M24 18.6h0M30 18.6h0"/>';
+    var FLAG_UK = '<rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="13"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="8"/>';
+    var FLAG_DK = '<rect width="60" height="40" fill="#C8102E"/><path d="M22 0V40M0 20H60" stroke="#fff" stroke-width="7"/>';
+    function flag(id) {
+      var indhold = lang === 'en' ? FLAG_DK
+        : FLAG_US + '<clipPath id="' + id + '-uk"><path d="M60 0V40H0z"/></clipPath><g clip-path="url(#' + id + '-uk)">' + FLAG_UK + '</g>'
+          + '<path d="M60 0L0 40" stroke="#fff" stroke-width="2"/>';
+      return '<svg class="tb-flag" viewBox="0 0 60 40" width="24" height="16" aria-hidden="true" focusable="false">' + indhold + '</svg>';
+    }
     function sprogknap(id) {
-      return medSprog ? '<button class="tb-lang" id="' + id + '" type="button" lang="' + (lang === 'en' ? 'da' : 'en') + '">' + esc(t(DATA.tekster.sprog)) + '</button>' : '';
+      return medSprog ? '<button class="tb-lang" id="' + id + '" type="button" lang="' + (lang === 'en' ? 'da' : 'en') + '">' + flag(id) + '<span>' + esc(t(DATA.tekster.sprog)) + '</span></button>' : '';
     }
     function gruppe(id, indhold) {
       return '<div class="tb-gruppe"><button class="tb-knap" type="button" aria-expanded="false" aria-controls="tb-panel-' + id + '"'

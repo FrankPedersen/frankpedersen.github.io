@@ -32,7 +32,7 @@ if (!browser) {
 
 // Det, der udgives (SPEC-kun-siden.md): filerne og alt under mapperne, der slutter med /. En ny fil, som en side skal
 // bruge, kommer på listen her.
-const UDGIVET = ['404.html', 'CNAME', 'apple-touch-icon.png', 'assets/icon-192.png', 'assets/icon-512.png', 'assets/icon-maskable-512.png',
+const UDGIVET = ['404.html', 'admin/', 'CNAME', 'apple-touch-icon.png', 'assets/icon-192.png', 'assets/icon-512.png', 'assets/icon-maskable-512.png',
   'assets/og-kontraktbridge.png', 'favicon-32.png', 'favicon.ico', 'site.webmanifest', 'assets/footer.js', 'assets/site.css', 'assets/tokens.css', 'assets/topbjaelke.css',
   'assets/topbjaelke.js', 'bridgelove/', 'favicon.svg', 'fonts/', 'index.html', 'llms.txt', 'om-mig/',
   'ordbog/index.html', 'robots.txt', 'scoring/beregn.js', 'scoring/index.html', 'sitemap.xml', 'sitemap-sider.xml', '.well-known/security.txt',

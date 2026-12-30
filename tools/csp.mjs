@@ -15,6 +15,8 @@ const ROD = ARG ? resolve(ARG) : join(fileURLToPath(import.meta.url), '..', '..'
 const SPRING_OVER = new Set(['.git', 'node_modules', 'docs', '_design', 'design', 'tools', '_kontakt-api', 'tests', 'dist', 'pools', 'data']);
 /** Eksterne adresser, en bestemt side må hente fra (connect-src), efter stien fra roden. */
 const CONNECT = { 'om-mig/index.html': ['https://kontraktbridge-kontakt.azurewebsites.net'] };
+/** Besøgstælleren (SPEC-besoegstal.md); alle sider sender til den. */
+const TAELLER = 'https://kontraktbridge-tal.azurewebsites.net';
 const REFERRER = '<meta name="referrer" content="strict-origin-when-cross-origin">';
 const CSP_RE = /[ \t]*<meta http-equiv="Content-Security-Policy"[^>]*>\r?\n?/gi;
 const REF_RE = /[ \t]*<meta name="referrer"[^>]*>\r?\n?/gi;
@@ -33,7 +35,7 @@ export function hashes(html) {
 }
 
 export function politik(html, sti) {
-  const connect = ["'self'", ...(CONNECT[sti] ?? [])].join(' ');
+  const connect = ["'self'", TAELLER, ...(CONNECT[sti] ?? [])].join(' ');
   return [
     "default-src 'self'",
     ["script-src 'self'", ...hashes(html)].join(' '),

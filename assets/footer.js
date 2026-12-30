@@ -29,7 +29,7 @@
   // Reglerne har #sidefod foran, så systemdokumenternes egne regler for h2, p, ul, li og a ikke slår igennem.
   // Målene følger skalaen i docs/DESIGN.md; grænsen er 1000 px. Værdierne efter kommaet er til sider uden tokens.css.
   var css = ''
-    + '#sidefod{box-sizing:border-box;max-width:64rem;margin:var(--sg-space-3xl,48px) auto var(--sg-space-xl,24px);padding:0 var(--sg-space-xl,24px);'
+    + '#sidefod{box-sizing:border-box;max-width:var(--sg-side-bred,1200px);margin:var(--sg-space-3xl,48px) auto var(--sg-space-xl,24px);padding:0 var(--sg-space-xl,24px);'
     + 'font-family:var(--sg-sans,Inter,system-ui,sans-serif);font-size:14px;line-height:20px;letter-spacing:normal;text-align:left}'
     + '#sidefod .sf{display:flex;flex-direction:column;gap:var(--sg-space-xl,24px);padding:var(--sg-space-xl,24px);background:var(--sg-ink,#1a1a1a);color:var(--sg-canvas-soft,#f2f3f4);border-radius:var(--sg-radius-xl,24px)}'
     + '#sidefod .sf-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:var(--sg-space-xl,24px)}'

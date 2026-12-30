@@ -1,6 +1,5 @@
 /* Bridgelove-træner: egen stil oven på designsystemet (assets/site.css). Bordet og meldekortene er de samme som i mock-up'en. */
 .bl{ --kort-b:48px; --kort-h:66px; --filt:var(--sg-table,#1f5c4a); --filt2:#17493a; --ram:#4a3321; }
-.bl .wrap{ max-width:64rem; }
 .bl .hero{ padding-bottom:var(--sg-space-lg); }
 
 /* ---------- valg af emne ---------- */
@@ -157,7 +156,6 @@
 /* ---------- to spalter på pc: bordet til venstre, opgaven til højre ---------- */
 .opgavegrid{ display:block; }
 @media (min-width:1000px){
-  .bl .wrap{ max-width:76rem; }
   .opgavegrid{ display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:var(--sg-space-xl); align-items:start; }
   .bordkolonne{ position:sticky; top:12px; }
   .opgavegrid .panel{ margin-top:0; padding:var(--sg-space-lg); }

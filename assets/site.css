@@ -27,7 +27,7 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--sg-ink); outline-
 
 /* ---------- topmenu (nav-bar) ---------- */
 .site-head{ background:var(--sg-canvas); }
-.site-head .in{ max-width:64rem; margin:0 auto; padding:var(--sg-space-md) var(--sg-space-xl); display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+.site-head .in{ max-width:var(--sg-side-bred); margin:0 auto; padding:var(--sg-space-md) var(--sg-space-xl); display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
 .site-head .brand{ font-family:var(--sg-display); font-weight:800; font-size:1.1rem; letter-spacing:-.01em; color:var(--sg-ink); text-decoration:none; }
 .site-head nav{ display:flex; gap:var(--sg-space-sm); font-size:.875rem; font-weight:600; }
 .site-head nav a{ color:var(--sg-ink); text-decoration:none; padding:var(--sg-space-sm) var(--sg-space-lg); border-radius:var(--sg-radius-pill); }
@@ -39,7 +39,9 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--sg-ink); outline-
 .site-head nav .lang:hover{ background:var(--sg-canvas-soft); box-shadow:inset 0 0 0 1px var(--sg-ink); }
 
 /* ---------- side (hero-band og indhold) ---------- */
-.wrap{ max-width:64rem; margin:0 auto; padding:0 var(--sg-space-xl) var(--sg-space-3xl); }
+/* Oversigter og trænere er brede, læsesider smalle (docs/DESIGN.md, "Sidebredder"). */
+.wrap{ max-width:var(--sg-side-bred); margin:0 auto; padding:0 var(--sg-space-xl) var(--sg-space-3xl); }
+.wrap.laese{ max-width:var(--sg-side-laese); }
 @media (max-width:600px){ .wrap, .site-head .in{ padding-left:var(--sg-space-lg); padding-right:var(--sg-space-lg); } }
 .hero{ padding:var(--sg-space-3xl) 0 var(--sg-space-2xl); margin-bottom:var(--sg-space-lg); }
 h1{ font-family:var(--sg-display); font-weight:800; font-size:var(--sg-h1-size); line-height:var(--sg-h1-line); letter-spacing:-.02em; margin:0 0 var(--sg-space-lg); }

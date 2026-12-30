@@ -6,6 +6,8 @@ main h1{ font:800 var(--sg-h1-size)/var(--sg-h1-line) var(--sg-display); }
 main h2{ font:800 20px/1.2 var(--sg-display); margin-bottom:var(--sg-space-lg); }
 main .note{ font-size:14px; color:var(--sg-body); margin-top:var(--sg-space-sm); }
 main .id{ font-family:ui-monospace,monospace; overflow-wrap:anywhere; margin:var(--sg-space-sm) 0 var(--sg-space-xl); }
+main .hoved{ display:flex; justify-content:space-between; align-items:flex-start; gap:var(--sg-space-md); }
+main .hoved .knap{ flex:none; }
 main .seg{ display:flex; gap:var(--sg-space-sm); flex-wrap:wrap; }
 main button, main .knap{ display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 var(--sg-space-lg); border:1px solid var(--sg-hairline); border-radius:var(--sg-radius-pill); background:var(--sg-canvas); color:var(--sg-ink); font:600 14px var(--sg-sans); text-decoration:none; cursor:pointer; }
 main button[aria-pressed="true"]{ background:var(--sg-primary-pale); border-color:var(--sg-ink); }

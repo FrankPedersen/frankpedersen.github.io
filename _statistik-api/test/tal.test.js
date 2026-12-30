@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { adgang } from '../src/adgang.js'
@@ -104,4 +105,10 @@ test('hit: kun fra sitet, højst 1 kB, tælling må gerne fejle', async () => {
   assert.equal((await kald(SITE, '{"s":"/"}')).status, 204)
   assert.equal((await oversigt(lager, 7, NU)).visninger, 1)
   assert.equal((await kald(SITE, '{"s":"/"}', {})).status, 204)
+})
+
+test('oversigten har Log ud i toppen, kun ét sted', () => {
+  const html = readFileSync(new URL('../side/indhold.html', import.meta.url), 'utf8')
+  assert.equal(html.split('/.auth/logout').length, 2)
+  assert.ok(html.indexOf('/.auth/logout') < html.indexOf('data-dage'))
 })

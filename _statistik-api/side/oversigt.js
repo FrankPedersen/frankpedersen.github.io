@@ -1,6 +1,8 @@
 // Admin-siden. Navne på sider og henvisere er fremmede data: de skrives kun med textContent.
 (function () {
   var SITE = 'https://www.kontraktbridge.dk';
+  // Login-omdirigeringen kan efterlade en nøgle efter # i adressen; den skal ikke blive stående i historikken.
+  if (location.hash.indexOf('#token=') === 0) history.replaceState(null, '', location.pathname + location.search);
   // Topbjælken og sidefoden peger på sitet med adresser fra roden; herfra skal de føre til kontraktbridge.dk.
   [].forEach.call(document.querySelectorAll('a[href^="/"]'), function (a) {
     var href = a.getAttribute('href');

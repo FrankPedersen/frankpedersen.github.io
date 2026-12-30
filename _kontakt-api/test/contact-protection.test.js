@@ -42,7 +42,7 @@ test('marks a filled honeypot as spam', () => {
 
 test('extracts the client address from the forwarded-for header', () => {
   const request = new Request('https://example.test/api/contact', {
-    headers: { 'x-forwarded-for': '203.0.113.5, 10.0.0.1' },
+    headers: { 'x-forwarded-for': '10.0.0.1, 203.0.113.5' },
   })
   assert.equal(getClientIp(request), '203.0.113.5')
 })
@@ -50,7 +50,7 @@ test('extracts the client address from the forwarded-for header', () => {
 test('strips the port that Azure adds to the forwarded-for address', () => {
   const ip = (forwardedFor) => getClientIp(new Request('https://example.test/api/contact', { headers: { 'x-forwarded-for': forwardedFor } }))
   assert.equal(ip('203.0.113.5:51234'), '203.0.113.5')
-  assert.equal(ip('203.0.113.5:51234, 10.0.0.1:443'), '203.0.113.5')
+  assert.equal(ip('10.0.0.1:443, 203.0.113.5:51234'), '203.0.113.5')
   assert.equal(ip('[2001:db8::1]:443'), '2001:db8::1')
   assert.equal(ip('2001:db8::1'), '2001:db8::1')
 })

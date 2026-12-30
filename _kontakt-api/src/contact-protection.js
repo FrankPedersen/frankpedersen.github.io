@@ -11,9 +11,10 @@ function withoutPort(address) {
   return /^[\d.]+:\d+$/.test(address) ? address.slice(0, address.lastIndexOf(':')) : address
 }
 
+// Den sidste adresse i x-forwarded-for er den, platformen selv har sat på.
 export function getClientIp(request) {
   const forwardedFor = request.headers.get('x-forwarded-for')
-  const clientIp = forwardedFor?.split(',')[0]?.trim()
+  const clientIp = forwardedFor?.split(',').at(-1)?.trim()
     || request.headers.get('x-client-ip')?.trim()
 
   return clientIp ? withoutPort(clientIp) : null

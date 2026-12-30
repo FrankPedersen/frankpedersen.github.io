@@ -23,6 +23,9 @@
 
   --sg-eyebrow:#8f4c0a;
 
+  /* Sidernes to faste bredder på pc (docs/DESIGN.md, "Sidebredder"), begge med 24 px sidemargen. */
+  --sg-side-bred:1200px; --sg-side-laese:880px;
+
   --sg-h1-size:40px; --sg-h1-line:1.1;
 
   --suit-red:#c62828; --suit-black:#1a1a1a;

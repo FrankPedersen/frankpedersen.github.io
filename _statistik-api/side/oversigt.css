@@ -1,5 +1,5 @@
 body{ margin:0; background:var(--sg-canvas-soft); color:var(--sg-ink); font:16px/1.6 var(--sg-sans); }
-main{ box-sizing:border-box; max-width:64rem; margin:0 auto; padding:var(--sg-space-xl) var(--sg-space-xl) 0; display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sg-space-xl); line-height:1.5; }
+main{ box-sizing:border-box; max-width:var(--sg-side-bred,1200px); margin:0 auto; padding:var(--sg-space-xl) var(--sg-space-xl) 0; display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sg-space-xl); line-height:1.5; }
 main *{ box-sizing:border-box; margin:0; padding:0; }
 main [hidden]{ display:none; }
 main h1{ font:800 var(--sg-h1-size)/var(--sg-h1-line) var(--sg-display); }

@@ -250,7 +250,7 @@ _Version 1.3. Ordbogen indeholder 455 kanoniske opslag._
 **Forkortelse:** hp
 **Niveau:** begynder
 **Kategori:** Grundlæggende begreber
-**Kort definition:** Honnørpoint: A=4, K=3, D=2, B=1.
+**Kort definition:** Honnørpoint: E=4, K=3, D=2, B=1.
 
 **Forklaring:** Pointtælling: es 4, konge 3, dame 2, knægt 1. 40 hp i alt.
 
@@ -1771,7 +1771,7 @@ _Version 1.3. Ordbogen indeholder 455 kanoniske opslag._
 **Kategori:** Meldesystemer og konventioner
 **Kort definition:** Den samlede aftale mellem makkerne om, hvad åbningerne, svarene og de videre meldinger betyder.
 
-**Forklaring:** Et meldesystem bygges op om åbningerne, fx femkorts major og 1NT 15–17, og konventionerne er dele af det. Konventionstræneren har to systemer, begge med femkorts major og 1NT 15–17: Bridgesystem, hvor 2 over 1 lover 10+ hp, og 2 over 1 – Moderne majorstøtte, hvor ny farve på 2-trinnet lover 13+ hp og er udgangskrav.
+**Forklaring:** Et meldesystem bygges op om åbningerne, fx femkorts major og 1NT 15–17, og konventionerne er dele af det. Konventionstræneren har otte grundsystemer, fx 2 over 1, Dansk Bridge Standard, ACOL og Polsk klør, med hver sin træner. Dertil kommer to makkersystemer, begge med femkorts major og 1NT 15–17: Bridgesystem, hvor 2 over 1 lover 10+ hp, og 2 over 1 – Moderne majorstøtte, hvor ny farve på 2-trinnet lover 13+ hp og er udgangskrav.
 
 ### Multi
 **ID:** `multi`
@@ -1976,7 +1976,7 @@ _Version 1.3. Ordbogen indeholder 455 kanoniske opslag._
 **Alternative termer:** Reopen
 **Niveau:** øvet
 **Kategori:** Konkurrencemeldinger
-**Kort definition:** At genåbne meldingerne efter modstanderne har vist svaghed, for at forhindre passpil.
+**Kort definition:** At melde, når modstandernes melding ellers ville blive passet ud, fordi de har vist svaghed.
 
 **Forklaring:** En melding i sidste position, hvor et pas ville afslutte meldingerne.
 
@@ -2081,7 +2081,7 @@ _Version 1.3. Ordbogen indeholder 455 kanoniske opslag._
 **Niveau:** let øvet
 **Kategori:** Konkurrencemeldinger
 **Systemafhængig:** Ja
-**Kort definition:** En dobling der viser ubesluttede farver og typisk 4‑kort i umeldt major.
+**Kort definition:** En dobling der viser de umeldte farver og typisk 4 kort i en umeldt major.
 
 **Forklaring:** Den negative dobling er ikke straf: den viser værdier og typisk 4 kort i den umeldte major, og åbner kan passe med længde og styrke bag indmelderen. 2 over 1 – Moderne majorstøtte kræver 8+ hp (6+ efter 1 over 1), og i Kampen om kontrakten lover doblingen præcis fire kort i den umeldte major, når en femfarve kunne være meldt på 1-trinnet.
 

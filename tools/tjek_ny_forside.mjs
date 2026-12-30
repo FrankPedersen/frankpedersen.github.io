@@ -165,7 +165,7 @@ try {
   tjek(ind.lead === 'Trænere, analyser og systembygger, samlet som ved bordet.', 'Ledeteksten over kortene', ind.lead);
   tjek(ind.rækkefølge.join().includes('hero,bruger,afsnit,afsnit,tal,footer') || ind.rækkefølge.join().includes('hero,traenere,opslag,omfang,footer') || /traenere,opslag,omfang,footer/.test(ind.rækkefølge.join()), 'Tallene står nederst lige over sidefoden', ind.rækkefølge.join());
   tjek(JSON.stringify(ind.menu) === JSON.stringify(['Trænere', 'Opslag', 'Om mig og kontakt']) && JSON.stringify(ind.menuHref) === JSON.stringify(['tb-panel-traenere', 'tb-panel-opslag', '/om-mig/']), 'Menuen: Trænere ▾ og Opslag ▾ med hvert sit panel og Om mig og kontakt', JSON.stringify([ind.menu, ind.menuHref]));
-  tjek(JSON.stringify(ind.knapper) === JSON.stringify([['Start med Håndevaluering', '/fordelingstraeneren/#haandevaluering'], ['Se alle trænere', '#traenere']]), 'Knapperne i båndet: en start pr. niveau (som standard Håndevaluering) og Se alle trænere', JSON.stringify(ind.knapper));
+  tjek(JSON.stringify(ind.knapper) === JSON.stringify([['Dagens blanding →', '/fordelingstraeneren/#blanding'], ['Se alle trænere', '#traenere']]), 'Knapperne i båndet: Dagens blanding og Se alle trænere', JSON.stringify(ind.knapper));
   tjek(ind.punkter.length === 3 && ind.eyebrow === 'Gratis bridgetræning · ingen login', 'Mærkaten og de tre punkter i båndet', JSON.stringify([ind.eyebrow, ind.punkter]));
   tjek(!ind.saadan, 'Sådan virker det er væk som eget afsnit');
   tjek(JSON.stringify(ind.mærkater) === JSON.stringify([`${TAL.konventioner} konventioner`, 'God til begyndere', `${TAL.farvekombinationer} kombinationer`, '5 min om dagen', `${TAL.farvekombinationer} kombinationer`]), 'Mærkaterne på trænerkortene', ind.mærkater.join());
@@ -211,17 +211,17 @@ try {
   const gemFremgang = (nøgle, dag, streak) => kør(`localStorage.setItem(${JSON.stringify(nøgle)}, JSON.stringify({ version: 1, settings: { dayStartsAtHour: 4 }, streak: { current: ${streak}, best: ${streak}, lastDay: ${JSON.stringify(dag)} }, sessions: [{ day: ${JSON.stringify(dag)} }], items: {} })); true`);
   await kør(`localStorage.clear(); true`);
   await åbn('index.html', 1280);
-  tjek(await kør(`document.getElementById('bruger').hidden && document.getElementById('fortsaet-knap').hidden`), 'Uden gemt fremgang: ingen bjælke og ingen Fortsæt-knap');
+  tjek(await kør(`document.getElementById('bruger').hidden`), 'Uden gemt fremgang: ingen bjælke');
   await gemFremgang('farvebehandling:v1', idag, 4);
   await gemFremgang('fordelingstraener:v1', '2026-01-02', 9);
   await åbn('index.html', 1280);
-  const fr = await kør(`(() => { const t = (id) => document.getElementById(id).textContent.trim(); return { knap: t('fortsaet-knap'), href: document.getElementById('fortsaet-knap').getAttribute('href'), start: document.getElementById('start-knap').hidden, bjælke: !document.getElementById('bruger').hidden, streak: t('bruger-streak'), næste: t('bruger-naeste'), link: t('bruger-link'), prog: [...document.querySelectorAll('#traenere .prog')].filter((e) => !e.hidden).map((e) => e.closest('.card').querySelector('h3').textContent + ': ' + e.textContent), højde: Math.round(document.getElementById('bruger').getBoundingClientRect().height) }; })()`);
-  tjek(fr.knap === 'Fortsæt: Farvebehandling →' && fr.href === '/fordelingstraeneren/#farvebehandling' && fr.start, 'Med fremgang: Fortsæt: Farvebehandling → fører til senest brugte træner', JSON.stringify(fr));
+  const fr = await kør(`(() => { const t = (id) => document.getElementById(id).textContent.trim(); return { knap: t('blanding-knap'), start: document.getElementById('start-knap').hidden, bjælke: !document.getElementById('bruger').hidden, streak: t('bruger-streak'), næste: t('bruger-naeste'), link: t('bruger-link'), prog: [...document.querySelectorAll('#traenere .prog')].filter((e) => !e.hidden).map((e) => e.closest('.card').querySelector('h3').textContent + ': ' + e.textContent), højde: Math.round(document.getElementById('bruger').getBoundingClientRect().height) }; })()`);
+  tjek(fr.knap === 'Dagens blanding\u00a0→' && fr.start, 'Med fremgang: Dagens blanding står i stedet for Start med', JSON.stringify(fr));
   tjek(fr.bjælke && /4 dage i træk i Farvebehandling/.test(fr.streak) && !/9 dage/.test(fr.streak) && fr.næste === 'Næste anbefalede øvelse: Fordeling', 'Bjælken viser kun en streak, der stadig er i live, og anbefaler det spor, der er ældst', JSON.stringify(fr));
   tjek(JSON.stringify(fr.prog) === JSON.stringify(['Farvebehandling: Gennemført i dag ✓', 'Fordeling: Senest 2. jan.']), 'Prøvede kort får en diskret markering', JSON.stringify(fr.prog));
   await kør(`localStorage.setItem('farvebehandling:v1', '{ikke json'); localStorage.setItem('fordelingstraener:v1', '{"x":1}'); true`);
   await åbn('index.html', 1280);
-  tjek(await kør(`document.getElementById('bruger').hidden && document.getElementById('fortsaet-knap').hidden`), 'Ulæselige data giver ingen bjælke og ingen fejl');
+  tjek(await kør(`document.getElementById('bruger').hidden`), 'Ulæselige data giver ingen bjælke og ingen fejl');
   await kør(`localStorage.clear(); true`);
   await åbn('index.html', 1280);
 
@@ -237,7 +237,7 @@ try {
   })()`);
   tjek(mob.tal[0] && mob.tal[1], 'Ved 390 px: tallene står to og to');
   tjek(mob.art.length === 13 && mob.art.every(([b, h]) => b === 72 && h === 72) && mob.række, 'Ved 390 px: trænerne er rækker med et billede på 72 × 72 px til venstre', JSON.stringify(mob.art));
-  tjek(mob.knapper.length === 2 && mob.knapper[0][0] === 'Start med Håndevaluering' && mob.knapper[0][1] + mob.knapper[1][1] + 12 <= mob.bånd + 1, 'Ved 390 px: Start med Håndevaluering og Se alle trænere ved siden af hinanden', JSON.stringify(mob));
+  tjek(mob.knapper.length === 2 && mob.knapper[0][0] === 'Dagens blanding\u00a0→' && mob.knapper[0][1] + mob.knapper[1][1] + 12 <= mob.bånd + 1, 'Ved 390 px: Dagens blanding og Se alle trænere ved siden af hinanden', JSON.stringify(mob));
   tjek(mob.burger[0] === 44 && mob.burger[1] === 44, 'Ved 390 px: ☰ er 44 × 44 px', mob.burger.join());
   await gem('390-forside-menu-lukket.png', true);
   const mobTal = await kør(`(() => { const s = (x) => [...document.querySelectorAll(x)].filter((e) => e.getClientRects().length).map((e) => e.textContent.trim()); return { tal: s('.tal-tal'), mærkat: s('#traenere .card[href="/konventionstraener/"] .kicker') }; })()`);

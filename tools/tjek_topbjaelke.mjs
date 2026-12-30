@@ -267,7 +267,7 @@ const BJÆLKEN = `(() => {
     tilbageRække: !![...document.querySelectorAll('.tilbage, .topbar-tilbage')].filter(synlig).length,
     grupper: grupper.map((g) => ({ navn: tekst(g).replace(/\\s*▾$/, ''), synlig: synlig(g), udvidet: g.getAttribute('aria-expanded'), current: g.getAttribute('aria-current'), baggrund: getComputedStyle(g).backgroundColor, panel: g.getAttribute('aria-controls') })),
     om: om && { tekst: tekst(om), href: om.getAttribute('href'), synlig: synlig(om), current: om.getAttribute('aria-current'), baggrund: getComputedStyle(om).backgroundColor },
-    lang: lang && { tekst: tekst(lang), synlig: synlig(lang), iBjælken: rod.contains(lang) },
+    lang: lang && { tekst: tekst(lang), synlig: synlig(lang), iBjælken: rod.contains(lang), flag: !!lang.querySelector('svg.tb-flag') },
     burger: burger && { synlig: synlig(burger), udvidet: burger.getAttribute('aria-expanded'), label: burger.getAttribute('aria-label'), mål: synlig(burger) ? rect(burger) : null },
     små: klikbare.filter((e) => { const r = e.getBoundingClientRect(); return r.height < 44 || r.width < 44; }).map((e) => tekst(e) || e.getAttribute('aria-label')),
     ud: document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -314,7 +314,7 @@ const MENUEN = `(() => {
     markeret: [...m.querySelectorAll('nav a')].filter((x) => getComputedStyle(x).backgroundColor === '${MARKERET}').map((x) => x.getAttribute('href')),
     bund: [...m.querySelectorAll('.tb-menu-bund a, .tb-menu-bund button')].map((x) => [tekst(x), x.getAttribute('href'), x.getAttribute('aria-current')]),
     top: knapperITop.map((x) => (x === luk ? 'luk' : x === lang ? 'sprog' : x === brand ? 'logo' : tekst(x))),
-    lang: lang && synlig(lang) ? { tekst: tekst(lang), mål: rect(lang) } : null,
+    lang: lang && synlig(lang) ? { tekst: tekst(lang), mål: rect(lang), flag: !!lang.querySelector('svg.tb-flag') } : null,
     luk: luk && synlig(luk) ? rect(luk) : null,
     navnSynligt: !!navn && synlig(navn) && navn.getBoundingClientRect().width > 2,
     små: synlig(m) ? [...m.querySelectorAll('a, button')].filter(synlig).filter((x) => { const r = x.getBoundingClientRect(); return r.height < 44 || r.width < 44; }).map((x) => tekst(x) || x.getAttribute('aria-label')) : [],
@@ -409,7 +409,7 @@ try {
         if (b >= 1000) {
           tjek(JSON.stringify(s.grupper.filter((g) => g.synlig).map((g) => g.navn)) === JSON.stringify(f.grupper), `${hvor}: ${f.grupper.join(' ▾ og ')} ▾`, JSON.stringify(s.grupper));
           tjek(s.om && s.om.synlig && s.om.tekst === f.om[0] && s.om.href === f.om[1], `${hvor}: ${f.om[0]}`, JSON.stringify(s.om));
-          if (side.engelsk) tjek(s.lang && s.lang.synlig && s.lang.iBjælken && s.lang.tekst === f.sprog, `${hvor}: sprogknappen ${f.sprog}`, JSON.stringify(s.lang));
+          if (side.engelsk) tjek(s.lang && s.lang.synlig && s.lang.iBjælken && s.lang.tekst === f.sprog && s.lang.flag, `${hvor}: sprogknappen ${f.sprog}`, JSON.stringify(s.lang));
           else tjek(!s.lang, `${hvor}: ingen sprogknap (siden findes ikke på engelsk)`, JSON.stringify(s.lang));
           tjek(!s.burger || !s.burger.synlig, `${hvor}: ingen ☰`, JSON.stringify(s.burger));
         } else {
@@ -540,7 +540,7 @@ try {
         tjek(m.bund.length === 1 && m.bund[0][0] === f.om[0] && m.bund[0][1] === f.om[1], `${hvor}: kun ${f.om[0]} står nederst`, JSON.stringify(m.bund));
         // Sprogknappen står i øverste række lige til venstre for luk-knappen.
         const række = m.lang && m.luk && Math.abs(m.lang.mål.midt - m.luk.midt) <= 2 && m.lang.mål.right <= m.luk.left && m.top.at(-1) === 'luk' && m.top.at(-2) === 'sprog';
-        if (side.engelsk) tjek(række && m.lang.tekst === f.sprog, `${hvor}: sprogknappen ${f.sprog} står i øverste række lige til venstre for ✕`, JSON.stringify([m.top, m.lang, m.luk]));
+        if (side.engelsk) tjek(række && m.lang.tekst === f.sprog && m.lang.flag, `${hvor}: sprogknappen ${f.sprog} står i øverste række lige til venstre for ✕`, JSON.stringify([m.top, m.lang, m.luk]));
         if (side.engelsk) tjek(m.top[0] === 'logo' && m.top.length === 3, `${hvor}: øverste række har logoet, sprogknappen og ✕`, JSON.stringify(m.top));
         else tjek(!m.lang && JSON.stringify(m.top) === JSON.stringify(['logo', 'luk']), `${hvor}: øverste række har logoet og ✕ og ingen sprogknap`, JSON.stringify([m.top, m.lang]));
         if (b < 600) tjek(!m.navnSynligt, `${hvor}: under 600 px står kun logoet til venstre i øverste række`);

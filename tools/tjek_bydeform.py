@@ -44,6 +44,8 @@ UNDTAGELSER = [
     'Åbn menuen',
     'Luk menuen',
     'Se trænerne',
+    # Øvelsen på kortet Modspil: navnet står først i sætningen.
+    re.compile(r'^Find udspillet, '),
     'Se trænerne →',
     'Åbn træneren →',
     'Åbn analysen →',

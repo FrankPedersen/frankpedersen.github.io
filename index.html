@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wAXhQ0nci3OGB7OOzSAq2lRdu0nSje7yvMyT1YnD2ME=' 'sha256-sWjRZWefSWIKQzwsSl/xG/ufJnvZpMIMi1AsxgXZEa0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://kontraktbridge-tal.azurewebsites.net; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wAXhQ0nci3OGB7OOzSAq2lRdu0nSje7yvMyT1YnD2ME=' 'sha256-55alhusAaNLRnOjw6nVCZNz6y0fyOX2ZbUoalezUAtA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://kontraktbridge-tal.azurewebsites.net; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kontraktbridge – gratis bridgetræning</title>
@@ -83,6 +83,8 @@ h2,h3,p,ul,figure{ margin:0; }
 .points li{ display:flex; gap:var(--sg-space-sm); align-items:center; }
 .points svg{ flex:none; width:20px; height:20px; }
 .hero-btns{ display:flex; flex-wrap:wrap; gap:var(--sg-space-md); margin-top:var(--sg-space-sm); }
+.hero-body .btn.klaret{ background:transparent; box-shadow:inset 0 0 0 1px rgba(255,255,255,.3); color:var(--canvas-soft); }
+.hero-body #blanding-linje{ margin:calc(-1 * var(--sg-space-sm)) 0 0; font-size:15px; line-height:22px; }
 .btn{ display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:var(--sg-space-md) var(--sg-space-xl); border-radius:var(--r-xl); background:var(--primary); color:var(--on-primary); font-weight:600; text-decoration:none; }
 .btn:hover{ background:var(--primary-active); }
 .btn.ghost{ padding:var(--sg-space-md) var(--sg-space-xl); background:transparent; box-shadow:inset 0 0 0 1px rgba(255,255,255,.3); color:var(--canvas-soft); }
@@ -304,10 +306,11 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#ff9f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-en="Free, no account, and your data stays with you">Gratis, uden konto, og dine data bliver hos dig</span></li>
         </ul>
         <div class="hero-btns">
-          <a class="btn" id="fortsaet-knap" href="/fordelingstraeneren/" hidden data-en="Your latest trainer">Din seneste træner</a>
+          <a class="btn" id="blanding-knap" href="/fordelingstraeneren/" hidden>Dagens blanding →</a>
           <a class="btn" id="start-knap" href="/fordelingstraeneren/#haandevaluering" data-en="Start with Hand evaluation">Start med Håndevaluering</a>
           <a class="btn ghost" id="alle-knap" href="#traenere" data-en="See all trainers">Se alle trænere</a>
         </div>
+        <p id="blanding-linje" hidden></p>
       </div>
 
       <figure class="demo" id="dagens" aria-label="Dagens spil" data-en-aria="Deal of the day">
@@ -783,6 +786,8 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
       var d = JSON.parse(tekst);
       if (!d || !Array.isArray(d.sessions) || !d.streak || typeof d.streak.lastDay !== 'string') return r;
       var dage = d.sessions.map(function (x) { return x && x.day; }).filter(function (x) { return typeof x === 'string'; });
+      /* Dagens blanding tæller dagen med i stimen uden at skrive en session */
+      if (d.streak.lastDay) dage.push(d.streak.lastDay);
       if (!dage.length) return r;
       r.startet = true;
       r.sidst = dage.reduce(function (a, b) { return a > b ? a : b; });
@@ -804,17 +809,6 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
     kort.hidden = false;
   });
 
-  /* "Fortsæt": det senest brugte spor (ved lighed det første i listen) */
-  var senest = brugt.reduce(function (a, b) { return b.sidst > a.sidst ? b : a; });
-  var fk = document.getElementById('fortsaet-knap'), sk = document.getElementById('start-knap');
-  if (fk) {
-    fk.href = senest.s.href;
-    fk.innerHTML = '';
-    fk.appendChild(document.createTextNode(T('Fortsæt: ', 'Continue: ') + (EN ? senest.s.en : senest.s.da) + ' →'));
-    fk.hidden = false;
-    if (sk) sk.hidden = true;
-  }
-
   /* bjælken: længste levende streak og det næste anbefalede spor */
   var bedste = brugt.reduce(function (a, b) { return b.streak > a.streak ? b : a; });
   var streak = document.getElementById('bruger-streak');
@@ -831,5 +825,6 @@ h2.section{ font:800 40px/1 var(--display); letter-spacing:-.015em; }
   document.getElementById('bruger').hidden = false;
 })();
 </script>
+<script src="assets/blanding.js"></script>
 </body>
 </html>

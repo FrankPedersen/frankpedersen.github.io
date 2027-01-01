@@ -18,9 +18,16 @@
     saet();
     bred.addEventListener('change', saet);
   }
-  // Forsiden, Bridgeordbog og Scoring har sidefoden i siden selv og bruger kun foldningen herfra.
+  // ©-linjens år: udgivelsesåret 2026 til og med i år, så linjen ikke skal rettes ved nytår.
+  var nu = new Date().getFullYear();
+  var AAR = nu > 2026 ? '2026–' + nu : '2026';
+  // Forsiden, Bridgeordbog og Scoring har sidefoden i siden selv og bruger kun foldningen og årstallet herfra.
   var fast = document.querySelector('footer.footer');
-  if (fast) fold(fast);
+  if (fast) {
+    fold(fast);
+    var linje = fast.querySelector('.legal');
+    if (linje) linje.firstChild.nodeValue = '© ' + AAR + ' Frank Pedersen';
+  }
   var el = document.getElementById('sidefod');
   if (!el) return;
   var EN = window.LANG === 'en';
@@ -104,6 +111,6 @@
         + link('/ordbog/', 'Bridgeordbog', 'Bridge dictionary')
         + link('/scoring/', 'Scoring i bridge', 'Scoring in bridge'))
     + '</div></div>'
-    + '<div class="sf-legal">© 2026 Frank Pedersen. ' + t('Alle rettigheder forbeholdes', 'All rights reserved') + '</div></div>';
+    + '<div class="sf-legal">© ' + AAR + ' Frank Pedersen. ' + t('Alle rettigheder forbeholdes', 'All rights reserved') + '</div></div>';
   fold(el);
 })();

@@ -53,7 +53,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .brand{ display:inline-flex; align-items:center; gap:var(--sg-space-md); color:#fff; text-decoration:none; font:800 20px/1 var(--display); letter-spacing:-.01em; }
 .logo{ display:inline-flex; align-items:center; justify-content:center; flex:none; width:40px; height:40px; border-radius:10px; background:var(--primary); color:var(--ink); font:800 14px/1 var(--display); letter-spacing:-.02em; }
 
-.sc{ max-width:var(--sg-side-bred); margin:0 auto; padding:var(--sg-space-3xl) clamp(var(--sg-space-lg),3vw,var(--sg-space-xl)) var(--sg-space-3xl); display:flex; flex-direction:column; gap:var(--sg-space-2xl); }
+.sc{ max-width:1200px; margin:0 auto; padding:var(--sg-space-3xl) clamp(var(--sg-space-lg),3vw,var(--sg-space-2xl)) var(--sg-space-3xl); display:flex; flex-direction:column; gap:var(--sg-space-2xl); }
 .sc-eyebrow{ font-size:14px; line-height:20px; font-weight:600; color:var(--eyebrow); }
 .sc h1{ margin:var(--sg-space-sm) 0 var(--sg-space-lg); font:800 var(--sg-h1-size)/var(--sg-h1-line) var(--display); letter-spacing:-.02em; }
 .sc-lead{ margin:0; max-width:680px; font-size:19px; line-height:30px; color:#3a3a3a; }
@@ -83,7 +83,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* afsnittene */
 .tekst{ display:flex; flex-direction:column; gap:var(--sg-space-xl); min-width:0; }
-.afsnit{ padding:var(--sg-space-xl) clamp(var(--sg-space-lg),3vw,var(--sg-space-xl)); border-radius:var(--r-xl); background:var(--canvas); box-shadow:inset 0 0 0 1px var(--line); overflow-wrap:anywhere; }
+.afsnit{ padding:var(--sg-space-xl) clamp(var(--sg-space-lg),3vw,var(--sg-space-2xl)); border-radius:var(--r-xl); background:var(--canvas); box-shadow:inset 0 0 0 1px var(--line); overflow-wrap:anywhere; }
 .afsnit h2{ margin:0 0 var(--sg-space-md); font:800 clamp(26px,3.4vw,34px)/1.1 var(--display); letter-spacing:-.015em; }
 .afsnit h3{ margin:var(--sg-space-xl) 0 var(--sg-space-sm); font-size:20px; line-height:28px; font-weight:600; letter-spacing:-.3px; }
 .afsnit p, .afsnit li{ max-width:72ch; color:var(--body); }
@@ -102,7 +102,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .fold-indhold{ padding:0 var(--sg-space-lg) var(--sg-space-md); }
 .afslut{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--sg-space-sm) var(--sg-space-lg); margin-top:var(--sg-space-xl); padding-top:var(--sg-space-lg); border-top:1px solid var(--line); font-size:14px; }
 .afslut a{ display:inline-flex; align-items:center; gap:.35em; min-height:44px; font-weight:600; }
-.kilder{ padding:var(--sg-space-lg) clamp(var(--sg-space-lg),3vw,var(--sg-space-xl)); font-size:13px; line-height:20px; color:var(--muted); }
+.kilder{ padding:var(--sg-space-lg) clamp(var(--sg-space-lg),3vw,var(--sg-space-2xl)); font-size:13px; line-height:20px; color:var(--muted); }
 .kilder h2{ margin:0 0 var(--sg-space-sm); font-size:14px; }
 .kilder ul{ margin:0; padding-left:var(--sg-space-lg); }
 
@@ -187,7 +187,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width:999px){
   .layout{ display:block; }
   [id]{ scroll-margin-top:76px; }
-  .toc{ position:sticky; top:0; z-index:5; max-height:none; overflow:visible; margin:0 calc(-1 * clamp(var(--sg-space-lg),3vw,var(--sg-space-xl))) var(--sg-space-lg); padding:var(--sg-space-sm) clamp(var(--sg-space-lg),3vw,var(--sg-space-xl));
+  .toc{ position:sticky; top:0; z-index:5; max-height:none; overflow:visible; margin:0 calc(-1 * clamp(var(--sg-space-lg),3vw,var(--sg-space-2xl))) var(--sg-space-lg); padding:var(--sg-space-sm) clamp(var(--sg-space-lg),3vw,var(--sg-space-2xl));
     border-radius:0; box-shadow:0 1px 0 var(--line); }
   .toc-knap{ display:inline-flex; align-items:center; gap:var(--sg-space-sm); min-height:44px; padding:0 var(--sg-space-lg); border:0; border-radius:var(--r-pill); background:var(--canvas-soft);
     color:var(--ink); font:600 15px/1 var(--sans); cursor:pointer; }
@@ -659,7 +659,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
         </nav>
       </div>
     </div>
-    <div class="legal">© 2026 Frank Pedersen<span data-en=". All rights reserved">. Alle rettigheder forbeholdes</span></div>
+    <div class="legal">© 2026–2027 Frank Pedersen<span data-en=". All rights reserved">. Alle rettigheder forbeholdes</span></div>
   </footer>
   <script src="../assets/footer.js"></script>
 </main>

@@ -29,7 +29,7 @@ if (!browser) {
 
 // Navne og tegn, der er de samme på begge sprog
 const NAVNE = ['Kontraktbridge', 'Frank Pedersen', 'Fordelingstræneren', 'Kasino', 'Es-makker whist', 'Bridge', 'E-mail', '7NT',
-  '© 2026 Frank Pedersen', 'English', 'Dansk', '→', 'Post Mortem',
+  `© 2026–${new Date().getFullYear()} Frank Pedersen`, 'English', 'Dansk', '→', 'Post Mortem',
   // Overskriften på afsnittet om Post Mortem i privatlivspolitikken (SPEC-postmortem-ip-graense.md)
   'Post Mortem.',
   // Den fælles topbjælke (../SPEC-navigation-og-layout.md): pilen ved Trænere og Opslag og menu-dialogens navn

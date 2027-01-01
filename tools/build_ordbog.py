@@ -554,7 +554,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
         </nav>
       </div>
     </div>
-    <div class="legal">© 2026 Frank Pedersen<span data-en=". All rights reserved">. Alle rettigheder forbeholdes</span></div>
+    <div class="legal">© 2026–2027 Frank Pedersen<span data-en=". All rights reserved">. Alle rettigheder forbeholdes</span></div>
   </footer>
   <script src="../assets/footer.js"></script>
 </main>
